@@ -1,0 +1,119 @@
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage[margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{linkblue}{RGB}{0,0,238}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% Compact list environments
+\newenvironment{resumeItems}{
+  \begin{itemize}[leftmargin=0.16in, itemsep=0pt, topsep=1pt, parsep=0pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \textbf{#1} \hfill #2 \\
+  \textit{#3} \hfill \textit{#4} \\[-5pt]
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \textbf{#1} \hfill #2 \\[-5pt]
+}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\Huge \bfseries Ayoub Krimi} \\[2pt]
+  (+216) 55-409-969 \; $|$ \; \href{mailto:ayoub.krimi14@gmail.com}{ayoub.krimi14@gmail.com} \; $|$ \; \href{https://aykrimino.github.io/portfolio}{aykrimino.github.io/portfolio} \\
+  \href{https://github.com/AyKrimino}{github.com/AyKrimino} \; $|$ \; \href{https://linkedin.com/in/ayoub-krimi}{linkedin.com/in/ayoub-krimi} \; $|$ \; \href{https://leetcode.com/u/KRIMINO/}{leetcode.com/u/KRIMINO}
+\end{center}
+
+% ---------- Summary ----------
+\section{Summary}
+Backend-leaning full-stack developer with 8 months of production experience building POSIFY, an integrated parking-management platform, at Asteroidea. Skilled in Go, TypeScript/React, and Python/Django, with hands-on experience designing REST APIs, event-driven microservices (NATS), authentication/RBAC, and containerized deployments. Former Head of the High-Level Programming Department at Freeways Club, leading technical workshops for 50+ students. Seeking backend, full-stack, or systems developer roles.
+
+% ---------- Experience ----------
+\section{Experience}
+
+\resumeSubheading
+  {Asteroidea}
+  {Ariana, Tunisia}
+  {Software Developer (Freelance) — Jul 2026 -- Present}
+  {Full-Stack Developer Intern — Jan 2026 -- Jun 2026}
+\begin{resumeItems}
+  \item Built and shipped backend services and REST APIs in Go (Gin) for POSIFY (POS + Backoffice), covering business logic and PostgreSQL data modeling.
+  \item Designed event-driven microservices with NATS to sync POS terminals, the Backoffice, and hardware (EPSON printers, barriers, cameras) via HTTP, SSE, and NATS.
+  \item Implemented authentication, role-based access control, and admin dashboards; built React/TypeScript interfaces for operational workflows.
+  \item Containerized services with Docker/Docker Compose and shipped images to a private Nexus registry as part of the deployment pipeline.
+  \item Continued as a freelancer after the internship -- new features, refactors, performance work, and validation for real customer deployments.
+\end{resumeItems}
+
+\resumeSubheading
+  {Freeways Club}
+  {Tunisia}
+  {Head of High-Level Programming Department}
+  {Sep 2024 -- Sep 2025}
+\begin{resumeItems}
+  \item Led technical workshops (Git/GitHub, Linux, web fundamentals) for 50+ students; organized 3+ technical events for 200+ attendees.
+  \item Conducted Linux installation workshops for 60+ students, promoting open-source adoption.
+\end{resumeItems}
+
+% ---------- Projects ----------
+\section{Projects}
+
+\resumeProjectHeading
+  {\textbf{kriminoDB: Distributed Key-Value Store} $|$ \href{https://github.com/AyKrimino/kriminoDB}{Source Code}}
+  {2026}
+\begin{resumeItems}
+  \item Built an in-memory, Redis-inspired key-value store in Go with a gossip protocol for peer-to-peer replication, cluster membership, and failure detection across multi-node clusters.
+  \item Implemented a TCP server (SET/GET) with versioned values for conflict resolution, heartbeat-based liveness checks, and automatic removal of unresponsive nodes after 20s of no contact.
+\end{resumeItems}
+
+\resumeProjectHeading
+  {\textbf{SysAct: Linux System Utility} $|$ \href{https://github.com/AyKrimino/SysAct}{Source Code}}
+  {May 2025}
+\begin{resumeItems}
+  \item Built a Linux terminal utility (Go, Bubble Tea, Lip Gloss) for system operations (logout, suspend, reboot) with customizable keybindings for tiling window managers (i3, sway, awesome).
+  \item Gained 10+ GitHub stars and community adoption after sharing; used daily by 3+ developers locally.
+\end{resumeItems}
+
+% ---------- Education ----------
+\section{Education}
+
+\resumeSubheading
+  {Higher Institute of Computer Science (ISI), Ariana, Tunisia}
+  {Sep 2023 -- Jun 2026}
+  {Bachelor's in Computer Science}
+  {}
+
+% ---------- Skills ----------
+\section{Technical Skills}
+\begin{resumeItems}
+  \item \textbf{Languages:} Go, Python, JavaScript/TypeScript
+  \item \textbf{Frameworks:} React, Next.js, Django, Django REST Framework, Gin, NestJS
+  \item \textbf{Backend \& Infra:} REST APIs, NATS (event-driven services), Docker, Docker Compose, CI/CD
+  \item \textbf{Databases:} PostgreSQL, MySQL, Redis
+  \item \textbf{Tools:} Git, GitHub, Linux, Vim/Neovim, Postman
+  \item \textbf{LeetCode:} 115+ problems solved
+\end{resumeItems}
+
+\end{document}
