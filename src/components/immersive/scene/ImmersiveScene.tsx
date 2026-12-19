@@ -16,19 +16,21 @@ import EducationStation from "./EducationStation";
 import ExperienceStation from "./ExperienceStation";
 import HomeStation from "./HomeStation";
 import MeshSea from "./MeshSea";
+import ProjectsStation from "./ProjectsStation";
 import { readPalette, type ScenePalette } from "./palette";
 import {
   HOME_CAMERA_POSITION,
   STATION_CENTERS,
   sampleCamera,
 } from "./path";
+import { dioramaFocus } from "./projects-layout";
 import { detectQ, QUALITY, type QualityTier } from "./quality";
 
 /** Bloom is its own chunk and only loads on the high tier. */
 const Effects = dynamic(() => import("./Effects"), { ssr: false });
 
-// Stations 5–8 (Projects, Skills, Resume, Contact) get beacons until slices D–E.
-const BEACON_CENTERS = STATION_CENTERS.slice(4);
+// Stations 6–8 (Skills, Resume, Contact) get beacons until slice E.
+const BEACON_CENTERS = STATION_CENTERS.slice(5);
 
 /** Dim amber rings marking the stations that are built in later slices. */
 function StationBeacons({
@@ -78,15 +80,21 @@ function StationBeacons({
 type RigProps = {
   progressRef: RefObject<number>;
   reduced: boolean;
+  /** Focused diorama index on the Projects station, or null for the path. */
+  focusProject: number | null;
 };
 
 /** Damped scroll-driven camera along the Catmull-Rom path. */
-function CameraRig({ progressRef, reduced }: RigProps) {
+function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const position = useMemo(() => new THREE.Vector3(), []);
   const target = useMemo(() => new THREE.Vector3(), []);
+  const focusPos = useMemo(() => new THREE.Vector3(), []);
+  const focusTarget = useMemo(() => new THREE.Vector3(), []);
   const current = useRef(progressRef.current ?? 0);
+  const focusBlend = useRef(0);
+  const lastFocus = useRef(-1);
 
   useFrame((_, delta) => {
     const goal = Math.min(1, Math.max(0, progressRef.current ?? 0));
@@ -106,6 +114,24 @@ function CameraRig({ progressRef, reduced }: RigProps) {
       position.sub(target).multiplyScalar(pull).add(target);
     }
 
+    // Diorama focus shot: blend from the path camera to the diorama shot.
+    if (focusProject !== null) {
+      dioramaFocus(focusProject, focusPos, focusTarget);
+      lastFocus.current = focusProject;
+    }
+    const focusGoal = focusProject !== null ? 1 : 0;
+    if (reduced) {
+      focusBlend.current = focusGoal;
+    } else {
+      const step = Math.min(delta, 0.05);
+      focusBlend.current +=
+        (focusGoal - focusBlend.current) * (1 - Math.exp(-5 * step));
+    }
+    if (focusBlend.current > 0.0005 && lastFocus.current >= 0) {
+      position.lerp(focusPos, focusBlend.current);
+      target.lerp(focusTarget, focusBlend.current);
+    }
+
     camera.position.copy(position);
     camera.lookAt(target);
   });
@@ -118,16 +144,20 @@ function Redraw({
   reduced,
   progress,
   palette,
+  focusProject,
+  showAllProjects,
 }: {
   reduced: boolean;
   progress: number;
   palette: ScenePalette;
+  focusProject: number | null;
+  showAllProjects: boolean;
 }) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     if (reduced) invalidate();
-  }, [reduced, progress, palette, invalidate]);
+  }, [reduced, progress, palette, focusProject, showAllProjects, invalidate]);
 
   return null;
 }
@@ -154,6 +184,9 @@ function SceneContents({
   reduced,
   progressRef,
   progress,
+  focusProject,
+  showAllProjects,
+  onSelectProject,
   onContextLost,
 }: {
   palette: ScenePalette;
@@ -161,9 +194,19 @@ function SceneContents({
   reduced: boolean;
   progressRef: RefObject<number>;
   progress: number;
+  focusProject: number | null;
+  showAllProjects: boolean;
+  onSelectProject: (index: number) => void;
   onContextLost: () => void;
 }) {
   const config = QUALITY[tier];
+  const gl = useThree((state) => state.gl);
+
+  // Vertical page scroll stays native on the canvas (dioramas need pointer
+  // events for hover and click).
+  useEffect(() => {
+    gl.domElement.style.touchAction = "pan-y";
+  }, [gl]);
 
   return (
     <>
@@ -191,8 +234,18 @@ function SceneContents({
         <ambientLight intensity={0.22} color={palette.sky} />
       )}
 
-      <CameraRig progressRef={progressRef} reduced={reduced} />
-      <Redraw reduced={reduced} progress={progress} palette={palette} />
+      <CameraRig
+        progressRef={progressRef}
+        reduced={reduced}
+        focusProject={focusProject}
+      />
+      <Redraw
+        reduced={reduced}
+        progress={progress}
+        palette={palette}
+        focusProject={focusProject}
+        showAllProjects={showAllProjects}
+      />
       <ContextWatcher onContextLost={onContextLost} />
 
       <MeshSea palette={palette} tier={tier} reduced={reduced} />
@@ -223,6 +276,16 @@ function SceneContents({
         shadow={config.shadows}
         progressRef={progressRef}
       />
+      <ProjectsStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+        showAll={showAllProjects}
+        focusIndex={focusProject}
+        onSelectProject={onSelectProject}
+      />
       <StationBeacons palette={palette} tier={tier} />
 
       {config.post && <Effects />}
@@ -237,6 +300,12 @@ type Props = {
   progress: number;
   reducedMotion: boolean;
   lowEnd: boolean;
+  /** Focused diorama on the Projects station (camera focus shot), or null. */
+  focusProject: number | null;
+  /** Show all projects: reveals the 3 non-featured dioramas. */
+  showAllProjects: boolean;
+  /** Called when a diorama is clicked or tapped. */
+  onSelectProject: (index: number) => void;
   onContextLost: () => void;
 };
 
@@ -251,6 +320,9 @@ export default function ImmersiveScene({
   progress,
   reducedMotion,
   lowEnd,
+  focusProject,
+  showAllProjects,
+  onSelectProject,
   onContextLost,
 }: Props) {
   const { resolvedTheme } = useTheme();
@@ -285,7 +357,7 @@ export default function ImmersiveScene({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10"
+      className="fixed inset-0 z-0"
       style={{ touchAction: "pan-y" }}
     >
       <Canvas
@@ -303,7 +375,7 @@ export default function ImmersiveScene({
           far: 200,
           position: HOME_CAMERA_POSITION,
         }}
-        style={{ pointerEvents: "none" }}
+        style={{ touchAction: "pan-y" }}
       >
         <SceneContents
           palette={palette}
@@ -311,6 +383,9 @@ export default function ImmersiveScene({
           reduced={reducedMotion}
           progressRef={progressRef}
           progress={progress}
+          focusProject={focusProject}
+          showAllProjects={showAllProjects}
+          onSelectProject={onSelectProject}
           onContextLost={onContextLost}
         />
       </Canvas>

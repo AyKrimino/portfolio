@@ -23,7 +23,7 @@ const CAMERA_POINTS: [number, number, number][] = [
   [8, 4.5, -6.0], // About
   [-7, 4.0, -21.0], // Experience
   [7, 4.4, -37.0], // Education
-  [-8, 5.0, -54.0], // Projects
+  [-6.6, 4.2, -55.6], // Projects (framed left of the panel)
   [8, 5.5, -72.0], // Skills
   [-6, 4.2, -89.0], // Resume
   [-4, 5.2, -105.0], // guide point (Resume -> Contact)
@@ -36,7 +36,7 @@ const TARGETS: [number, number, number][] = [
   [8, 2.0, -16],
   [-7, 2.0, -32],
   [7, 2.0, -48],
-  [-8, 1.5, -66],
+  [-6.4, 1.8, -66],
   [8, 3.0, -84],
   [-6, 2.2, -100],
   [0, 2.0, -118],

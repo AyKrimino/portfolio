@@ -3,6 +3,7 @@
 import { useProgress } from "@react-three/drei";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXPERIENCE } from "@/data/experience";
+import { projects } from "@/data/projects";
 import { setStoredMode } from "@/lib/immersive-storage";
 import ImmersiveCreditsDialog from "./ImmersiveCreditsDialog";
 import ImmersiveHud from "./ImmersiveHud";
@@ -12,30 +13,41 @@ import ImmersiveOutline from "./ImmersiveOutline";
 import AboutPanel from "./panels/AboutPanel";
 import EducationPanel from "./panels/EducationPanel";
 import ExperiencePanel from "./panels/ExperiencePanel";
+import ProjectPanel from "./panels/ProjectPanel";
 import ImmersiveScene from "./scene/ImmersiveScene";
 import StationActions, { type StationAction } from "./StationActions";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { useEligibility } from "./useEligibility";
 
-type PanelKind = "about" | "experience" | "education";
+type PanelKind = "about" | "experience" | "education" | "projects";
 
-/** Panel shown automatically when its station is active (slices C–E add more). */
+/** Panel shown automatically when its station is active (slice E adds more). */
 const PANEL_BY_STATION: (PanelKind | null)[] = [
   null,
   "about",
   "experience",
   "education",
-  null,
+  "projects",
   null,
   null,
   null,
 ];
+
+/** Project indices shown before "Show all projects" (data order). */
+const FEATURED_PROJECT_INDICES = projects
+  .map((project, index) => (project.isFeatured ? index : -1))
+  .filter((index) => index >= 0);
+
+/** Station action control for one diorama (focus target after close). */
+const projectActionId = (index: number) =>
+  `immersive-action-project-${projects[index].slug}`;
 
 /** DOM control that reopens each panel and takes focus back on close. */
 const PANEL_ACTION_ID: Record<PanelKind, string> = {
   about: "immersive-action-about",
   experience: "immersive-action-rack-1",
   education: "immersive-action-education",
+  projects: projectActionId(0),
 };
 
 /**
@@ -61,6 +73,8 @@ export default function ImmersiveShell() {
   const [expandedRole, setExpandedRole] = useState<string | null>(
     EXPERIENCE[0].id,
   );
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [focusedProject, setFocusedProject] = useState<number | null>(null);
 
   const stationRef = useRef(0);
   // Scroll progress 0..1 read per frame by the 3D camera rig.
@@ -230,6 +244,7 @@ export default function ImmersiveShell() {
       window.matchMedia("(max-width: 639px)").matches;
     setPanel(narrow ? null : (PANEL_BY_STATION[station] ?? null));
     setFocusPanel(false);
+    setFocusedProject(null);
     if (PANEL_BY_STATION[station] === "experience") {
       setExpandedRole(EXPERIENCE[0].id);
     }
@@ -240,12 +255,16 @@ export default function ImmersiveShell() {
       const panelEl = document.getElementById(`immersive-panel-${panel}`);
       const active = document.activeElement;
       if (panelEl && active instanceof HTMLElement && panelEl.contains(active)) {
-        restoreActionRef.current = PANEL_ACTION_ID[panel];
+        restoreActionRef.current =
+          panel === "projects" && focusedProject !== null
+            ? projectActionId(focusedProject)
+            : PANEL_ACTION_ID[panel];
       }
     }
     setPanel(null);
     setFocusPanel(false);
-  }, [panel]);
+    setFocusedProject(null);
+  }, [panel, focusedProject]);
 
   const openPanel = useCallback(
     (kind: PanelKind, roleId: string | undefined, actionId: string) => {
@@ -256,6 +275,33 @@ export default function ImmersiveShell() {
     },
     [],
   );
+
+  // Clicking a diorama (or its station action) focuses the camera on it and
+  // opens the Projects panel (or highlights the card when it is already open).
+  const handleSelectProject = useCallback(
+    (index: number) => {
+      const actionId = projectActionId(index);
+      setFocusedProject(index);
+      if (panel === "projects") {
+        restoreActionRef.current = actionId;
+      } else {
+        openPanel("projects", undefined, actionId);
+      }
+    },
+    [panel, openPanel],
+  );
+
+  const toggleShowAllProjects = useCallback(() => {
+    const next = !showAllProjects;
+    setShowAllProjects(next);
+    if (
+      !next &&
+      focusedProject !== null &&
+      !FEATURED_PROJECT_INDICES.includes(focusedProject)
+    ) {
+      setFocusedProject(null);
+    }
+  }, [showAllProjects, focusedProject]);
 
   // Return focus to the station action control after a panel closes.
   useEffect(() => {
@@ -373,6 +419,18 @@ export default function ImmersiveShell() {
         onSelect: () =>
           openPanel("education", undefined, "immersive-action-education"),
       });
+    } else if (station === 4) {
+      const indices = showAllProjects
+        ? projects.map((_, index) => index)
+        : FEATURED_PROJECT_INDICES;
+      for (const index of indices) {
+        const project = projects[index];
+        actions.push({
+          id: projectActionId(index),
+          label: `${project.shortTitle || project.title} diorama`,
+          onSelect: () => handleSelectProject(index),
+        });
+      }
     }
   }
 
@@ -391,6 +449,9 @@ export default function ImmersiveShell() {
           progress={progress}
           reducedMotion={eligibility.reducedMotion}
           lowEnd={eligibility.lowEnd}
+          focusProject={focusedProject}
+          showAllProjects={showAllProjects}
+          onSelectProject={handleSelectProject}
           onContextLost={handleContextLost}
         />
       ) : (
@@ -434,6 +495,15 @@ export default function ImmersiveShell() {
       )}
       {panel === "education" && (
         <EducationPanel onClose={closePanel} focusOnMount={focusPanel} />
+      )}
+      {panel === "projects" && (
+        <ProjectPanel
+          onClose={closePanel}
+          focusOnMount={focusPanel}
+          showAll={showAllProjects}
+          onToggleShowAll={toggleShowAllProjects}
+          focusedIndex={focusedProject}
+        />
       )}
       <StationActions actions={actions} />
 
