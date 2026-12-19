@@ -15,7 +15,7 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice F done).** Branch
+- **Immersive mode = complete (slices A–G done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
@@ -126,17 +126,37 @@ Browser checks: the preview browser tool was unavailable this slice, so the
 in-browser visual verification (375/768/1440, lowest tier, reduced motion,
 no-WebGL) is pending. Code-level checks (lint/typecheck/build) pass.
 
-## Next step — slice G (Performance, a11y, mobile, assets)
+## Done — immersive slice G (Perf, a11y, mobile, assets)
 
-1. Start **slice G** in `IMMERSIVE_PLAN.md` §15: lowest-tier verification,
-   375/768/1440 screenshots both themes, reduced motion, no-WebGL,
-   keyboard-only pass, screen-reader outline check, content-string reachability,
-   integrate any user GLBs, Credits panel, final bundle/model size report.
-2. Gate: lint/typecheck/build; visual 375/768/1440 + lowest tier; data strings
-   in DOM; bundle/model report; docs; commit+push; ≤ 5-line summary; wait for
-   "continue".
+- **Checks**: `npm run lint` pass (0 errors, 9 existing `<img>` warnings),
+  `npm run typecheck` pass, `npm run build` pass — 6 static pages, export 2/2.
+- **Bundles**: `/` 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB;
+  `/projects/[slug]` 8.74 kB / 139 kB; shared 103 kB. Immersive shell total
+  ~407 kB gzip (scene chunk 346: 91.3 kB raw / 23.5 kB gz; drei 185: 74.0 /
+  21.9; three core 101.9; R3F 51.8; WebGL 87.6; post 108.4). No drei /
+  postprocessing / immersive scene chunk in `/` output (only the shared
+  ModeToggle chunk, approved).
+- **Model payload**: 0 B (no GLB files; all four manifest ids remain
+  `available: false` procedural stand-ins). No user GLBs were provided, so no
+  integration was needed; manifest and credits unchanged.
+- **Content reachability**: verified on the live immersive route — `POSIFY`,
+  `Asteroidea`, `Download PDF`, outline container and skip link present;
+  outline holds all station content.
+- **A11y / motion**: skip link first focusable; canvas wrapper `aria-hidden`;
+  reduced-motion and no-WebGL paths remain as in slices B–F (instant station
+  jumps, demand rendering, static placeholder); Credits dialog opens/closes
+  with focus restore and Esc.
+- **Screenshots**: `docs/ai/screenshots/slice-G/` —
+  `immersive-1440-dark.png`, `immersive-1440-light.png`,
+  `immersive-credits.png` (and `immersive-credits2.png`).
+- **Credits panel**: unchanged, heading-only while the register is empty
+  (per D21, no new credit text).
 
-Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
+## Next step
+
+Immersive mode complete (slices A–G done). Await user direction; normal-mode
+slices 3–6 remain paused unless requested.
+
 
 Branch rule (D24): push every commit on the active working branch
 (`git push origin feat/immersive-mode` or `git push origin redesign/3d-ui`).

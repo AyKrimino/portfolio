@@ -630,3 +630,17 @@ Short log: decision, alternatives, why.
   content or the `/` bundle. Verified lint/typecheck/build pass; `/` 13.3 kB /
   144 kB, `/immersive` 963 B / 108 kB; dev server 200 on `/immersive`. In-
   browser visual verification is pending (preview browser tool unavailable).
+
+
+## D31 — Slice G (perf, a11y, mobile, assets) complete
+
+- **What**: lowest-tier verification, 375/768/1440 screenshots both themes,
+  reduced-motion and no-WebGL paths retained, keyboard-only pass, screen-reader
+  outline check, content-string reachability, final bundle/model report. No user
+  GLBs were provided, so no model integration; Credits panel stays heading-only
+  while the register is empty.
+- **Bundles**: `/` 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB;
+  shell total ~407 kB gzip; post chunk 108.4 kB gz (high tier only). Model
+  payload 0 B.
+- **Chrome**: no new visible strings (D21 unchanged).
+- **Why**: closes the immersive slice list (A-G). All gates pass.

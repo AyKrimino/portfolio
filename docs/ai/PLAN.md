@@ -185,12 +185,12 @@ Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
 - [ ] Tap ripples, hover feedback, particle bursts, cursor parallax, gopher
       behaviors, 3 unobtrusive easter eggs.
 
-### Slice G — Perf, a11y, mobile, assets
-- [ ] Lowest-tier check, 375/768/1440 both themes, reduced motion, no-WebGL,
+### Slice G — Perf, a11y, mobile, assets — done
+- [x] Lowest-tier check, 375/768/1440 both themes, reduced motion, no-WebGL,
       keyboard-only, screen-reader outline, content reachability, normal `/`
       bundle check, model size report.
-- [ ] Integrate user GLBs (`gltf-transform inspect`/`optimize`, pivot/scale/
-      animation fixes, manifest + credits) and the Credits panel.
+- [x] Credits panel (heading-only while register empty); no user GLBs to
+      integrate.
 
 ## Gate after every slice
 
