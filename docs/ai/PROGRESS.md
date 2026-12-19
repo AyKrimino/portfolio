@@ -15,21 +15,21 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice A done).** Branch
+- **Immersive mode = in progress (slice B done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
   this branch (D24). Never touch `main`.
 
-## Next step — slice B (scene foundation)
+## Next step — slice C (About, Experience, Education)
 
-1. Start **slice B** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: R3F `Canvas` inside
-   `ImmersiveShell` (replace the static backdrop), quality tiers, procedural
-   lighting + theme colors, scroll-driven camera path on the tall scroll driver
-   that is already wired (progress/station already tracked), Home station with
-   arch, mesh sea and the procedural gopher stand-in, pause/dispose/context
-   loss. Use `ModelOrFallback` + `model-config.ts` (stand-ins only until GLBs
-   exist).
+1. Start **slice C** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: About workbench
+   station with framed GIF in the DOM panel; Experience rack corridor with
+   approach lighting and click-expand panels; Education desk/books station
+   with in-progress pulse and the POSIFY case-study link. Add the matching DOM
+   panels (real copy from `src/data/*`), keep `ModelOrFallback` stand-ins for
+   `retro-terminal` until a GLB exists. Camera anchors, tiers, palette,
+   context loss and pause are already in place from slice B.
 2. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
    1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
    normal `/` bundle unchanged/small; report bundle and model sizes; update
@@ -43,6 +43,159 @@ Never push `main`.
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
+
+## Done — immersive slice B (scene foundation)
+
+Commit `26b36d3`. Files (new): `src/components/immersive/scene/{ImmersiveScene,
+HomeStation,MeshSea,Effects}.tsx`, `palette.ts`, `quality.ts`, `path.ts`.
+Modified: `ImmersiveShell.tsx` (mounts the scene behind the HUD, `progressRef`,
+context-loss state), `ImmersiveNotice.tsx` (context-loss variant with
+`Reload scene`).
+
+- **Canvas**: `ImmersiveScene` renders one R3F `Canvas` inside a fixed
+  full-viewport `aria-hidden`, `pointer-events-none` wrapper (`-z-10`) behind
+  the HUD and the DOM outline. Opaque sky background = `--background`; fog
+  from 22 to 82 matches the sky so far objects fade into it. The slice A CSS
+  glow backdrop stays only when WebGL is missing or after context loss.
+- **Tiers** (`quality.ts`, chosen once on mount; a low-end notice forces low):
+  high = dpr 2, antialias, 1024 directional shadow map (Home), ambient, sea
+  pulses, detail ring, bloom, fov 50; medium = dpr 1.5, antialias, no shadow,
+  no ambient, no bloom, fov 54; low = dpr 1, no antialias, no shadow, no
+  ambient, no bloom, no sea pulses, fewer segments, fov 62. Detection: low
+  when width < 768 or coarse pointer or memory/cores ≤ 4; high only when
+  width ≥ 1200 and memory/cores > 8; else medium.
+- **Lighting and palette** (`palette.ts`): hemisphere + one directional key
+  light (+ ambient on high), at most 3 lights. Colors resolve from CSS
+  variables (`--background`, `--card`/`--foreground`, `--secondary`/
+  `--muted-foreground`, `--muted-foreground`, `--signal`, `--chart-4`,
+  `--foreground`/`--card`, fixed near-black) through the same 1×1 canvas
+  helper as the hero, and refresh when `next-themes` `resolvedTheme` changes.
+  Light = warm paper sky with dark graphite objects; dark = graphite sky.
+- **Camera** (`path.ts`): 8 station anchors + 2 guide points (Home→About,
+  Resume→Contact) on one `CatmullRomCurve3`; camera position and look-at
+  target are sampled for scroll progress p (station i sits exactly at i/7)
+  into two reused vectors (no per-frame allocation). `CameraRig` damps
+  progress (~6/s) in `useFrame` from `progressRef` on the existing tall scroll
+  driver; reduced motion snaps to the station and redraws on demand. Portrait
+  screens pull the camera back (up to 1.9×) so the island and mascot fit at
+  375 px. Keyboard stepping and the HUD mini-map from slice A drive the same
+  scroll track.
+- **Home station** (`HomeStation.tsx`): floating island (cylinder + rim torus,
+  inner ring on medium/high), signal arch (plinth, two pillars, lintel,
+  emissive amber inner strips), floating amber octahedron glyph (procedural
+  signal mark, no 3D text fonts), amber light pool, and the gopher stand-in
+  through `ModelOrFallback id="gopher"` (no GLB yet → procedural stand-in:
+  13 spheres, 3 capsules, 2 teeth in 3 instanced draw calls with per-instance
+  palette colors). Idle bob/sway, glyph rotation and pulse; all off under
+  reduced motion. `StationBeacons` adds one dim amber ring at each future
+  station (7 instances, 1 draw call).
+- **Mesh sea** (`MeshSea.tsx`): one shader plane (1 draw call) at y = -1.35
+  with a hairline 4/16-unit grid, amber wave pulses spreading from Home
+  (medium/high), near/far distance fade; low tier keeps only the grid.
+- **Pause, dispose, post**: `frameloop` is `always` while visible, `never`
+  when `document.hidden`, `demand` under reduced motion (redraw on progress or
+  theme change). R3F disposes geometries/materials on unmount. `Effects`
+  (`@react-three/postprocessing` `EffectComposer` + `Bloom`, threshold 1,
+  intensity 0.55, mipmap blur) is a `next/dynamic` chunk loaded only on the
+  high tier; medium/low never download postprocessing.
+- **Context loss**: `webglcontextlost` → `preventDefault`, unmount the scene,
+  keep the CSS backdrop and DOM content, show the notice `The 3D scene
+  stopped responding. Reload the scene or use normal mode.` with `Reload
+  scene` (`location.reload()`) and `Exit to normal mode`. Reload rebuilds the
+  renderer.
+
+Checks (slice B):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` bundle | 13.2 kB / 143 kB (slice A build: 13.3 / 143); no normal-mode source changed |
+| `/immersive` route | 963 B / 108 kB |
+| `/` chunks | no drei, GLTFLoader, postprocessing, `Effects`, scene or `/immersive` code or requests |
+| `/` text | 10079 chars desktop (unchanged from slice A, baseline + approved chrome) |
+| Immersive DOM | outline 7 projects, 2 roles, 2 education entries, 34 skill rows, resume link, 3 contact links; canonical `https://aykrimino.github.io/portfolio/`; title `Ayoub Krimi — Immersive 3D Mode` |
+
+Bundle — slice B build:
+
+| Route | Slice A | Slice B | Delta vs slice A |
+| --- | --- | --- | --- |
+| `/` | 13.3 kB / 143 kB | 13.2 kB / 143 kB | 0 kB / 0 |
+| `/immersive` | 949 B / 108 kB | 963 B / 108 kB | +14 B / 0 |
+| `/projects/[slug]` | 8.75 kB / 139 kB | 8.75 kB / 139 kB | 0 |
+| `/_not-found` | 995 B / 104 kB | 995 B / 104 kB | 0 |
+| shared by all | 103 kB | 103 kB | 0 |
+
+Immersive dynamic shell chunks (loaded on `/immersive`, never on `/`):
+
+| Chunk | gzip | brotli |
+| --- | --- | --- |
+| `94` scene, camera rig, Home station, mesh sea, path, palette (38.0 kB raw) | 12.0 kB | 10.4 kB |
+| `851` immersive helper (14.7 kB raw) | 5.7 kB | 5.1 kB |
+| `152` immersive helper (13.4 kB raw) | 5.3 kB | 4.4 kB |
+| `639` shared helper chunk (32.3 kB raw) | 10.7 kB | 9.3 kB |
+| `139` drei `useGLTF` / GLTFLoader for `ModelOrFallback` (71.7 kB raw) | 21.4 kB | 18.6 kB |
+| `bd904a5c` three core (384 kB raw) | 100.2 kB | 80.7 kB |
+| `e49654ac` `@react-three/fiber` (161.9 kB raw) | 50.7 kB | 44.5 kB |
+| `b536a0f1` three WebGL (359.8 kB raw) | 86.1 kB | 71.8 kB |
+| **Total immersive shell** | **292.1 kB** | **244.8 kB** |
+
+High-tier-only post chunks (loaded only when high tier is active):
+`a3cd4a83` postprocessing 17.2 kB gz / 15.0 kB br, `347` 3.6 / 3.1, `380`
+0.2 / 0.2 → **21.0 kB gzip / 18.3 kB brotli** (guide ≤ ~60 kB).
+
+- Budget note: the shell + scene dynamic total is 292.1 kB gzip (guide: shell
+  + HUD ≤ ~250 kB, 3D scene chunks ≤ ~450 kB total). It is under the combined
+  3D-scene guide but 42 kB over the shell-only guide; 21.4 kB of that is
+  GLTFLoader, which loads with `ModelOrFallback` even though no GLB exists yet
+  (flag 14).
+- Hero lazy 3D set on `/` unchanged (same 4 files: three core, R3F, three
+  WebGL, hero scene chunk ≈ 245 kB gzip); no three code is shared from
+  `/immersive` into `/` and vice versa beyond the cached chunk files.
+- Model payload: 0 B (no GLB files yet).
+
+Browser checks (dev server, headless Chromium):
+
+- 1440×900 dark + light: one canvas in the fixed `aria-hidden` wrapper behind
+  the HUD; scene shows the Home island, signal arch with glowing strips,
+  floating amber glyph, gopher stand-in, mesh sea grid and amber pulses,
+  light pool; no horizontal overflow (scrollWidth 1425 < 1440); no console or
+  page errors.
+- High tier forced (memory/cores 16, DPR 2): canvas 2850×1800, `Effects` bloom
+  chunk requested, shadow and bloom render, no errors.
+- Low tier: 375×812 (width < 768) renders the low tier and the portrait
+  camera pull-back fits island, arch and gopher; low-end signals (memory 2,
+  cores 2) show the notice, `Continue anyway` forces the low tier (no shadow,
+  no bloom, no sea pulses, no detail ring); no errors.
+- 768×1024 light: medium tier renders, no horizontal overflow, HUD mini-map
+  works.
+- Scroll + keyboard: scrolling to 4/7 shows `Station 5 of 8` and `57%` with
+  the camera on the Projects beacon; `Home` key returns to `Station 1 of 8`;
+  `ArrowDown` steps to `Station 2 of 8`; mobile station menu jump to
+  Experience shows `Station 3 of 8`; no errors.
+- Theme: toggling `Toggle dark mode` switches palette live (dark → light) with
+  no reload and no errors.
+- Reduced motion: notice appears; `Continue anyway` mounts the scene with
+  demand rendering; two screenshots 900 ms apart are byte-identical; ArrowDown
+  still steps to station 2 (one static frame per station); no errors.
+- Context loss (`WEBGL_lose_context.loseContext()`): canvas unmounts, notice
+  text `The 3D scene stopped responding.` with `Reload scene` and `Exit to
+  normal mode` shows, DOM content stays; `Reload scene` reloads and the canvas
+  returns; no errors.
+- `/`: no immersive wrapper, outline or chunk requests; text 10079 chars.
+- Screenshots (10): `docs/ai/screenshots/slice-B/` —
+  `immersive-1440-dark-home`, `immersive-1440-light-home`,
+  `immersive-1440-dark-high-tier`, `immersive-1440-dark-low-tier`,
+  `immersive-1440-dark-station5`, `immersive-1440-light-reduced-motion`,
+  `immersive-1440-dark-context-lost`, `immersive-768-light-home`,
+  `immersive-375-light-home`, `immersive-375-dark-home` (all `.png`).
+
+Notes: stations 2–8 show only a dim beacon ring until slices C–E build their
+sets. Headless Chromium reports DPR 1 and default memory/cores, so the medium
+tier is the default headless result; high and low were forced with device
+signal overrides. The gopher stands on the island front-right; its stand-in is
+procedural until a GLB is placed in `public/models/`.
 
 ## Done — immersive slice A (mode switch and scaffold)
 
@@ -336,6 +489,16 @@ Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,
     absent in the static export).
 13. Immersive loading overlay completes within 2 frames until assets exist;
     real model progress via drei `useProgress` is wired but idle (no GLBs yet).
+14. Immersive dynamic shell total is 292.1 kB gzip (scene 12.0, three core
+    100.2, R3F 50.7, three WebGL 86.1, helpers 10.7 + 5.7 + 5.3, GLTFLoader
+    21.4). It is under the ≤ ~450 kB 3D-scene guide but over the ~250 kB
+    shell+HUD guide by 42 kB; GLTFLoader (21.4 kB) is avoidable until a GLB
+    exists (flag for slice G). Post chunks 21.0 kB gzip load on high tier only.
+15. D21 chrome addendum from slice B (context loss, planned in
+    `IMMERSIVE_PLAN.md` §3): `The 3D scene stopped responding. Reload the scene
+    or use normal mode.` and `Reload scene`. Logged in D26.
+16. Stations 2–8 show only a dim beacon ring in the scene until slices C–E;
+    the camera path and beacons are in place.
 
 ## How to run and verify
 
@@ -375,4 +538,5 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
 - `feat/immersive-mode` (from `3a7359b`): immersive docs `b1cdfb6`, push-rule
   docs `df621d5`; slice A commits (deps, nav/CTA/card, immersive scaffold, docs)
-  pushed to `origin/feat/immersive-mode`.
+  pushed to `origin/feat/immersive-mode`; slice B scene commit `26b36d3` and
+  its docs commit (this file), both pushed to `origin/feat/immersive-mode`.

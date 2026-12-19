@@ -345,3 +345,66 @@ Short log: decision, alternatives, why.
   reaches `/` beyond the small toggle/CTA/card. Verified bundle: `/` 13.3 kB /
   143 kB (+1.8/+2 kB vs slice 2, within the ~+2 kB target).
 
+## D26 — Immersive slice B implementation notes
+
+- **Scene module**: `src/components/immersive/scene/` — `ImmersiveScene.tsx`
+  (one R3F `Canvas` + lights + fog + background, camera rig, redraw helper,
+  context watcher, station beacons), `HomeStation.tsx`, `MeshSea.tsx`,
+  `Effects.tsx`, `palette.ts`, `quality.ts`, `path.ts`. Mounted by
+  `ImmersiveShell` only when eligibility is checked, WebGL exists and the
+  context is not lost; the slice A CSS glow backdrop stays as the fallback.
+  No dependency added; drei is used only through `ModelOrFallback`
+  (`useGLTF`), postprocessing only through the lazy `Effects` chunk.
+- **World layout** (`path.ts`): station centres at Home (0, 0, 0), About
+  (8, 0.4, -16), Experience (-7, -0.2, -32), Education (7, 0.5, -48), Projects
+  (-8, 0, -66), Skills (8, 1.2, -84), Resume (-6, 0.3, -100), Contact
+  (0, 0, -118). Camera anchors + 2 guide points (Home→About, Resume→Contact)
+  form one `CatmullRomCurve3`; station i maps to scroll progress i/7 exactly.
+  Home: camera (0, 3.0, 10.5) looking at (0, 2.0, 0).
+- **Scroll driver**: the tall native spacer and scroll/state/keyboard/mini-map
+  logic from slice A are unchanged; the shell now also writes `progressRef`
+  (read per frame by `CameraRig`, damped ~6/s). Under reduced motion the rig
+  snaps and the canvas uses `frameloop="demand"`, redrawn on progress/theme
+  changes. Pause when the tab is hidden (`frameloop="never"`).
+- **Portrait framing**: `CameraRig` multiplies the camera-target offset when
+  aspect < 0.75 (`clamp(0.75 / aspect, 1, 1.9)`), so the 375 px portrait view
+  fits island, arch and gopher without changing the anchor data. Low-tier fov
+  62, medium 54, high 50.
+- **Quality tiers** (`quality.ts`): high = dpr 2, antialias, shadow map 1024
+  (directional, Home only), ambient, sea pulses, detail ring, bloom, fov 50;
+  medium = dpr 1.5, antialias, no shadow/ambient/bloom, fov 54; low = dpr 1,
+  no antialias/shadow/ambient/bloom/pulses, fewer radial/torus segments and
+  no inner island ring, fov 62. Detection: low if width < 768 or coarse
+  pointer or memory/cores ≤ 4; high if width ≥ 1200 and memory/cores > 8;
+  else medium. The low-end eligibility notice forces low (`lowEnd` prop).
+- **Bloom**: `Effects.tsx` (`EffectComposer` + `Bloom`, threshold 1,
+  intensity 0.55, mipmap blur) is loaded through `next/dynamic` inside the
+  scene and rendered only on high. Postprocessing chunk ≈ 21.0 kB gzip, not
+  downloaded on medium/low.
+- **Palette**: `readPalette(isDark)` reads CSS custom properties through the
+  same 1×1 canvas color resolver as the hero scene (`--background` sky, `--card`
+  / `--foreground` body, `--secondary`/`--muted-foreground` panels,
+  `--muted-foreground` hairline, `--signal` accent, `--chart-4` mascot tan,
+  `--foreground`/`--card` paper, fixed near-black ink). Opaque scene
+  background = sky (per plan: fog matches page background); no transparent
+  canvas needed. At most 3 lights: hemisphere + directional (+ ambient on
+  high).
+- **Home station**: procedural island, arch, floating octahedron glyph (no
+  text/font in 3D), light pool, gopher stand-in via `ModelOrFallback
+  id="gopher"` (still `available: false`, so no GLB request). Instanced gopher
+  parts: spheres, capsules, teeth = 3 draw calls. Future stations get one
+  instanced ring beacon each (7 rings, 1 draw call) so the camera path has
+  visible markers; their sets arrive in slices C–E.
+- **Context loss chrome (D21 addendum, planned in IMMERSIVE_PLAN §3)**: on
+  `webglcontextlost` the scene unmounts, the CSS backdrop returns, and the
+  notice reads `The 3D scene stopped responding. Reload the scene or use
+  normal mode.` with buttons `Reload scene` (`location.reload()`) and `Exit to
+  normal mode`. No `Continue anyway` on this notice.
+- **Why**: slice B proves the world, camera path and performance tiers on the
+  real scroll driver before stations C–E add set pieces. Normal mode is not
+  changed (`/` 13.2 kB / 143 kB; same chunks, no immersive requests).
+  Immersive shell dynamic total 292.1 kB gzip / 244.8 kB brotli: under the
+  ~450 kB 3D-scene guide, 42 kB over the shell+HUD guide because three WebGL
+  and R3F now load with the shell; GLTFLoader 21.4 kB is deferred-worthy until
+  a GLB exists (flag 14).
+

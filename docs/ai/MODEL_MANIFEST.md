@@ -32,6 +32,10 @@ have `available: false` (no GLB in `public/models/` yet), so the procedural
 stand-ins render and no network request is made. Set `available: true` after
 adding the file and tuning scale/offset/rotation.
 
+Slice B uses `ModelOrFallback id="gopher"` on the Home island: no GLB exists
+(`available: false`), so the procedural gopher stand-in renders (3 instanced
+draw calls) and no model request is made.
+
 Everything else (arch, racks, desk, books, blackboard, open book, constellation,
 lectern, contact pedestal, particles, mesh sea) is procedural only.
 

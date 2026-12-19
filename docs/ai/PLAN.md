@@ -10,7 +10,7 @@ History: slice 1 `870fc1d`, slice 2 `72ee4cd`.
 - **Normal mode** = the site after slice 2. **Paused.** Slices 3–6 below do
   not run now. Only minimal real-bug fixes (contrast, broken layout), logged in
   `DECISIONS.md`.
-- **Immersive mode** = **in progress** (docs stage, waiting for approval).
+- **Immersive mode** = **in progress** (slice B done, slice C next).
   See `IMMERSIVE_PLAN.md` for the full plan; slice list copied below.
 
 ## Phase 1 decision gate — concept options
@@ -161,12 +161,13 @@ Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
 - [x] Static DOM outline of all content, skip link; `ModelOrFallback` + config
       map; `/` bundle check (no immersive chunks).
 
-### Slice B — Scene foundation
-- [ ] Canvas, quality tiers, procedural lighting, theme colors, pause/dispose,
-      context loss.
-- [ ] Scroll-driven camera path on a tall native container; keyboard stepping;
+### Slice B — Scene foundation [done]
+- [x] Canvas, quality tiers, procedural lighting, theme colors, pause/dispose,
+      context loss (`26b36d3`).
+- [x] Scroll-driven camera path on a tall native container; keyboard stepping;
       HUD (station, progress, clickable mini-map).
-- [ ] Home station + procedural gopher stand-in.
+- [x] Home station + procedural gopher stand-in (arch, glyph, mesh sea,
+      station beacons).
 
 ### Slice C — About, Experience, Education
 - [ ] Stations + DOM panels; rack corridor lights up on approach, expands on

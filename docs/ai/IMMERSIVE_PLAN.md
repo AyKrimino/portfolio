@@ -6,7 +6,7 @@ path.
 
 - Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Push every
   commit to `origin/feat/immersive-mode` (D24).
-- Status: **approved (Variant A, 2026-12-19); slice A done, slice B next.**
+- Status: **approved (Variant A, 2026-12-19); slice B done, slice C next.**
 - Slices A–G are listed at the bottom. After each slice: checks, visual check,
   content check, bundle/model report, docs, commits, ≤ 5-line summary, wait for
   "continue".
@@ -205,6 +205,8 @@ text and are listed in `DECISIONS.md`:
 - Screen-reader-only outline headings: station names only; everything else is
   the real content.
 - Credits panel: asset names, authors, licenses, URLs (see `CREDITS.md`).
+- Context-loss notice (slice B, §3): `The 3D scene stopped responding. Reload
+  the scene or use normal mode.` and `Reload scene` (logged in D26).
 
 No other new visible text. Decorative in-canvas labels (numbers, glyphs) are
 `aria-hidden` and not translated from copy.
@@ -372,10 +374,11 @@ the bar; logged as a bug/contrast fix in `DECISIONS.md`.
   loading screen with real progress + switch escape; exit control; static DOM
   outline of all content; skip link; `ModelOrFallback` component + config map
   (with placeholder models); normal-mode `/` bundle check (no immersive chunks).
-- **B — Scene foundation**: R3F Canvas, quality tiers, procedural lighting +
-  theme colors, scroll-driven camera path on a tall native container, keyboard
-  stepping, HUD (station name, progress bar, mini-map), Home station with
-  procedural arch, mesh sea and gopher stand-in; pause/dispose/context loss.
+- **B — Scene foundation** (done, commit `26b36d3`): R3F Canvas, quality tiers,
+  procedural lighting + theme colors, scroll-driven camera path on a tall
+  native container, keyboard stepping, HUD (station name, progress bar,
+  mini-map), Home station with procedural arch, mesh sea and gopher stand-in;
+  pause/dispose/context loss.
 - **C — About, Experience, Education**: workbench + framed GIF panel; rack
   corridor with approach lighting and click-expand panels; desk/books station
   with in-progress pulse and case-study link.
