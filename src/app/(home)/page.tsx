@@ -7,6 +7,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import ResumeSection from "@/components/ResumeSection";
 import SkillsSection from "@/components/SkillsSection";
 import StickyNav from "@/components/StickyNav";
+import ModeReturnCard from "@/components/ModeReturnCard";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <ResumeSection />
         <ContactSection />
       </main>
+      <ModeReturnCard />
     </>
   );
 }

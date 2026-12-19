@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "./ui/sheet";
 import { Menu } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import ModeToggle from "./ModeToggle";
 
 const NAV_ITEMS = [
   { id: "hero-section", label: "Home" },
@@ -65,7 +66,7 @@ export default function StickyNav() {
               <li key={item.id} className="h-14">
                 <a
                   href={`#${item.id}`}
-                  className={`relative flex h-full items-center px-3 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard ${
+                  className={`relative flex h-full items-center px-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard lg:px-3 ${
                     active === item.id
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -84,7 +85,13 @@ export default function StickyNav() {
             ))}
           </ul>
 
-          <div className="hidden md:flex flex-1 justify-end">
+          <div className="hidden md:flex flex-1 items-center justify-end gap-1">
+            <span className="lg:hidden">
+              <ModeToggle mode="normal" compact />
+            </span>
+            <span className="hidden lg:inline-flex">
+              <ModeToggle mode="normal" />
+            </span>
             <ThemeToggle />
           </div>
 
@@ -125,10 +132,16 @@ export default function StickyNav() {
                       </a>
                     </SheetClose>
                   ))}
+                  <div className="mt-4 border-t border-border pt-4">
+                    <ModeToggle mode="normal" />
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
-            <ThemeToggle />
+            <div className="flex items-center gap-1">
+              <ModeToggle mode="normal" compact />
+              <ThemeToggle />
+            </div>
           </div>
         </nav>
       </div>

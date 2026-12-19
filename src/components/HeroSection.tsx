@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Box, Sparkles } from "lucide-react";
+import { setStoredMode } from "@/lib/immersive-storage";
 import HeroTopology from "./three/HeroTopology";
 
 const GOPHERS = [
@@ -83,6 +85,14 @@ const HeroSection = () => {
             <Sparkles className="h-4 w-4 text-muted-foreground transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
             Contact Me
           </a>
+          <Link
+            href="/immersive"
+            onClick={() => setStoredMode("3d")}
+            className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-border px-5 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent"
+          >
+            <Box className="h-4 w-4 text-muted-foreground transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
+            Explore in 3D
+          </Link>
         </div>
       </div>
 
