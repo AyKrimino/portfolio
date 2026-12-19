@@ -10,7 +10,8 @@
 - **Phase 2, slice 1** (tokens, type scale, theming, layout shell, nav): **done**
   (`870fc1d`).
 - **Phase 2, slice 2** (hero restyle + 3D topology scene): **done** (`72ee4cd`).
-  Branch: `redesign/3d-ui` (never commit/push/merge to `main`).
+  Branch: `redesign/3d-ui` (never commit/push/merge to `main`). Always push
+  every commit to the remote branch (`git push origin redesign/3d-ui`).
 - Section interiors 3–8 still use their old internal markup with the new tokens
   (restyled in slices 3–5).
 
@@ -28,7 +29,8 @@
    not imported anywhere yet, so check first-load JS growth when adding it.
 5. Verify: `npm run lint`, `npm run typecheck`, `npm run build`; text diff;
    screenshots at 375/768/1440 both themes to `docs/ai/screenshots/slice-3`;
-   update docs; commit; ≤ 5-line summary; wait for "continue".
+   update docs; commit; push `redesign/3d-ui` to origin; ≤ 5-line summary;
+   wait for "continue".
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
@@ -210,6 +212,7 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
 
 ## Last commits
 
+- All commits below are pushed to `origin/redesign/3d-ui`.
 - Base on `main`: `a1c8bfa` (feat: update resume).
 - Docs: `95a86c3`; npm switch: `b51f27c`; CI switch: `ebbad3d`; lint ignore:
   `f752412`; deps: `ca2d00f`; slice 1: `7ef71ad`, `870fc1d`; slice 2:

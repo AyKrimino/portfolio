@@ -15,6 +15,8 @@ status, the exact next step and how to verify. Resume from that file alone.
 ## Hard rules
 
 - Work only on `redesign/3d-ui`. Never commit to, push to or merge into `main`.
+- Always push to the remote branch after each commit: `git push origin redesign/3d-ui`.
+  Never push to another branch and never force-push.
 - Never edit `.github/workflows/deploy.yml` (the npm switch was the only approved
   exception). No force-push or destructive git commands.
 - Content freeze: no changes to copy, links, dates, projects, resume PDF, data files,
@@ -24,7 +26,8 @@ status, the exact next step and how to verify. Resume from that file alone.
   `next/dynamic` with `ssr: false`, behind a static placeholder.
 - After every slice: `npm run lint`, `npm run typecheck`, `npm run build` must pass;
   check 375/768/1440; visible text must match `docs/ai/baseline/`; update
-  `docs/ai/PROGRESS.md`; commit (conventional messages); report ≤ 5 lines; wait for "continue".
+  `docs/ai/PROGRESS.md`; commit (conventional messages); push
+  `redesign/3d-ui` to origin; report ≤ 5 lines; wait for "continue".
 
 ## Quick commands
 

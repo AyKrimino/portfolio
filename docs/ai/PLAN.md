@@ -135,4 +135,4 @@ IntersectionObserver (2 deps).
 
 `npm run lint`, `npm run typecheck`, `npm run build` all pass → visual check at 375,
 768, 1440 → visible text identical to baseline → update `PROGRESS.md` → commit →
-≤ 5-line summary → wait for "continue".
+push `redesign/3d-ui` to origin → ≤ 5-line summary → wait for "continue".

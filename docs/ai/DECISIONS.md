@@ -174,3 +174,11 @@ Short log: decision, alternatives, why.
 - **Cost**: lazy 3D chunks total 251.6 kB gzip / 209.1 kB brotli (scene 8.2,
   R3F 52.0, three core 103.1, three WebGL 88.3 gzip). 1.6 kB over the ~250 kB gz
   guide; flagged in `PROGRESS.md`.
+
+## D17 — Always push to the remote branch (user rule)
+
+- **Decision**: after every commit, push `redesign/3d-ui` to `origin`
+  (`git push origin redesign/3d-ui`). This applies to docs commits too. Never
+  push to `main` or another branch, and never force-push.
+- **Why**: the user asked to always keep the remote branch up to date.
+  Recorded in `AGENTS.md`, `PROGRESS.md`, `PLAN.md` and here.
