@@ -81,6 +81,8 @@ export default function ImmersiveShell() {
   );
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
+  // Easter egg 3: tracks the last two typed keys for the "go" trigger.
+  const keyBufferRef = useRef("");
 
   const stationRef = useRef(0);
   // Scroll progress 0..1 read per frame by the 3D camera rig.
@@ -240,6 +242,35 @@ export default function ImmersiveShell() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, creditsOpen]);
+
+  // Easter egg 3: typing "go" (no panel open, not in an input) makes the
+  // gopher run across the path once.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (panel || creditsOpen || menuOpen) return;
+      const target = event.target as HTMLElement | null;
+      if (target) {
+        const tag = target.tagName;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        )
+          return;
+      }
+      if (event.key.length !== 1) return;
+      keyBufferRef.current = (keyBufferRef.current + event.key.toLowerCase()).slice(
+        -2,
+      );
+      if (keyBufferRef.current === "go") {
+        keyBufferRef.current = "";
+        window.dispatchEvent(new CustomEvent("immersive:gopher-run"));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [panel, creditsOpen, menuOpen]);
 
   // Each station with content panels shows its panel when it becomes active
   // from 640 px up. On phones the scene stays visible first; the station's
