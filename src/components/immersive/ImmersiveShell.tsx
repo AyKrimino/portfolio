@@ -2,15 +2,41 @@
 
 import { useProgress } from "@react-three/drei";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { EXPERIENCE } from "@/data/experience";
 import { setStoredMode } from "@/lib/immersive-storage";
 import ImmersiveCreditsDialog from "./ImmersiveCreditsDialog";
 import ImmersiveHud from "./ImmersiveHud";
 import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
 import ImmersiveNotice from "./ImmersiveNotice";
 import ImmersiveOutline from "./ImmersiveOutline";
+import AboutPanel from "./panels/AboutPanel";
+import EducationPanel from "./panels/EducationPanel";
+import ExperiencePanel from "./panels/ExperiencePanel";
 import ImmersiveScene from "./scene/ImmersiveScene";
+import StationActions, { type StationAction } from "./StationActions";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { useEligibility } from "./useEligibility";
+
+type PanelKind = "about" | "experience" | "education";
+
+/** Panel shown automatically when its station is active (slices C–E add more). */
+const PANEL_BY_STATION: (PanelKind | null)[] = [
+  null,
+  "about",
+  "experience",
+  "education",
+  null,
+  null,
+  null,
+  null,
+];
+
+/** DOM control that reopens each panel and takes focus back on close. */
+const PANEL_ACTION_ID: Record<PanelKind, string> = {
+  about: "immersive-action-about",
+  experience: "immersive-action-rack-1",
+  education: "immersive-action-education",
+};
 
 /**
  * Immersive mode shell: eligibility checks, loading screen, HUD with progress
@@ -30,10 +56,17 @@ export default function ImmersiveShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [panel, setPanel] = useState<PanelKind | null>(null);
+  const [focusPanel, setFocusPanel] = useState(false);
+  const [expandedRole, setExpandedRole] = useState<string | null>(
+    EXPERIENCE[0].id,
+  );
 
   const stationRef = useRef(0);
   // Scroll progress 0..1 read per frame by the 3D camera rig.
   const progressRef = useRef(0);
+  // Station action control to refocus when a panel closes.
+  const restoreActionRef = useRef<string | null>(null);
 
   // Remember the 3D choice and finish the boot frame.
   useEffect(() => {
@@ -188,6 +221,67 @@ export default function ImmersiveShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, creditsOpen]);
 
+  // Each station with content panels shows its panel when it becomes active
+  // from 640 px up. On phones the scene stays visible first; the station's
+  // action button opens the bottom sheet on demand.
+  useEffect(() => {
+    const narrow =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 639px)").matches;
+    setPanel(narrow ? null : (PANEL_BY_STATION[station] ?? null));
+    setFocusPanel(false);
+    if (PANEL_BY_STATION[station] === "experience") {
+      setExpandedRole(EXPERIENCE[0].id);
+    }
+  }, [station]);
+
+  const closePanel = useCallback(() => {
+    if (panel) {
+      const panelEl = document.getElementById(`immersive-panel-${panel}`);
+      const active = document.activeElement;
+      if (panelEl && active instanceof HTMLElement && panelEl.contains(active)) {
+        restoreActionRef.current = PANEL_ACTION_ID[panel];
+      }
+    }
+    setPanel(null);
+    setFocusPanel(false);
+  }, [panel]);
+
+  const openPanel = useCallback(
+    (kind: PanelKind, roleId: string | undefined, actionId: string) => {
+      restoreActionRef.current = actionId;
+      if (roleId) setExpandedRole(roleId);
+      setFocusPanel(true);
+      setPanel(kind);
+    },
+    [],
+  );
+
+  // Return focus to the station action control after a panel closes.
+  useEffect(() => {
+    if (panel !== null) return;
+    const actionId = restoreActionRef.current;
+    if (!actionId) return;
+    restoreActionRef.current = null;
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(actionId)?.focus();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [panel]);
+
+  // Escape closes the open station panel.
+  useEffect(() => {
+    if (!panel || creditsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePanel();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [panel, creditsOpen, closePanel]);
+
   // Deep links: /immersive#projects-section opens on that station. The
   // browser's native fragment jump targets the sr-only outline at the top, so
   // apply the station scroll again after load and on hash changes.
@@ -238,6 +332,50 @@ export default function ImmersiveShell() {
       eligibility.reasons.length > 0 &&
       (hard || !override));
 
+  // DOM controls for the current station's clickable canvas objects. They
+  // show when the panel is closed and reopen it with focus moved inside.
+  const actions: StationAction[] = [];
+  if (panel === null) {
+    if (station === 1) {
+      actions.push({
+        id: "immersive-action-about",
+        label: "About workbench",
+        onSelect: () =>
+          openPanel("about", undefined, "immersive-action-about"),
+      });
+    } else if (station === 2) {
+      actions.push(
+        {
+          id: "immersive-action-rack-1",
+          label: "Server rack 1",
+          onSelect: () =>
+            openPanel(
+              "experience",
+              EXPERIENCE[0].id,
+              "immersive-action-rack-1",
+            ),
+        },
+        {
+          id: "immersive-action-rack-2",
+          label: "Server rack 2",
+          onSelect: () =>
+            openPanel(
+              "experience",
+              EXPERIENCE[1].id,
+              "immersive-action-rack-2",
+            ),
+        },
+      );
+    } else if (station === 3) {
+      actions.push({
+        id: "immersive-action-education",
+        label: "Education desk",
+        onSelect: () =>
+          openPanel("education", undefined, "immersive-action-education"),
+      });
+    }
+  }
+
   return (
     <div className="relative isolate min-h-screen text-foreground">
       <a
@@ -280,6 +418,24 @@ export default function ImmersiveShell() {
       />
 
       <ImmersiveOutline onJumpToStation={handleJumpToStation} />
+
+      {panel === "about" && (
+        <AboutPanel onClose={closePanel} focusOnMount={focusPanel} />
+      )}
+      {panel === "experience" && (
+        <ExperiencePanel
+          onClose={closePanel}
+          focusOnMount={focusPanel}
+          expandedId={expandedRole}
+          onToggle={(id) =>
+            setExpandedRole((current) => (current === id ? null : id))
+          }
+        />
+      )}
+      {panel === "education" && (
+        <EducationPanel onClose={closePanel} focusOnMount={focusPanel} />
+      )}
+      <StationActions actions={actions} />
 
       {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />

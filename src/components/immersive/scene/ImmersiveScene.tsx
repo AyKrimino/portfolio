@@ -11,6 +11,9 @@ import {
   type RefObject,
 } from "react";
 import * as THREE from "three";
+import AboutStation from "./AboutStation";
+import EducationStation from "./EducationStation";
+import ExperienceStation from "./ExperienceStation";
 import HomeStation from "./HomeStation";
 import MeshSea from "./MeshSea";
 import { readPalette, type ScenePalette } from "./palette";
@@ -24,7 +27,8 @@ import { detectQ, QUALITY, type QualityTier } from "./quality";
 /** Bloom is its own chunk and only loads on the high tier. */
 const Effects = dynamic(() => import("./Effects"), { ssr: false });
 
-const BEACON_CENTERS = STATION_CENTERS.slice(1);
+// Stations 5–8 (Projects, Skills, Resume, Contact) get beacons until slices D–E.
+const BEACON_CENTERS = STATION_CENTERS.slice(4);
 
 /** Dim amber rings marking the stations that are built in later slices. */
 function StationBeacons({
@@ -197,6 +201,27 @@ function SceneContents({
         tier={tier}
         reduced={reduced}
         shadow={config.shadows}
+      />
+      <AboutStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+      />
+      <ExperienceStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+      />
+      <EducationStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
       />
       <StationBeacons palette={palette} tier={tier} />
 

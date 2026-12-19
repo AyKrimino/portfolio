@@ -1,20 +1,12 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
 import ModelOrFallback from "../ModelOrFallback";
+import { InstancedParts, type Part } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
-
-type Vec3 = [number, number, number];
-
-type Part = {
-  p: Vec3;
-  s: Vec3;
-  r?: Vec3;
-  tone: keyof ScenePalette;
-};
 
 /** Gopher stand-in, sphere parts (one instanced draw call). */
 const GOPHER_SPHERES: Part[] = [
@@ -46,54 +38,8 @@ const GOPHER_TEETH: Part[] = [
   { p: [0.05, 0.96, 0.335], s: [0.075, 0.11, 0.04], tone: "paper" },
 ];
 
-type InstancedPartsProps = {
-  parts: Part[];
-  palette: ScenePalette;
-  castShadow: boolean;
-  children: ReactNode;
-};
-
-/** One instanced mesh with per-instance transforms and palette colors. */
-function InstancedParts({
-  parts,
-  palette,
-  castShadow,
-  children,
-}: InstancedPartsProps) {
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-
-  useEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-    const dummy = new THREE.Object3D();
-    parts.forEach((part, index) => {
-      dummy.position.set(part.p[0], part.p[1], part.p[2]);
-      const r = part.r ?? [0, 0, 0];
-      dummy.rotation.set(r[0], r[1], r[2]);
-      dummy.scale.set(part.s[0], part.s[1], part.s[2]);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(index, dummy.matrix);
-      mesh.setColorAt(index, palette[part.tone]);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [parts, palette]);
-
-  return (
-    <instancedMesh
-      ref={meshRef}
-      args={[undefined, undefined, parts.length]}
-      castShadow={castShadow}
-      frustumCulled={false}
-    >
-      {children}
-    </instancedMesh>
-  );
-}
-
 /** Procedural Go gopher stand-in (used until a GLB is provided). */
-function GopherStandin({
+export function GopherStandin({
   palette,
   castShadow,
 }: {
