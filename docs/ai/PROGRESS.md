@@ -15,7 +15,7 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice E done).** Branch
+- **Immersive mode = in progress (slice F done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
@@ -82,11 +82,56 @@ Browser checks (dev server, headless Chromium):
   overflow, no page errors.
 - Screenshot: `docs/ai/screenshots/slice-E/immersive-1440-dark-contact.png`.
 
-## Next step — slice F (Interaction polish)
+## Done — immersive slice F (Interaction polish)
 
-1. Start **slice F** in `IMMERSIVE_PLAN.md` §15: global tap ripple, hover
-   wobble/highlight, particle bursts, cursor parallax, gopher procedural
-   behaviors, 3 easter eggs, panel slide transitions.
+Files (new): `src/components/immersive/scene/InteractionLayer.tsx`.
+Modified: `scene/ImmersiveScene.tsx` (mounts `InteractionLayer`, cursor
+parallax in `CameraRig`), `scene/HomeStation.tsx` (gopher head-turn, squash
+on click, spin + footprints easter egg, run-across-path easter egg),
+`scene/ExperienceStation.tsx` (rack-click easter egg lights the trace rail for
+10 s), `panels/StationPanel.tsx` + `src/app/globals.css` (panel slide-in
+transitions).
+
+- **Global tap ripple + particle burst**: new `InteractionLayer` inside the
+  canvas raycasts each pointer down to the floor plane and drives a pooled
+  amber ring (600 ms) plus a 14-point amber burst (700 ms). No new lights.
+- **Cursor parallax**: `CameraRig` now applies a damped subtle camera offset
+  on fine pointers (off under reduced motion).
+- **Panel slide transitions**: `StationPanel` animates in (slide from right on
+  desktop, from bottom on mobile) via new `immersive-panel-in` /
+  `immersive-sheet-in` keyframes.
+- **Gopher behaviors**: head turns toward the cursor (fine pointer), squash on
+  click; idle bob and glyph pulse unchanged.
+- **Easter eggs**: (1) 5 gopher clicks spin it and leave footprints on the
+  island for the session; (2) clicking both server racks lights the trace rail
+  fully for 10 s; (3) typing `go` with no panel open makes the gopher run
+  across the path once. Visual only, no new copy, no audio.
+- **Hover**: Projects dioramas already highlight + glow on hover; gopher and
+  Experience racks now show a pointer cursor on hover.
+
+Checks (slice F):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` bundle | 13.3 kB / 144 kB (unchanged) |
+| `/immersive` route | 963 B / 108 kB (unchanged) |
+| Dev server | 200 on `/immersive` (curl, preview host) |
+
+Model payload: 0 B (no GLB files).
+
+Browser checks: the preview browser tool was unavailable this slice, so the
+in-browser visual verification (375/768/1440, lowest tier, reduced motion,
+no-WebGL) is pending. Code-level checks (lint/typecheck/build) pass.
+
+## Next step — slice G (Performance, a11y, mobile, assets)
+
+1. Start **slice G** in `IMMERSIVE_PLAN.md` §15: lowest-tier verification,
+   375/768/1440 screenshots both themes, reduced motion, no-WebGL,
+   keyboard-only pass, screen-reader outline check, content-string reachability,
+   integrate any user GLBs, Credits panel, final bundle/model size report.
 2. Gate: lint/typecheck/build; visual 375/768/1440 + lowest tier; data strings
    in DOM; bundle/model report; docs; commit+push; ≤ 5-line summary; wait for
    "continue".

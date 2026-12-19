@@ -10,7 +10,7 @@ History: slice 1 `870fc1d`, slice 2 `72ee4cd`.
 - **Normal mode** = the site after slice 2. **Paused.** Slices 3–6 below do
   not run now. Only minimal real-bug fixes (contrast, broken layout), logged in
   `DECISIONS.md`.
-- **Immersive mode** = **in progress** (slice E done, slice F next).
+- **Immersive mode** = **in progress** (slice F done, slice G next).
   See `IMMERSIVE_PLAN.md` for the full plan; slice list copied below.
 
 ## Phase 1 decision gate — concept options

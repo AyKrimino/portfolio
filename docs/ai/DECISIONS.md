@@ -589,3 +589,44 @@ Short log: decision, alternatives, why.
   errors (only WebGL perf warnings), all outline strings present including
   Skills/Resume/Contact; panels open on station arrival and show real data
   (cross-links, PDF viewer, demo GIF).
+
+## D30 — Immersive slice F implementation notes
+
+- **Files**: new `scene/InteractionLayer.tsx` (global tap ripple + particle
+  burst); modified `scene/ImmersiveScene.tsx` (mounts `InteractionLayer`,
+  cursor parallax in `CameraRig`); `scene/HomeStation.tsx` (gopher head-turn,
+  squash on click, spin + footprints easter egg, run-across-path easter egg);
+  `scene/ExperienceStation.tsx` (rack-click easter egg lights the trace rail
+  for 10 s); `panels/StationPanel.tsx` + `src/app/globals.css` (panel
+  slide-in transitions).
+- **Global tap ripple + particle burst**: `InteractionLayer` (inside the
+  canvas) raycasts each pointer down to the floor plane (y = 0) and drives a
+  pooled amber ring (600 ms, scale 0.4 → 3.6, opacity 0.55 → 0) plus a
+  14-point amber burst (700 ms, gravity-ish falloff). No new lights; single
+  meshes/points, pooled and reused.
+- **Cursor parallax**: `CameraRig.useFrame` now takes the R3F state and, on
+  fine pointers and non-reduced motion, lerps a damped offset (x ≤ 0.35, y ≤
+  0.2) onto the camera position. Off under reduced motion.
+- **Panel slide transitions**: `StationPanel` gains
+  `motion-safe:animate-[immersive-sheet-in_...]` on mobile and
+  `sm:motion-safe:animate-[immersive-panel-in_...]` on desktop, backed by two
+  new keyframes in `globals.css` (opacity + translate). Honours
+  `prefers-reduced-motion` via `motion-safe`.
+- **Gopher behaviors**: the gopher group now turns its yaw toward the cursor
+  (fine pointer), squashes on click (220 ms), keeps the idle bob, and the
+  glyph keeps pulsing. Clicks are counted; 5 clicks spin it for 1.2 s and
+  reveal 4 footprint meshes on the island (session only).
+- **Easter eggs**: (1) gopher 5 clicks → spin + footprints; (2) clicking
+  both server racks lights the trace rail fully for 10 s (invisible hit boxes
+  over each rack, cursor pointer on hover); (3) typing `go` with no panel open
+  and focus not in an input dispatches `immersive:gopher-run`, which makes
+  the gopher run across the path once (2.2 s). Visual only, no new copy, no
+  audio.
+- **Hover**: Projects dioramas already highlight/glow on hover; gopher and
+  Experience racks now show a pointer cursor on hover.
+- **Chrome**: no new visible strings (D21 unchanged).
+- **Why**: slice F adds the interaction polish layer (ripple, burst, parallax,
+  panel transitions, gopher behaviors, 3 easter eggs) without changing
+  content or the `/` bundle. Verified lint/typecheck/build pass; `/` 13.3 kB /
+  144 kB, `/immersive` 963 B / 108 kB; dev server 200 on `/immersive`. In-
+  browser visual verification is pending (preview browser tool unavailable).

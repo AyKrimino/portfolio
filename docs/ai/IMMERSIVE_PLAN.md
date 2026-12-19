@@ -6,7 +6,7 @@ path.
 
 - Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Push every
   commit to `origin/feat/immersive-mode` (D24).
-- Status: **approved (Variant A, 2026-12-19); slice E done, slice F next.**
+- Status: **approved (Variant A, 2026-12-19); slice F done, slice G next.**
 - Slices A–G are listed at the bottom. After each slice: checks, visual check,
   content check, bundle/model report, docs, commits, ≤ 5-line summary, wait for
   "continue".
