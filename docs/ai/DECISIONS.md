@@ -466,3 +466,67 @@ Short log: decision, alternatives, why.
   254.0 kB brotli (+11.1 kB gzip vs slice B). High-tier-only postprocessing is
   108.4 kB gzip (library chunk `f6211eb1` 87.0 kB was missed in slice B's
   21.0 kB figure) — flag 18.
+
+## D28 — Immersive slice D implementation notes
+
+- **Files**: new `scene/ProjectsStation.tsx`, `scene/projects-layout.ts`
+  (7 diorama slots in `projects.ts` order, `DIORAMA_FLOOR_Y`,
+  `PROJECTS_ISLAND_RADIUS = 5.8`, `dioramaFocus`), `panels/ProjectPanel.tsx`;
+  modified `scene/ImmersiveScene.tsx`, `scene/path.ts`, `ImmersiveShell.tsx`.
+- **3D set**: long island at `[-8, 0, -66]`. Featured front arc (z = 1.0;
+  x = -3.9, -1.3, 1.3, 3.9): POSIFY, SysAct, AyatAlHaqq, Classroom LMS. Back
+  row (z = -2.6; x = -3.0, 0, 3.0) only with Show all projects: ResumeGen,
+  ClassicPhp Store, Donation System. All static bodies share one
+  `InstancedParts` mesh; one moving part group per diorama (barrier arm with
+  signal tip, kiosk screen + ticket; terminal cursor; book page; chalk; press
+  head; cart wheel; coin). Wake factor = max(station approach, hover, focus);
+  idle motion off under reduced motion. `ModelOrFallback` for
+  `parking-barrier`, `ticket-kiosk`, `retro-terminal` (stand-ins, no request).
+  Amber pad glow strip per diorama (one instanced mesh) brightens on approach,
+  hover and focus. No new lights (light count unchanged: hemisphere +
+  directional, plus ambient on high).
+- **Camera**: Projects path anchor moved closer and left-shifted so the island
+  sits left of the desktop panel: camera point 5 `[-6.6, 4.2, -55.6]`, target
+  `[-6.4, 1.8, -66]`. Focus shot per diorama from `dioramaFocus` (camera 6
+  units in front, +3.3 up; target slightly right of the diorama so it sits
+  left of the panel). Translates with a damped blend (5/s) toward and away
+  from the focus shot; under reduced motion the blend snaps and the demand-
+  rendered frame is redrawn on focus change. Focus lasts while a project is
+  focused; `Close`, Esc and station changes clear it.
+- **Pointer events on the canvas**: the scene wrapper changed from
+  `-z-10 pointer-events-none` to `fixed inset-0 z-0`; wrapper and canvas
+  (`gl.domElement.style.touchAction`) use `touch-action: pan-y`, so wheel and
+  touch scroll stay native (HUD/panels are z-30+ above the canvas). One
+  invisible `InstancedMesh` of hit boxes over the visible dioramas handles
+  `onPointerOver` / `onPointerOut` / `onClick` with `instanceId` → diorama
+  index. Hover sets the canvas cursor to `pointer`; click opens the panel (or
+  highlights the card when already open), sets the focused card and moves
+  panel focus to `Close` only when the panel was closed.
+- **Panel** (`ProjectPanel`): reuses `StationPanel` (`id="immersive-panel-
+  projects"`, title `Projects`, `Close`). 4 featured cards by default, 7 after
+  `Show all projects`; `Show less` hides the 3 extra dioramas and cards again
+  and clears a focus on a hidden project. Card content mirrors normal mode
+  from `projects.ts` / `CASE_STUDIES`: shortTitle, full title line, Featured /
+  Deep Dive / Closed Source badges, date, description, tech chips, Source /
+  Live Demo, `View Case Study` → `/projects/posify`. Focused card gets a
+  signal border and `scrollIntoView({ block: "nearest" })` inside the panel.
+- **Shell**: `PanelKind` gains `projects`; `PANEL_BY_STATION[4] = "projects"`
+  (auto-open ≥ 640 px as in slice C; phones open the sheet on demand). New
+  state `showAllProjects` (false) and `focusedProject` (null). Projects station
+  actions: `${shortTitle} diorama` for the visible dioramas, ids
+  `immersive-action-project-<slug>`; `handleSelectProject` is shared by the
+  canvas click and the action buttons. Focus restore on close targets the
+  focused project's action when the panel held focus, else
+  `PANEL_ACTION_ID.projects` (= POSIFY diorama). Beacons now only for stations
+  6–8 (`STATION_CENTERS.slice(5)`).
+- **Chrome**: no new visible strings; uses D21 entries `Show all projects` /
+  `Show less` and the 7 diorama labels. Normal mode's toggle shows `Show All
+  Projects` / `Show Less` (existing copy) — casing differs from D21's list,
+  kept as written in D21 and flagged (PROGRESS flag 20).
+- **Why**: slice D adds the Projects station with procedural dioramas, real
+  pointer hover/click, a camera focus shot and the DOM project panel, reusing
+  the slice C panel/action/auto-open pattern. Verified `/` unchanged (13.2 kB
+  / 143 kB, 7 JS requests, no immersive DOM, 10079 text chars); immersive
+  shell dynamic total 307.1 kB gzip / 257.2 kB brotli (+3.9 kB gzip vs slice
+  C); post chunks unchanged 108.4 kB gzip (high tier only); models 0 B.
+  Flags 19 (draw calls ~68/66/57, estimated), 20 and 21 (mobile action list).

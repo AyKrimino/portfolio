@@ -10,7 +10,7 @@ History: slice 1 `870fc1d`, slice 2 `72ee4cd`.
 - **Normal mode** = the site after slice 2. **Paused.** Slices 3–6 below do
   not run now. Only minimal real-bug fixes (contrast, broken layout), logged in
   `DECISIONS.md`.
-- **Immersive mode** = **in progress** (slice C done, slice D next).
+- **Immersive mode** = **in progress** (slice D done, slice E next).
   See `IMMERSIVE_PLAN.md` for the full plan; slice list copied below.
 
 ## Phase 1 decision gate — concept options
@@ -173,8 +173,8 @@ Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
 - [x] Stations + DOM panels; rack corridor lights up on approach, expands on
       click; in-progress degree pulse; case-study link.
 
-### Slice D — Projects
-- [ ] 7 procedural dioramas; hover/tap, click-to-focus camera, panels from
+### Slice D — Projects [done]
+- [x] 7 procedural dioramas; hover/tap, click-to-focus camera, panels from
       `projects.ts`; Show All toggle; POSIFY case-study link.
 
 ### Slice E — Skills, Resume, Contact

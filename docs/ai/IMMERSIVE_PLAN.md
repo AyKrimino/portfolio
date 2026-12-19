@@ -6,7 +6,7 @@ path.
 
 - Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Push every
   commit to `origin/feat/immersive-mode` (D24).
-- Status: **approved (Variant A, 2026-12-19); slice C done, slice D next.**
+- Status: **approved (Variant A, 2026-12-19); slice D done, slice E next.**
 - Slices A–G are listed at the bottom. After each slice: checks, visual check,
   content check, bundle/model report, docs, commits, ≤ 5-line summary, wait for
   "continue".
@@ -386,8 +386,9 @@ the bar; logged as a bug/contrast fix in `DECISIONS.md`.
 - **C — About, Experience, Education** (done): workbench + framed GIF panel;
   rack corridor with approach lighting and click-expand panels; desk/books
   station with in-progress pulse and case-study link.
-- **D — Projects**: 7 procedural dioramas, hover/tap, click-to-focus camera,
-  project panels from `projects.ts`, Show All toggle, POSIFY case-study link.
+- **D — Projects** (done): 7 procedural dioramas, hover/tap, click-to-focus
+  camera, project panels from `projects.ts`, Show All toggle, POSIFY
+  case-study link.
 - **E — Skills, Resume, Contact**: constellation from `skills.ts` with
   derived-only cross-links; lectern + `PDFViewer` + download; contact pedestal,
   links, demo GIF in panel.

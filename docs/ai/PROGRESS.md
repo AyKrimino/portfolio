@@ -15,23 +15,25 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice C done).** Branch
+- **Immersive mode = in progress (slice D done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
   this branch (D24). Never touch `main`.
 
-## Next step — slice D (Projects)
+## Next step — slice E (Skills, Resume, Contact)
 
-1. Start **slice D** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: 7 procedural
-   dioramas on the Projects island (POSIFY = parking barrier + ticket kiosk,
-   SysAct = retro terminal via `ModelOrFallback` stand-in, AyatAlHaqq = open
-   book, Classroom LMS = blackboard + desk, ResumeGen = document press,
-   ClassicPhp Store = shop shelf/cart, Donation System = coin box), 4 featured
-   on the main path + 3 behind. Hover/tap + click-to-focus camera, project
-   panels from `src/data/projects.ts` (Show All toggle, POSIFY case-study
-   link). Reuse the panel shell (`panels/StationPanel.tsx`), station action
-   buttons and auto-open behaviour from slice C.
+1. Start **slice E** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: Skills station
+   (constellation of 4 category hubs + skill nodes from `skills.ts`, node
+   size/emissive by level, cross-links only where a skill name literally
+   appears in a project's `techStack`; panel with logos as DOM `<img>`, level
+   text and the three-tick indicator with aria-labels); Resume station (lectern
+   + glowing document frame, `PDFViewer` reused in the panel, `Download PDF`);
+   Contact station (post box / endpoint pedestal with three signal beacons,
+   `mailto:` link, GitHub, LinkedIn, existing `demo.gif` in the panel). Reuse
+   `StationPanel`, `StationActions`, `PANEL_BY_STATION` (add stations 6–8),
+   `InstancedParts`, `StationIsland`, `stationApproach`; remove the last
+   station beacons (`STATION_CENTERS.slice(5)`).
 2. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
    1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
    normal `/` bundle unchanged/small; report bundle and model sizes; update
@@ -45,6 +47,151 @@ Never push `main`.
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
+
+## Done — immersive slice D (Projects)
+
+Files (new): `src/components/immersive/scene/ProjectsStation.tsx`,
+`scene/projects-layout.ts` (slots, floor height, `dioramaFocus`),
+`panels/ProjectPanel.tsx`. Modified: `scene/ImmersiveScene.tsx` (mounts
+ProjectsStation, camera focus blend, pointer events on the canvas wrapper,
+beacons only for stations 6–8), `scene/path.ts` (Projects camera point 5
+`[-6.6, 4.2, -55.6]`, target `[-6.4, 1.8, -66]` so the island sits left of the
+desktop panel), `ImmersiveShell.tsx` (`projects` panel kind, `showAllProjects`
+and `focusedProject` state, diorama actions, focus/close wiring).
+
+- **3D set** (procedural, palette-driven): long island (radius 5.8) at
+  `[-8, 0, -66]` with 7 dioramas on pads, in `projects.ts` order. Featured
+  front arc (z = 1.0; x = -3.9, -1.3, 1.3, 3.9): POSIFY (barrier post + arm,
+  ticket kiosk with glowing screen and ticket), SysAct (retro terminal with
+  screen and scrolling cursor), AyatAlHaqq (open book on a stand, turning
+  page), Classroom LMS (blackboard, desk, sliding chalk). Back row (z = -2.6;
+  x = -3.0, 0, 3.0, rendered only with Show all projects): ResumeGen (document
+  press with a moving head), ClassicPhp Store (shop shelf + cart with a
+  spinning wheel), Donation System (coin box with a glinting, dropping coin).
+  All static bodies share one `InstancedParts` mesh; each diorama has one
+  moving part group. Idle motion runs always, wake factor = max(station
+  approach, hover, focus) speeds it up; reduced motion keeps one static pose.
+  `ModelOrFallback` used for `parking-barrier`, `ticket-kiosk` and
+  `retro-terminal` (stand-ins, `available: false`, no GLB request). No new
+  lights. Amber pad glow strip under each diorama brightens on approach,
+  hover and focus.
+- **Interaction**: the canvas wrapper is now `fixed inset-0 z-0` (not
+  `pointer-events-none`), canvas and wrapper use `touch-action: pan-y` so
+  wheel and touch scrolling stay native (verified: wheel over the canvas moves
+  from station 5 to station 6). Invisible instanced hit boxes over the visible
+  dioramas give hover (pointer cursor + brighter pad strip) and click/tap
+  (`onClick` → diorama index). Click focuses the camera on the diorama
+  (`dioramaFocus` shot, damped blend 5/s, instant under reduced motion),
+  opens the Projects panel (or highlights the card if it is already open),
+  and focuses the card list on that project. `Close`, Esc or a station change
+  clears the focus and the camera returns to the path. Focus returns to the
+  project's action button (`immersive-action-project-<slug>`).
+- **DOM panel** (`ProjectPanel`): reuses `StationPanel` (`Projects`, `Close`);
+  displays the 4 featured projects by default, all 7 after `Show all
+  projects` (`Show less` hides the 3 extra dioramas and their cards again,
+  and clears a focus on a hidden diorama). Each card: shortTitle, full title,
+  Featured / Deep Dive / Closed Source badges under the same conditions as
+  normal mode (`isFeatured`, `CASE_STUDIES[slug]`, `isClosedSource`), date,
+  description, tech chips, `Source` / `Live Demo` links and `View Case Study`
+  for POSIFY (`/projects/posify`); the focused card gets a signal border.
+- **Behaviour** (`ImmersiveShell`): `PANEL_BY_STATION[4] = "projects"` — the
+  panel auto-opens on arrival from 640 px up, and on phones the station action
+  buttons open the bottom sheet. Actions on Projects: `POSIFY diorama`,
+  `SysAct diorama`, `AyatAlHaqq diorama`, `Classroom LMS diorama` (plus
+  `ResumeGen diorama`, `ClassicPhp Store diorama`, `Donation System diorama`
+  with Show all), labels derived from `shortTitle` + ` diorama` (D21 names).
+- **Chrome**: no new strings beyond D21 (`Show all projects` / `Show less`,
+  diorama labels were already listed). Normal mode's toggle reads `Show All
+  Projects` / `Show Less` (title case, existing copy) — flagged (20).
+
+Checks (slice D):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` bundle | 13.2 kB / 143 kB (unchanged) |
+| `/` requests / DOM | 7 JS requests, none immersive (`Immersive`, post chunks absent); no panel, outline, scene wrapper, diorama actions or `Show all projects` in `/` DOM; text 10079 chars |
+| `/immersive` route | 964 B / 108 kB (+1 B) |
+| `/projects/[slug]` / shared | 8.75 kB / 139 kB · 103 kB (unchanged) |
+| Immersive DOM | project strings (all titles, shortTitles, descriptions, dates, chips, links, badges, `View Case Study`, `Show less`) present in the DOM; 4 cards default → 7 after Show all; links match `projects.ts`; outline counts unchanged (7 projects, 2 roles, 2 education, 34 skill rows, 3 contact links) |
+
+Bundle — slice D build (zlib gzip level 9 / brotli):
+
+| Route | Slice C | Slice D | Delta |
+| --- | --- | --- | --- |
+| `/` | 13.2 kB / 143 kB | 13.2 kB / 143 kB | 0 |
+| `/immersive` | 963 B / 108 kB | 964 B / 108 kB | +1 B |
+| `/projects/[slug]` | 8.75 kB / 139 kB | 8.75 kB / 139 kB | 0 |
+| shared by all | 103 kB | 103 kB | 0 |
+
+Immersive dynamic shell chunks (loaded on `/immersive`, never on `/`):
+
+| Chunk | raw | gzip | brotli |
+| --- | --- | --- | --- |
+| `881` scene + stations + panels (incl. Projects) | 74.5 kB | 20.0 kB | 17.0 kB |
+| `185` drei `useGLTF` / GLTFLoader | 74.0 kB | 22.1 kB | 19.2 kB |
+| `589` shared helper | 33.5 kB | 11.1 kB | 9.6 kB |
+| `851` immersive helper | 15.1 kB | 5.8 kB | 5.2 kB |
+| `152` immersive helper | 13.7 kB | 5.4 kB | 4.5 kB |
+| `bd904a5c` three core | 393.3 kB | 102.6 kB | 82.6 kB |
+| `e49654ac` `@react-three/fiber` | 165.8 kB | 51.9 kB | 45.5 kB |
+| `b536a0f1` three WebGL | 368.5 kB | 88.1 kB | 73.5 kB |
+| **Total immersive shell** | **1138.4 kB** | **307.1 kB** | **257.2 kB** |
+
+(Chunk hashes changed this build; the scene/panel chunk grew 59.7 → 74.5 kB raw,
+16.5 → 20.0 kB gzip.) High-tier-only post chunks unchanged: **108.4 kB gzip /
+102.8 kB brotli** (flag 18). Shell total +3.9 kB gzip / +3.2 kB brotli vs slice
+C. Model payload: 0 B (no GLB files).
+
+Draw calls (estimated, slice D adds): island 3 + shared static instanced 1 +
+pad glow 1 + hit boxes 1 + moving parts 12 (all 7 dioramas) or 7 (featured
+only). Estimated totals: **~68 high / ~66 medium / ~57 low** with Show all
+(~63 / ~61 / ~52 featured only); over the guides, trim in slice G (flag 19).
+
+Browser checks (dev server, headless Chromium):
+
+- 1440×900 dark + light: Projects station shows the 4 featured dioramas left
+  of the panel (all fully visible, island framed left); panel `Projects`
+  auto-opens with 4 cards, `Show all projects` → 7 cards and 3 back-row
+  dioramas appear, `Show less` hides them again; no overflow, no console or
+  page errors.
+- Canvas interaction (1440 dark): hover over the SysAct diorama sets the
+  canvas cursor to `pointer` and brightens its pad strip; click opens the
+  panel, highlights the `sysact` card (signal border), focuses `Close`;
+  camera blends to the SysAct focus shot (terminal left of the panel); Esc
+  closes, camera returns to the path, focus returns to
+  `immersive-action-project-sysact`. Wheel over the canvas scrolls natively
+  (station 5 → 6).
+- 768×1024 light + dark (medium tier): panel right side x 393–729, y 96–848
+  (above the HUD); 4 cards; no overflow, no errors.
+- 375×812 light + dark (low tier): scene first with 4 diorama action buttons
+  above the HUD (y 540–688, HUD top 696, header bottom 114, no overlap);
+  `POSIFY diorama` / `SysAct diorama` opens the bottom sheet (y 217–688) with
+  focus on `Close` and the matching card highlighted; `Show all projects` in
+  the sheet gives 7 cards; with 7 actions (Show all, sheet closed) buttons
+  wrap y 384–688, no overlap with header/HUD; Esc closes and returns focus to
+  the action; no overflow, no errors.
+- Forced low tier (memory/cores 2 → notice → `Continue anyway`) at 1440:
+  canvas 1425×900 DPR 1, no postprocessing chunk requested, panel + cards
+  work, 4 dioramas with glow strips; no errors.
+- Reduced motion: notice → `Continue anyway` → demand rendering; two
+  screenshots 900 ms apart at Projects (path view) byte-identical; focusing a
+  diorama renders the focused static frame and returning renders the path
+  frame; focus returns to the action button; no errors.
+- Screenshots (13) in `docs/ai/screenshots/slice-D/`:
+  `immersive-1440-light-projects`, `-light-projects-all`,
+  `-1440-dark-low-tier-projects`, `-1440-dark-low-tier-projects-closed`,
+  `-1440-dark-reduced-motion-projects`,
+  `-768-light-projects`, `-768-dark-projects`,
+  `-375-light-projects-scene`, `-375-light-projects`,
+  `-375-dark-projects-scene`, `-375-dark-projects`,
+  `-375-dark-projects-all`, `-375-dark-projects-all-scene` (all `.png`).
+
+Notes: stations 6–8 (Skills, Resume, Contact) show only a beacon ring until
+slice E. Canvas hover/click on the About workbench, Experience racks and
+Education desk is still not wired (slice F).
 
 ## Done — immersive slice C (About, Experience, Education)
 
@@ -658,19 +805,30 @@ Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,
 15. D21 chrome addendum from slice B (context loss, planned in
     `IMMERSIVE_PLAN.md` §3): `The 3D scene stopped responding. Reload the scene
     or use normal mode.` and `Reload scene`. Logged in D26.
-16. Stations 5–8 (Projects, Skills, Resume, Contact) show only a dim beacon
-    ring in the scene until slices D–E; stations 2–4 are built (slice C).
+16. Stations 6–8 (Skills, Resume, Contact) show only a dim beacon ring in the
+    scene until slice E; stations 1–5 are built (slices B–D).
 17. Immersive panels open automatically on station arrival from 640 px up and
     on demand from station action buttons on phones; new chrome strings `About
     workbench` and `Education desk` are logged in D27. Canvas click/hover on
-    the workbench, racks and desk is not wired yet (slices D/F).
+    the workbench, racks and desk is not wired yet (slice F); the Projects
+    dioramas are wired (slice D).
 18. High-tier-only postprocessing is 108.4 kB gzip (`f6211eb1` 87.0 +
     `a3cd4a83` 17.6 + `347` 3.6 + `380` 0.3), over the ~60 kB guide; slice B
     under-counted it as 21.0 kB (library chunk missed). Low/medium never request
     it. Decide in slice G (trim or accept).
-19. Estimated draw calls ~50 high / ~49 medium / ~41 low; over the ≤ 40 medium
-    and ≤ 25 low guides. Slice G perf pass: merge Home arch strips and low-tier
+19. Estimated draw calls ~68 high / ~66 medium / ~57 low with the Projects
+    station (all 7 dioramas); ~63 / ~61 / ~52 with the 4 featured only. Over
+    the ≤ 80 high, ≤ 40 medium and ≤ 25 low guides (medium and low). Slice G
+    perf pass: merge Home arch strips, diorama moving parts and low-tier
     props; counts are estimates from geometry, not GPU-measured.
+20. Immersive Projects toggle uses the D21 chrome strings `Show all projects` /
+    `Show less`; normal mode's button reads `Show All Projects` / `Show Less`
+    (existing copy, title case). Same behavior, different casing — flagged for
+    the user.
+21. On phones the Projects station shows 4 diorama action buttons over the
+    scene while the panel is closed (7 with Show all, wrapping y 384–688 at
+    375×812). They do not overlap the HUD or header but cover much of the
+    scene; consider a compact action list in slice G.
 
 ## How to run and verify
 
@@ -710,6 +868,8 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
 - `feat/immersive-mode` (from `3a7359b`): immersive docs `b1cdfb6`, push-rule
   docs `df621d5`; slice A commits (deps, nav/CTA/card, immersive scaffold, docs)
-  pushed to `origin/feat/immersive-mode`; slice B commits `26b36d3` (scene) and
+  pushed to   `origin/feat/immersive-mode`; slice B commits `26b36d3` (scene) and
   `f65b0ba` (docs); slice C commits: stations + panels (code) and its docs
-  commit (this file), both pushed to `origin/feat/immersive-mode`.
+  commit (this file); slice D commits: Projects station + panel (code) and
+  its docs/screenshots commit (this file), both pushed to
+  `origin/feat/immersive-mode`.
