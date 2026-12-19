@@ -139,12 +139,26 @@ export default function ExperienceStation({
 }: Props) {
   const railRef = useRef<THREE.MeshStandardMaterial>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
+  const litUntil = useRef(0);
+  const clicked = useRef(new Set<number>());
+
+  const handleRackClick = (index: number) => {
+    clicked.current.add(index);
+    if (clicked.current.size >= 2) {
+      litUntil.current = performance.now() / 1000 + 10;
+      clicked.current.clear();
+    }
+  };
 
   useFrame((state) => {
     const p = progressRef.current ?? 0;
     const a = stationApproach(p, STATION_INDEX, 0.12);
     if (railRef.current) {
-      railRef.current.emissiveIntensity = 0.25 + a * 1.15;
+      const now = performance.now() / 1000;
+      const full = now < litUntil.current ? 1 : 0;
+      railRef.current.emissiveIntensity = full
+        ? 2.6
+        : 0.25 + a * 1.15;
     }
     if (pulseRef.current && !reduced) {
       pulseRef.current.position.x =
@@ -172,6 +186,29 @@ export default function ExperienceStation({
         reduced={reduced}
         progressRef={progressRef}
       />
+
+      {/* Easter-egg hit boxes: click both racks to light the rail */}
+      {RACK_X.map((x, i) => (
+        <mesh
+          key={i}
+          position={[x, 1.95, 0.02]}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleRackClick(i);
+          }}
+          onPointerOver={() => {
+            if (typeof document !== "undefined")
+              document.body.style.cursor = "pointer";
+          }}
+          onPointerOut={() => {
+            if (typeof document !== "undefined")
+              document.body.style.cursor = "";
+          }}
+        >
+          <boxGeometry args={[1.7, 2.8, 1.0]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      ))}
 
       {/* Trace rail linking the two racks */}
       <mesh position={[0, ISLAND_TOP + 0.03, 0.95]}>

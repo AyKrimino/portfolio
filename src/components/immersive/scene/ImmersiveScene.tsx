@@ -12,6 +12,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import AboutStation from "./AboutStation";
+import InteractionLayer from "./InteractionLayer";
 import EducationStation from "./EducationStation";
 import ExperienceStation from "./ExperienceStation";
 import HomeStation from "./HomeStation";
@@ -50,8 +51,10 @@ function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
   const current = useRef(progressRef.current ?? 0);
   const focusBlend = useRef(0);
   const lastFocus = useRef(-1);
+  // Cursor parallax (desktop fine pointer): damped camera offset.
+  const parallax = useRef({ x: 0, y: 0 });
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const goal = Math.min(1, Math.max(0, progressRef.current ?? 0));
     if (reduced) {
       current.current = goal;
@@ -89,6 +92,23 @@ function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
 
     camera.position.copy(position);
     camera.lookAt(target);
+
+    // Cursor parallax: subtle damped offset on fine pointers, off under
+    // reduced motion.
+    if (!reduced) {
+      const fine =
+        typeof window !== "undefined" &&
+        window.matchMedia("(pointer: fine)").matches;
+      if (fine) {
+        const px = state.pointer.x * 0.35;
+        const py = state.pointer.y * 0.2;
+        const step = Math.min(delta, 0.05);
+        parallax.current.x += (px - parallax.current.x) * (1 - Math.exp(-4 * step));
+        parallax.current.y += (py - parallax.current.y) * (1 - Math.exp(-4 * step));
+        camera.position.x += parallax.current.x;
+        camera.position.y += parallax.current.y;
+      }
+    }
   });
 
   return null;
@@ -264,6 +284,7 @@ function SceneContents({
       />
 
       {config.post && <Effects />}
+      <InteractionLayer reduced={reduced} />
     </>
   );
 }

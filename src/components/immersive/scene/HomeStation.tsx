@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import ModelOrFallback from "../ModelOrFallback";
 import { InstancedParts, type Part } from "./instancing";
@@ -75,6 +75,14 @@ type HomeProps = {
   shadow: boolean;
 };
 
+/** Footprint meshes left after the gopher easter egg. */
+const FOOTPRINTS: [number, number, number][] = [
+  [1.6, 0.56, 0.6],
+  [1.2, 0.56, 0.9],
+  [0.8, 0.56, 1.1],
+  [0.4, 0.56, 1.2],
+];
+
 /**
  * Home station island: floating platform, signal arch with a floating amber
  * glyph, the procedural gopher mascot and a light pool on the floor.
@@ -83,15 +91,83 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
   const gopherRef = useRef<THREE.Group>(null);
   const glyphRef = useRef<THREE.Mesh>(null);
   const topY = useRef(ISLAND_TOP + 0.02);
+  const clicks = useRef(0);
+  const spinUntil = useRef(0);
+  const squashUntil = useRef(0);
+  const runUntil = useRef(0);
+  const runStart = useRef(0);
+  const footprintsShown = useRef(false);
+  const [showFootprints, setShowFootprints] = useState(false);
+
+  // Easter egg 3: typing "go" makes the gopher run across the path.
+  useEffect(() => {
+    const onRun = () => {
+      runStart.current = performance.now() / 1000;
+      runUntil.current = runStart.current + 2.2;
+    };
+    window.addEventListener("immersive:gopher-run", onRun);
+    return () => window.removeEventListener("immersive:gopher-run", onRun);
+  }, []);
+
+  const handleGopherClick = (event: { stopPropagation: () => void }) => {
+    event.stopPropagation();
+    squashUntil.current = performance.now() / 1000 + 0.35;
+    clicks.current += 1;
+    if (clicks.current >= 5) {
+      clicks.current = 0;
+      spinUntil.current = performance.now() / 1000 + 1.2;
+      if (!footprintsShown.current) {
+        footprintsShown.current = true;
+        setShowFootprints(true);
+      }
+    }
+  };
 
   useFrame((state) => {
     if (reduced) return;
     const t = state.clock.elapsedTime;
+    const now = performance.now() / 1000;
 
     const gopher = gopherRef.current;
     if (gopher) {
-      gopher.position.y = topY.current + Math.sin(t * 1.6) * 0.05;
-      gopher.rotation.z = Math.sin(t * 0.9) * 0.035;
+      // Base idle bob.
+      let y = topY.current + Math.sin(t * 1.6) * 0.05;
+      let yaw = -0.21;
+      // Squash on click.
+      gopher.scale.setScalar(0.95);
+      if (now < squashUntil.current) {
+        const k = 1 - (squashUntil.current - now) / 0.35;
+        gopher.scale.y = 0.95 * (1 - 0.22 * Math.sin(k * Math.PI));
+      }
+      // Spin easter egg.
+      if (now < spinUntil.current) {
+        gopher.rotation.y += 0.25;
+      } else {
+        // Head turn toward cursor (procedural look-at on yaw).
+        const fine =
+          typeof window !== "undefined" &&
+          window.matchMedia("(pointer: fine)").matches;
+        if (fine) {
+          yaw += state.pointer.x * 0.35;
+        }
+        gopher.rotation.y = yaw;
+      }
+      // Run across path easter egg.
+      if (now < runUntil.current) {
+        const elapsed = now - runStart.current;
+        const k = Math.min(1, elapsed / 2.2);
+        gopher.position.x = 2.05 - k * 4.1;
+        gopher.position.z = 1.05 + Math.sin(k * Math.PI) * 0.4;
+        gopher.rotation.y = -Math.PI / 2;
+        y = topY.current + Math.abs(Math.sin(elapsed * 8)) * 0.12;
+      } else {
+        gopher.position.x = 2.05;
+        gopher.position.z = 1.05;
+      }
+      gopher.position.y = y;
+      if (!(now < spinUntil.current)) {
+        gopher.rotation.z = Math.sin(t * 0.9) * 0.035;
+      }
     }
 
     const glyph = glyphRef.current;
@@ -200,6 +276,25 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
         />
       </mesh>
 
+      {/* Easter-egg footprints (appear after 5 gopher clicks) */}
+      {showFootprints &&
+        FOOTPRINTS.map((p, i) => (
+          <mesh
+            key={i}
+            position={p}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <circleGeometry args={[0.12, 12]} />
+            <meshBasicMaterial
+              color={palette.edge}
+              transparent
+              opacity={0.55}
+              toneMapped={false}
+              depthWrite={false}
+            />
+          </mesh>
+        ))}
+
       {/* Light pool in front of the arch */}
       <mesh
         position={[0, ISLAND_TOP + 0.02, 0.55]}
@@ -221,6 +316,15 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
         position={[2.05, ISLAND_TOP + 0.02, 1.05]}
         rotation={[0, -0.21, 0]}
         scale={0.95}
+        onClick={handleGopherClick}
+        onPointerOver={() => {
+          if (typeof document !== "undefined")
+            document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          if (typeof document !== "undefined")
+            document.body.style.cursor = "";
+        }}
       >
         <ModelOrFallback
           id="gopher"
