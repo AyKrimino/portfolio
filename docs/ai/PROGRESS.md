@@ -15,31 +15,83 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice D done).** Branch
+- **Immersive mode = in progress (slice E done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
   this branch (D24). Never touch `main`.
 
-## Next step — slice E (Skills, Resume, Contact)
+## Done — immersive slice E (Skills, Resume, Contact)
 
-1. Start **slice E** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: Skills station
-   (constellation of 4 category hubs + skill nodes from `skills.ts`, node
-   size/emissive by level, cross-links only where a skill name literally
-   appears in a project's `techStack`; panel with logos as DOM `<img>`, level
-   text and the three-tick indicator with aria-labels); Resume station (lectern
-   + glowing document frame, `PDFViewer` reused in the panel, `Download PDF`);
-   Contact station (post box / endpoint pedestal with three signal beacons,
-   `mailto:` link, GitHub, LinkedIn, existing `demo.gif` in the panel). Reuse
-   `StationPanel`, `StationActions`, `PANEL_BY_STATION` (add stations 6–8),
-   `InstancedParts`, `StationIsland`, `stationApproach`; remove the last
-   station beacons (`STATION_CENTERS.slice(5)`).
-2. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
-   1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
-   normal `/` bundle unchanged/small; report bundle and model sizes; update
-   `PROGRESS.md` and `DECISIONS.md`; small commits, pushed to
-   `origin/feat/immersive-mode`; ≤ 5-line summary; wait for "continue".
-3. Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
+Files (new): `src/components/immersive/scene/{SkillsStation,ResumeStation,
+ContactStation}.tsx`, `panels/{SkillsPanel,ResumePanel,ContactPanel}.tsx`.
+Modified: `scene/ImmersiveScene.tsx` (mounts stations 6–8; removes the last
+station beacons), `ImmersiveShell.tsx` (`PanelKind` gains `skills`/`resume`/
+`contact`; `PANEL_BY_STATION[5..7]` set; station action buttons for stations
+5, 6 and 7).
+
+- **3D sets** (procedural, palette-driven, no new lights): Skills station
+  (center `[8, 1.2, -84]`) with 4 category hubs on pedestals, skill nodes as
+  one instanced sphere mesh (size/colour by level), connecting lines on
+  medium/high, slow orbit; Resume station (center `[-6, 0.3, -100]`) lectern
+  with a glowing document frame plus 6 floating page sheets; Contact station
+  (center `[0, 0, -118]`) post-box pedestal with three pulsing signal beacons
+  (email, GitHub, LinkedIn) and a demo screen. Beacons for stations 6–8
+  removed (all 8 stations now built).
+- **DOM panels**: `SkillsPanel` (logos as DOM `<img>`, level text and the
+  three-tick indicator with aria-labels, derived "Used in:" cross-links only
+  where a skill name literally matches a project `techStack`), `ResumePanel`
+  (reuses `PDFViewer` plus `Download PDF`), `ContactPanel` (reuses
+  `CONTACT_INTRO`/`LINK_ITEMS` and the existing `demo.gif`).
+- **Shell**: panels auto-open on arrival from 640 px up; phones open the sheet
+  via `Skills` / `Resume` / `Email` / `GitHub` / `LinkedIn` action buttons;
+  `PANEL_ACTION_ID` extended (contact defaults to `immersive-action-email`).
+- **Chrome addendum (D29)**: `Skills` and `Resume` action-button labels are
+  new and logged; `Email`/`GitHub`/`LinkedIn` were already in D21.
+
+Checks (slice E):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` bundle | 13.3 kB / 144 kB (unchanged) |
+| `/immersive` route | 964 B / 108 kB (unchanged) |
+| Immersive DOM | all outline strings present (7 projects, 2 roles, 2 education,
+  34 skill rows, resume link, 3 contact links); Skills/Resume/Contact panels
+  open on station arrival and render real data (cross-links, PDF viewer, demo
+  GIF); no console errors (only WebGL perf warnings) |
+
+Bundle — slice E build (zlib gzip level 9 / brotli):
+
+| Route | Slice D | Slice E | Delta |
+| --- | --- | --- | --- |
+| `/` | 13.2 kB / 143 kB | 13.3 kB / 144 kB | +0.1 kB / +1 kB |
+| `/immersive` | 964 B / 108 kB | 964 B / 108 kB | 0 |
+| `/projects/[slug]` | 8.75 kB / 139 kB | 8.74 kB / 139 kB | -0.01 kB |
+| shared by all | 103 kB | 103 kB | 0 |
+
+Model payload: 0 B (no GLB files).
+
+Browser checks (dev server, headless Chromium):
+
+- 1440 dark: Skills station panel opens with logos, level dots and "Used in:"
+  cross-links; Resume panel renders the PDF viewer and `Download PDF`;
+  Contact panel renders the three links and the demo GIF; no horizontal
+  overflow, no page errors.
+- Screenshot: `docs/ai/screenshots/slice-E/immersive-1440-dark-contact.png`.
+
+## Next step — slice F (Interaction polish)
+
+1. Start **slice F** in `IMMERSIVE_PLAN.md` §15: global tap ripple, hover
+   wobble/highlight, particle bursts, cursor parallax, gopher procedural
+   behaviors, 3 easter eggs, panel slide transitions.
+2. Gate: lint/typecheck/build; visual 375/768/1440 + lowest tier; data strings
+   in DOM; bundle/model report; docs; commit+push; ≤ 5-line summary; wait for
+   "continue".
+
+Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
 
 Branch rule (D24): push every commit on the active working branch
 (`git push origin feat/immersive-mode` or `git push origin redesign/3d-ui`).

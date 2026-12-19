@@ -530,3 +530,62 @@ Short log: decision, alternatives, why.
   shell dynamic total 307.1 kB gzip / 257.2 kB brotli (+3.9 kB gzip vs slice
   C); post chunks unchanged 108.4 kB gzip (high tier only); models 0 B.
   Flags 19 (draw calls ~68/66/57, estimated), 20 and 21 (mobile action list).
+
+## D29 — Immersive slice E implementation notes
+
+- **Files**: new `scene/SkillsStation.tsx`, `scene/ResumeStation.tsx`,
+  `scene/ContactStation.tsx`, `panels/SkillsPanel.tsx`,
+  `panels/ResumePanel.tsx`, `panels/ContactPanel.tsx`; modified
+  `scene/ImmersiveScene.tsx` (mounts stations 6–8; removes the last station
+  beacons), `ImmersiveShell.tsx` (`PanelKind` gains `skills` / `resume` /
+  `contact`; `PANEL_BY_STATION[5..7]` set; station action buttons for
+  stations 5, 6 and 7).
+- **3D sets** (procedural, palette-driven, no new lights):
+  - **Skills** (station 6, center `[8, 1.2, -84]`): 4 category hubs on
+    pedestals with glow discs, skill nodes as one instanced sphere mesh
+    (node scale/colour by level: advanced signal/large, intermediate
+    warm/mid, beginner paper/small), connecting lines on medium/high, slow
+    orbit under non-reduced motion. Hub glow brightens with station approach.
+  - **Resume** (station 7, center `[-6, 0.3, -100]`): lectern body,
+    glowing document frame with a paper inner plane and a glow disc, plus 6
+    floating page sheets that flutter under non-reduced motion. Frame
+    emissive ramps with station approach.
+  - **Contact** (station 8, center `[0, 0, -118]`): post-box pedestal with
+    a slot lip and flag, three signal beacons (email, GitHub, LinkedIn) on
+    stalks with pulsing spheres and glow discs, and a demo screen plane.
+    Beacons blink in sequence; screen glow ramps with approach.
+- **Beacons removed**: `StationBeacons` (the `STATION_CENTERS.slice(5)` dim
+  rings for stations 6–8) deleted along with its import of `STATION_CENTERS`;
+  all 8 stations are now built.
+- **Panels**:
+  - `SkillsPanel`: 4 categories; every skill with its logos as DOM `<img>`
+    (`withBasePath`), level text via the three-tick indicator with
+    `aria-label={level}` (same colours as normal mode), and derived
+    cross-links ("Used in:") only where the skill name literally matches a
+    project's `techStack` (case-insensitive exact match), linking to
+    `/projects/<slug>`.
+  - `ResumePanel`: reuses `PDFViewer` (dynamic, ssr:false) with
+    `resume.pdf` / `Ayoub_Krimi_Resume.pdf` and a `Download PDF` button
+    (basePath-aware href).
+  - `ContactPanel`: reuses `CONTACT_INTRO` and `LINK_ITEMS` from
+    `ContactSection` (mailto/GitHub/LinkedIn with icons and details) plus the
+    existing `demo.gif` as a DOM `<img loading="lazy">`.
+- **Shell**: `PanelKind` gains `skills` / `resume` / `contact`;
+  `PANEL_BY_STATION[5..7]` set so panels auto-open on arrival from 640 px
+  up (phones open the sheet on demand via station actions). Station actions:
+  `Skills` (id `immersive-action-skills`), `Resume`
+  (`immersive-action-resume`) and `Email` / `GitHub` / `LinkedIn`
+  (`immersive-action-email` / `-github` / `-linkedin`) that open the Contact
+  panel and restore focus to the clicked button. `PANEL_ACTION_ID` extended
+  accordingly (contact defaults to `immersive-action-email`).
+- **Chrome addendum to D21**: `Skills`, `Resume`, `Email`, `GitHub`,
+  `LinkedIn` (the last three already listed in D21) used as station-action
+  button labels; `Skills` and `Resume` are new and logged here. Panel
+  headings are the station names and the close button is `Close` (already
+  listed).
+- **Why**: slice E completes the last three stations so every station now has
+  a real 3D set and a DOM panel; beacons are gone. Verified `/` unchanged
+  (13.3 kB / 144 kB), `/immersive` 964 B / 108 kB, build pass, no console
+  errors (only WebGL perf warnings), all outline strings present including
+  Skills/Resume/Contact; panels open on station arrival and show real data
+  (cross-links, PDF viewer, demo GIF).
