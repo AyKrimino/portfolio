@@ -31,7 +31,7 @@ const ContactSection = () => {
   return (
     <section
       id="contact-section"
-      className="min-h-screen px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-20 flex flex-col justify-center"
+      className="min-h-screen w-full max-w-3xl mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
       <h2 className="text-3xl font-bold text-center mb-4 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
         Contact

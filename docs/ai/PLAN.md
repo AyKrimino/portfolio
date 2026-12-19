@@ -90,13 +90,15 @@ IntersectionObserver (2 deps).
 - [x] CI workflow `ci: switch deploy workflow from bun to npm` (separate commit).
 - [x] Ignore `public/**` in ESLint.
 
-### Phase 2, slice 1 — Tokens, type, theme, shell, nav
+### Phase 2, slice 1 — Tokens, type, theme, shell, nav (done)
 - [x] Install approved deps with `npm install` (pinned).
 - [x] Add `public/**` to ESLint ignores (fixes baseline lint failure).
 - [x] Tokens in `globals.css` per `DESIGN_SYSTEM.md` (light + dark), remove tatty
       circuit-board background, add quiet hairline grid.
 - [x] Type scale, section shell, StickyNav restyle (same ids, labels, behavior).
 - [x] Checks + 375/768/1440 screenshots + text diff + commit.
+- Results: lint 0 errors; text identical (desktop + mobile); `/` 10.5 kB /
+  140 kB first load (0 kB growth); screenshots in `docs/ai/screenshots/slice-1`.
 
 ### Phase 2, slice 2 — Hero + 3D scene
 - [ ] `TopologyScene` client component, dynamic `ssr:false`, static SVG placeholder.

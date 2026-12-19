@@ -110,3 +110,35 @@ Short log: decision, alternatives, why.
 - **Why**: exact versions from the npm registry at install time, mutually compatible
   and compatible with React 19.1.0 in `package.json`. No `^` range so installs are
   reproducible.
+
+## D13 — Slice 1 contrast corrections to the token draft
+
+- **Decision**: light `--signal` darkened to `oklch(0.64 0.155 73)` (was
+  `0.72 0.16 75`), `--input` raised to 40 % (dark) / 50 % (light) alpha (was
+  16 % / 18 %), and skill level ticks use `--signal`, `--muted-foreground`,
+  `--foreground/50` (was `/55` and `/30`). Decorative `--border` hairlines stay
+  at 11 % / 13 % and are documented as exempt from WCAG 1.4.11.
+- **Why**: first draft failed 3:1 for light `--signal` graphics (2.36:1) and
+  control/input borders (1.45–1.47:1), and the beginner tick was 1.96:1. New
+  values: light `--signal` 3.21:1 on bg, `--input` 3.39–3.47:1, ticks ≥ 3:1.
+  Full table in `DESIGN_SYSTEM.md`.
+- **Alternatives**: keep tokens and mark failures; use text contrast for
+  everything (too heavy).
+
+## D14 — CI workflow change is live only after merge to `main`
+
+- **Decision**: commit `ci: switch deploy workflow from bun to npm` is on
+  `redesign/3d-ui` only. It does not deploy from this branch (trigger is still
+  `push: branches: [main]`). Review that commit before merging: once merged,
+  Pages deploys will use Node 24 + `npm ci` + `npm run build`.
+- **Why**: user asked to be told clearly and to review the workflow commit.
+
+## D15 — Layout shell in slice 1
+
+- **Decision**: the home page wraps all sections in
+  `<main class="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">`;
+  prose sections drop their own padding and use `w-full max-w-3xl mx-auto` with
+  `py-[clamp(5rem,10vh,7.5rem)]`. Prose content width is therefore unchanged
+  (~48 rem); section interiors are restyled in slices 3–5.
+- **Why**: one container owns page width and gutters; avoids double padding on
+  mobile.

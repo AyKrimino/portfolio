@@ -41,7 +41,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero-section"
-      className="relative min-h-screen flex flex-col items-center justify-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 text-center overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center gap-6 sm:gap-8 text-center overflow-hidden"
     >
 
 

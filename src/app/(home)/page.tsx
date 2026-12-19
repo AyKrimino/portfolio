@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <StickyNav />
-      <div className="max-w-7xl w-full mx-auto min-h-screen py-6 overflow-y-auto">
+      <main className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <HeroSection />
         <AboutSection />
         <ExperienceSection />
@@ -21,7 +21,7 @@ export default function Home() {
         <SkillsSection />
         <ResumeSection />
         <ContactSection />
-      </div>
+      </main>
     </>
   );
 }

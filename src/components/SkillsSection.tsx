@@ -35,7 +35,7 @@ const SkillsSection = () => {
   return (
     <section
       id="skills-section"
-      className="min-h-screen px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 flex flex-col justify-center"
+      className="min-h-screen w-full mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
       <h2 className="text-3xl font-bold text-center mb-12 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
         Skills
