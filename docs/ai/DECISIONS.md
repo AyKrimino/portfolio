@@ -255,12 +255,13 @@ Short log: decision, alternatives, why.
   ≤ 1 MB), ≤ 50k triangles, WebP textures ≤ 1024 px.
 - **Why**: user's asset policy. Keeps the route fast and license-clean.
 
-## D23 — World look: Variant A "Signal Archipelago" (proposed, awaiting approval)
+## D23 — World look: Variant A "Signal Archipelago" (approved)
 
 - **Decision**: propose Variant A (floating islands over the signal mesh) over
   Variant B (night data-center corridor), with a rack corridor as set dressing
   for the Experience station only. Details and comparison in
-  `IMMERSIVE_PLAN.md` §4. Not final until the user approves.
+  `IMMERSIVE_PLAN.md` §4. **Approved by the user on 2026-12-19** together with
+  the overall immersive plan (slices A–G).
 - **Why**: reuses the hero topology language, gives each station a distinct
   silhouette, supports both themes and better camera shots.
 
@@ -274,3 +275,73 @@ Short log: decision, alternatives, why.
 - **Why**: the user asked to push every change to the remote repository, on our
   branches. Recorded in `AGENTS.md`, `PROGRESS.md`, `PLAN.md`,
   `IMMERSIVE_PLAN.md` and here.
+
+## D25 — Immersive slice A implementation notes
+
+- **Deps installed** (exact, per D20): `@react-three/drei` 10.7.9,
+  `@react-three/postprocessing` 3.2.2, `postprocessing` 6.39.6 in
+  `package.json` + `package-lock.json`. No other dependency added.
+- **Route**: `src/app/immersive/page.tsx` (server, own metadata: title
+  `Ayoub Krimi — Immersive 3D Mode`, description, OG, canonical
+  `https://aykrimino.github.io/portfolio/`) renders client `ImmersiveEntry`,
+  which uses `next/dynamic(..., { ssr: false })` for `ImmersiveShell` with the
+  static loading view as fallback (static export keeps the loading markup in
+  `out/immersive.html`).
+- **Normal-mode edits (minimal, copy untouched)**:
+  - `StickyNav`: `ModeToggle` in the desktop right cluster (full `Normal | 3D`
+    at `lg+`, compact single-link `3D`/`Normal` at `md–<lg`) and in the mobile
+    bar (compact) + mobile Sheet (full). Nav link padding changed from `px-3`
+    to `px-2 lg:px-3` so the compact toggle fits at 768 px (layout fix; right
+    edge 729 px in a 720 px content box, no overflow).
+  - `HeroSection`: third button `Explore in 3D` (secondary style, links to
+    `/immersive`, stores `portfolio:mode=3d`).
+  - `ModeReturnCard` rendered after `<main>` on `/` (new small client
+    component; bottom-left; `Continue in 3D mode` + `Not now`; renders nothing
+    before mount; no redirects).
+  - `AboutSection` exports `ABOUT_PARAGRAPHS`; `ContactSection` exports
+    `CONTACT_INTRO` + `LINK_ITEMS` so the immersive outline reuses the same
+    copy without duplication. Rendered normal-mode text unchanged.
+  - `ThemeToggle` gets an optional `className` prop (default classes
+    unchanged); the immersive HUD passes `h-11 w-11` for a 44 px touch target.
+- **Text baseline exception on `/`**: the approved chrome adds desktop
+  `Normal 3D`, `Explore in 3D`, `Continue in 3D mode Not now` (and mobile `3D`
+  instead of `Normal 3D`). Removing those additions reproduces the baseline
+  text hash exactly; recorded in `PROGRESS.md`.
+- **Scaffold**: `ImmersiveShell` owns the tall native scroll spacer
+  (`1100svh` mobile, `1000svh` md+), progress/station state (8 stations at
+  `i/7`), mini-map select, keyboard stepping (only when focus is on body or
+  the `#immersive-content` outline; inputs never intercepted), Esc, deep links
+  (re-applied on `load`/`hashchange` because the native fragment jump targets
+  the sr-only outline at the top), and the eligibility notice. `ImmersiveHud`
+  is presentational. `ImmersiveOutline` is the always-in-DOM `sr-only` copy
+  (all 7 projects; station ids `#hero-section`…`#contact-section` are on the
+  outline sections; `#immersive-content` is the skip target with
+  `tabIndex=-1`).
+- **Eligibility**: WebGL probe (test canvas, context released with
+  `WEBGL_lose_context`) = hard fallback (notice without override, DOM content
+  + exit stay); reduced motion (follows `change`), save-data
+  (`navigator.connection.saveData`), low-end (`deviceMemory<=2` or
+  `hardwareConcurrency<=2`, or coarse + <768 px + `deviceMemory<=4`) = soft
+  notice with `Continue anyway` (component state only) and `Exit to normal
+  mode`. Reduced motion disables smooth station jumps; hover/camera motion
+  comes with the scene in later slices.
+- **Loading**: static fallback (no progress) while the shell chunk loads;
+  in-shell overlay uses drei `useProgress` for tracked assets and a 2-rAF boot
+  phase while `assetTotal === 0` (no assets in slice A). Percentage shown,
+  `role="progressbar"` labelled by `Loading 3D experience…`, escape `Switch
+  to normal mode` always present.
+- **HUD labels used** (all in D21): `Normal`, `3D`, `Credits`, `Close`,
+  `Exit to normal mode`, `Open station menu`, station names, `Station N of 8`,
+  `Skip to content`, `Model credits`, `Continue anyway`, `Switch to normal
+  mode`, `Loading 3D experience…`, eligibility notice sentence. Progressbar
+  and station nav are labelled by the `Station N of 8` text (no extra
+  strings); compact toggle uses the visible text as its accessible name.
+- **Models**: `ModelOrFallback` + `model-config.ts` (4 manifest ids,
+  `available: false`, no network request, error boundary → stand-in; three is
+  tree-shaken out of the shell chunk until a consumer imports it). No
+  `public/models/` files yet; payload 0 B.
+- **Why**: slice A must be a safe, accessible scaffold: every route works
+  without WebGL, normal mode stays one click away, and no immersive code
+  reaches `/` beyond the small toggle/CTA/card. Verified bundle: `/` 13.3 kB /
+  143 kB (+1.8/+2 kB vs slice 2, within the ~+2 kB target).
+

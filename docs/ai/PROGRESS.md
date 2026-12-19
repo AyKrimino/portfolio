@@ -15,25 +15,27 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (docs stage).** Branch
-  `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. Read
+- **Immersive mode = in progress (slice A done).** Branch
+  `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
+  plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
   this branch (D24). Never touch `main`.
 
-## Next step — waiting for approval of the immersive docs
+## Next step — slice B (scene foundation)
 
-1. No code until the user approves the direction (concept variant, slice list,
-   chrome labels). `IMMERSIVE_PLAN.md` §4 recommends Variant A "Signal
-   Archipelago".
-2. After approval, start **slice A** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`:
-   mode switch, `/immersive` scaffold, eligibility checks, loading screen,
-   fallbacks, exit control.
-3. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
+1. Start **slice B** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: R3F `Canvas` inside
+   `ImmersiveShell` (replace the static backdrop), quality tiers, procedural
+   lighting + theme colors, scroll-driven camera path on the tall scroll driver
+   that is already wired (progress/station already tracked), Home station with
+   arch, mesh sea and the procedural gopher stand-in, pause/dispose/context
+   loss. Use `ModelOrFallback` + `model-config.ts` (stand-ins only until GLBs
+   exist).
+2. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
    1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
    normal `/` bundle unchanged/small; report bundle and model sizes; update
    `PROGRESS.md` and `DECISIONS.md`; small commits, pushed to
    `origin/feat/immersive-mode`; ≤ 5-line summary; wait for "continue".
-4. Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
+3. Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
 
 Branch rule (D24): push every commit on the active working branch
 (`git push origin feat/immersive-mode` or `git push origin redesign/3d-ui`).
@@ -42,7 +44,132 @@ Never push `main`.
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
 
-## Immersive mode docs — done (awaiting approval)
+## Done — immersive slice A (mode switch and scaffold)
+
+Files (new): `src/app/immersive/page.tsx`, `src/components/ModeToggle.tsx`,
+`src/components/ModeReturnCard.tsx`, `src/lib/immersive-storage.ts`, and
+`src/components/immersive/{ImmersiveEntry,ImmersiveShell,ImmersiveHud,
+ImmersiveOutline,ImmersiveLoadingScreen,ImmersiveNotice,
+ImmersiveCreditsDialog,ModelOrFallback}.tsx` + `useEligibility.ts`,
+`stations.ts`, `credits.ts`, `model-config.ts`.
+
+- **Route**: `/immersive` server page with its own metadata (title `Ayoub Krimi
+  — Immersive 3D Mode`, description, OG, canonical
+  `https://aykrimino.github.io/portfolio/`). `ImmersiveEntry` (client) loads
+  `ImmersiveShell` with `next/dynamic(..., { ssr: false })`; the static loading
+  view shows while the shell chunk downloads.
+- **Mode switch**: `ModeToggle` (current mode is a span, other is a link).
+  Normal nav: full `Normal | 3D` at `lg+`, compact single-link `3D` at `md–lg`,
+  compact `3D` in the mobile bar and full toggle in the mobile Sheet. Nav links
+  now `px-2 lg:px-3` (layout fix so the compact pill fits at 768 px). Hero CTA
+  `Explore in 3D` third button. `ModeReturnCard` bottom-left, non-blocking,
+  shown until `Not now` (dismiss stored) or again when last mode was `3d`;
+  renders nothing before mount; no redirects. Storage in try/catch
+  (`portfolio:mode`, `portfolio:3d-card-dismissed`).
+- **Eligibility** (`useEligibility`, runs on mount): missing WebGL → hard
+  fallback notice (no override, DOM-only content + exit); reduced motion,
+  save-data, low-end → notice with `Continue anyway` + `Exit to normal mode`,
+  never a gate; reduced motion keeps instant station jumps.
+- **HUD**: top bar (ModeToggle, ThemeToggle 44 px, Credits, Exit to normal
+  mode); bottom progress (`Station N of 8` + `role="progressbar"`) and
+  clickable station mini-map (`aria-current="step"`, mobile `Open station
+  menu`). Safe-area insets; 44 px targets.
+- **Scroll/model**: tall native spacer (`1100svh` mobile, `1000svh` from md);
+  scroll progress 0..1 maps 8 stations at `i/7`; mini-map click, keyboard
+  (arrows, PageUp/PageDown, Home/End, Space/Shift+Space when focus is on body
+  or the outline), Esc closes menu/dialog; deep links `/immersive#<section-id>`
+  re-applied on load/hashchange; smooth scroll off under reduced motion.
+- **Content**: `ImmersiveOutline` (`sr-only`, `#immersive-content`, always in
+  DOM) holds all station content in order from `src/data/*` and the normal
+  copy (7251 chars): Home, About (4 paragraphs + gif alt/caption), Experience
+  (both roles), Education (both entries + case-study link), Projects (all 7),
+  Skills (4 categories, all items + level labels), Resume (`Download PDF`),
+  Contact (intro, 3 links, demo gif alt). Skip link `Skip to content` is the
+  first control. `ABOUT_PARAGRAPHS`, `CONTACT_INTRO`, `LINK_ITEMS` exported
+  from the normal components (copy unchanged).
+- **Fallbacks/assets**: `ModelOrFallback` + `model-config.ts` (4 manifest ids,
+  `available: false` → procedural stand-in, no request; error boundary keeps
+  stand-in). No GLBs in `public/models/` yet (payload 0 B). Credits dialog
+  (focus Close, Esc, focus restore, heading `Model credits`; register empty).
+- **Loading**: static fallback (`Loading 3D experience…` + `Switch to normal
+  mode`) while chunk loads; shell overlay with percentage from drei
+  `useProgress` (assets) or boot phase (2 rAF) — with no assets yet it
+  completes in 2 frames; real model progress comes with assets in later slices.
+
+Checks (slice A):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` text (desktop 1440) | 10079 chars = baseline + `Normal 3D` + `Explore in 3D` + `Continue in 3D mode Not now`; removing them gives baseline sha `30d15dd3…9dabd8` |
+| `/` text (mobile 375) | 10009 chars = baseline + leading `3D` + `Explore in 3D` + `Continue in 3D mode Not now` (direct compare identical, 9964 chars) |
+| Canonical `/immersive` | `https://aykrimino.github.io/portfolio/`; title `Ayoub Krimi — Immersive 3D Mode` |
+| Immersive DOM | outline sections in order, 7/7 projects, about, experience, education, skills, resume link, contact present |
+
+Bundle — slice A build:
+
+| Route | Slice 2 | Slice A | Delta vs slice 2 |
+| --- | --- | --- | --- |
+| `/` | 11.5 kB / 141 kB | 13.3 kB / 143 kB | +1.8 kB / +2 kB |
+| `/immersive` | — | 949 B / 108 kB | new route |
+| `/projects/[slug]` | 8.7 kB / 138 kB | 8.75 kB / 139 kB | +0.05 kB / +1 kB |
+| `/_not-found` | 995 B / 104 kB | 995 B / 104 kB | 0 |
+| shared by all | 103 kB | 103 kB | 0 |
+
+Immersive dynamic shell chunks (loaded on `/immersive`, not in its first load,
+not on `/`):
+
+| Chunk | gzip | brotli |
+| --- | --- | --- |
+| `546` shell/HUD/outline (25 kB raw) | 8.0 kB | 6.9 kB |
+| `958` case-study data (15 kB raw) | 5.9 kB | 4.9 kB |
+| `639` shared helper chunk (32 kB raw) | 10.7 kB | 9.3 kB |
+| `bd904a5c` three core (384 kB raw; also in hero lazy set) | 100.7 kB | 80.7 kB |
+| **Total immersive shell** | **125.3 kB** | **101.8 kB** |
+
+- `<img>`-free first-load HTML for `/` lists only normal chunks; no drei,
+  `postprocessing`, `ModelOrFallback` or `/immersive` code appears in `/`
+  output (drei `useGLTF` is tree-shaken because `ModelOrFallback` is not
+  imported yet; only tiny drei `useProgress` lands in the shell chunk).
+- Hero lazy 3D set unchanged (same 4 files): 100.7 + 86.2 + 50.8 + 8.0 =
+  **245.7 kB gzip / 204.2 kB brotli** (measurement after rebuild; slice 2
+  reported 251.6 / 209.1; no new deps in these files).
+- Model payload: 0 B (no GLB files yet).
+
+Browser checks (dev server, 1440/768/375, light + dark):
+
+- `/`: toggle `Normal | 3D` (compact `3D` at 768), `Explore in 3D` and card
+  visible; nav fits at 768 (right edge 729 < 753, no horizontal overflow at any
+  width); clicking `Explore in 3D` or `Continue in 3D mode` lands on
+  `/immersive` with `portfolio:mode=3d`; `Not now` hides the card and persists
+  after reload; card returns when mode is `3d` and dismissal is cleared; no
+  console/page errors.
+- `/immersive`: no errors, no horizontal overflow; HUD station/progress update
+  on scroll and mini-map clicks (Projects → Station 5 of 8, 57%); keyboard
+  ArrowDown/PageDown/End/Home step stations; Credits dialog opens/focuses
+  Close/Esc closes and restores focus; deep link `#contact-section` opens
+  Station 8 of 8 after load; mobile menu opens (Esc closes), selecting
+  Education jumps to Station 4 of 8 and closes the menu; 44 px targets
+  (ThemeToggle raised in HUD).
+- Eligibility: save-data, low-end (cores/memory 2) and reduced motion each show
+  the notice with `Continue anyway` + `Exit to normal mode`; `Continue anyway`
+  hides it; reduced motion jumps instantly; no WebGL shows the notice with
+  only `Exit to normal mode` and keeps DOM content. No page errors.
+- Loading: delaying the shell chunk shows `Loading 3D experience…` +
+  `Switch to normal mode`; shell appears after it resolves.
+- Screenshots (11): `docs/ai/screenshots/slice-A/` — `home-{1440,768,375}-light`,
+  `home-1440-dark`, `immersive-1440-{dark,light}`, `immersive-1440-dark-credits`,
+  `immersive-768-light`, `immersive-375-{light-menu-open,light-skills,dark}`.
+
+Notes: in `next dev` the Next dev-tools portal covers the bottom-left card
+`Not now` button for automated clicks (dev-only; not in the export); the test
+removed the portal element. Resume PDF page text and decorative skill logos are
+not in the outline (link only; `PDFViewer` and logos arrive with station panels
+in slice E). Credits panel is heading-only until an asset is registered.
+
+## Immersive mode docs — done (approved)
 
 - `docs/ai/IMMERSIVE_PLAN.md`: route/mode switching, eligibility, 2 look
   variants + recommendation (A "Signal Archipelago"), 8 stations with 3D sets,
@@ -199,6 +326,16 @@ Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,
 10. Running `npm run build` while `next dev` is running corrupts the dev server
     (`.next` overwritten → 404/500). Restart dev after builds (kill PIDs,
     `rm -rf .next`, start again).
+11. `/` visible text grew by the approved immersive chrome (D21/D25): desktop
+    +`Normal 3D`, +`Explore in 3D`, +`Continue in 3D mode Not now`; mobile
+    +`3D`, +`Explore in 3D`, +`Continue in 3D mode Not now`. The old text
+    baseline hash no longer applies to `/` directly; removing the documented
+    additions yields the baseline.
+12. In `next dev`, the Next dev-tools portal sits bottom-left and covers the
+    `Not now` button of the first-visit card for automated clicks (dev only;
+    absent in the static export).
+13. Immersive loading overlay completes within 2 frames until assets exist;
+    real model progress via drei `useProgress` is wired but idle (no GLBs yet).
 
 ## How to run and verify
 
@@ -237,4 +374,5 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   `f752412`; deps: `ca2d00f`; slice 1: `7ef71ad`, `870fc1d`; slice 2:
   `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
 - `feat/immersive-mode` (from `3a7359b`): immersive docs `b1cdfb6`, push-rule
-  docs commit follows this update; both pushed to `origin/feat/immersive-mode`.
+  docs `df621d5`; slice A commits (deps, nav/CTA/card, immersive scaffold, docs)
+  pushed to `origin/feat/immersive-mode`.

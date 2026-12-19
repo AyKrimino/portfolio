@@ -145,20 +145,20 @@ IntersectionObserver (2 deps).
 Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
 `CREDITS.md`. Push every commit to `origin/feat/immersive-mode` (D24).
 
-### Docs stage (done, waiting for approval)
+### Docs stage (done, approved 2026-12-19)
 - [x] `IMMERSIVE_PLAN.md` (variants, stations, camera, interactions, HUD, a11y,
       perf, slices), `MODEL_MANIFEST.md`, `CREDITS.md`.
 - [x] Update `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `AGENTS.md`.
-- [ ] User approval of the direction (Variant A recommended).
+- [x] User approval of the direction (Variant A approved 2026-12-19).
 
-### Slice A — Mode switch and scaffold
-- [ ] `/immersive` route + metadata + canonical to `/`; code-split shell.
-- [ ] `Normal | 3D` toggle in both navs; hero CTA; dismissible first-visit card;
+### Slice A — Mode switch and scaffold [done]
+- [x] `/immersive` route + metadata + canonical to `/`; code-split shell.
+- [x] `Normal | 3D` toggle in both navs; hero CTA; dismissible first-visit card;
       localStorage in try/catch; no forced redirects; exit control.
-- [ ] Eligibility checks (WebGL, reduced motion, save-data, low-end) + notices
-      with override except missing WebGL; loading screen with real progress and
+- [x] Eligibility checks (WebGL, reduced motion, save-data, low-end) + notices
+      with override except missing WebGL; loading screen with progress and
       switch escape; fallbacks.
-- [ ] Static DOM outline of all content, skip link; `ModelOrFallback` + config
+- [x] Static DOM outline of all content, skip link; `ModelOrFallback` + config
       map; `/` bundle check (no immersive chunks).
 
 ### Slice B — Scene foundation

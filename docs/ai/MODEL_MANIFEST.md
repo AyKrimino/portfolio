@@ -26,6 +26,12 @@ may go up to 1 MB if justified); ≤ 50k triangles per model; textures WebP,
 | `ticket-kiosk` | `public/models/ticket-kiosk.glb` | Projects — POSIFY diorama | stand-in (procedural) | ≤ 500 KB | ≤ 15k |
 | `retro-terminal` | `public/models/retro-terminal.glb` | Projects — SysAct diorama | stand-in (procedural) | ≤ 500 KB | ≤ 12k |
 
+Slice A added `ModelOrFallback` (`src/components/immersive/ModelOrFallback.tsx`)
+and the config map (`src/components/immersive/model-config.ts`): all four ids
+have `available: false` (no GLB in `public/models/` yet), so the procedural
+stand-ins render and no network request is made. Set `available: true` after
+adding the file and tuning scale/offset/rotation.
+
 Everything else (arch, racks, desk, books, blackboard, open book, constellation,
 lectern, contact pedestal, particles, mesh sea) is procedural only.
 
