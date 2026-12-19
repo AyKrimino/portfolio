@@ -1,0 +1,125 @@
+# Plan
+
+Branch: `redesign/3d-ui` (base: `main` @ `a1c8bfa`). Never commit, push or merge to `main`.
+Status: `[x]` done, `[~]` in progress, `[ ]` todo.
+
+## Phase 1 decision gate — concept options
+
+### Option A — "Living Topology / Signal Mesh" (recommended)
+
+The page reads like a live system map. Identity comes from one idea: an event-driven
+topology (nodes = services, edges = NATS subjects, amber pulses = events).
+
+- **Hero**: one procedural WebGL scene (no models, no textures): a sparse 3D node
+  network with pulses travelling along edges. It sits behind and to the side of the
+  real copy (LCP = the `<h1>`). Subtle pointer parallax on fine pointers and a small
+  scroll-linked camera drift while the hero is in view. Static SVG placeholder first.
+- **Nav / shell**: terminal-quiet top bar, thin signal underline on the active item,
+  hairline grid rules that tie sections together. No glass everywhere.
+- **About / Experience / Education**: flat panels on a vertical "trace" rail; the
+  current role and in-progress degree get a slow signal pulse. Primeagen GIF stays,
+  restyled as a small framed still.
+- **Projects**: cards with real depth via CSS 3D tilt (pointer-driven, ≤ 4°) and a
+  signal corner rule; POSIFY gets the "deep dive" treatment. The case-study page
+  keeps the prose width and adds a topology-strip ornament.
+- **Skills**: grouped "constellation" panels — category hubs with skill rows, each
+  row a small node with three signal ticks for level. Logos stay.
+- **Resume / Contact**: PDF viewer in a crisp terminal frame; contact cards as
+  endpoints with a pulse dot; existing demo GIF stays framed (see asset proposals).
+- Palette: graphite + warm paper light theme, single amber signal accent, Fira Code.
+- 60fps target is realistic: one small canvas, ≤ 6 draw calls, paused offscreen.
+
+### Option B — "Cluster Console"
+
+The whole page looks like a TUI / cluster dashboard: pane borders, status bars,
+monospaced key hints, one small WebGL "cluster view" panel in the hero or a corner.
+- Pros: very on-brand for backend engineers, cheap on GPU, fast.
+- Cons: risks feeling like a gimmick to non-technical recruiters; dense chrome can
+  hurt skimmability; less memorable "wow" than A.
+
+### Option C — "Packet Journey"
+
+A single scroll-driven WebGL camera that travels along a packet through services,
+one scene per section.
+- Pros: most cinematic.
+- Cons: heavy on mobile, hard to keep copy readable and accessible, scroll-linked
+  WebGL fights with reduced-motion and low-end devices, high risk for LCP/CLS and
+  for the "3D must never block reading" rule. Not recommended.
+
+### Recommendation
+
+**Option A**, borrowing the calm console details from B (rules, ticks, flat panels)
+and avoiding C's scroll-hijack risk. It keeps 3D in one place where it adds value
+(the hero first impression), and uses cheap CSS depth for projects and skills.
+
+### Proposed dependencies (3 new — needs approval)
+
+| Package | Why |
+| --- | --- |
+| `three` | WebGL renderer for the hero topology scene (procedural geometry + shaders). |
+| `@react-three/fiber` (^9) | React 19 renderer for three; keeps scene as a client component with declarative lifecycle/dispose. |
+| `motion` (Framer Motion) | Scroll-linked reveals and spring hover for DOM sections; respects `useReducedMotion`. |
+
+No `@react-three/drei` at first (the scene needs no helpers; saves kB). No GSAP.
+Asking before adding a 4th. If you prefer fewer deps, drop `motion` and use CSS +
+IntersectionObserver (2 deps).
+
+### Asset proposals (default: keep everything; needs your decision)
+
+1. `demo.gif` (248 KB, Contact) — redundant with the live site; **proposed removal**,
+   or keep framed. No deletion without your OK.
+2. `theprimeagen.gif` (536 KB, About) — **keep**, restyle smaller and lazy-load.
+3. `gotham.svg` (268 KB) and `zustand-logo.svg` (194 KB) are heavy SVGs; they stay
+   as is and load lazily (optimising them would be a separate, approved asset task).
+
+## Checklist
+
+### Phase 0 — Recon (done)
+- [x] Read the whole repo, verify stack and live site.
+- [x] Baseline checks, bundle sizes, asset sizes, live screenshots and visible text.
+- [x] Confirm deploy workflow only runs on pushes to `main`.
+
+### Phase 1 — Docs + plan (done, awaiting approval)
+- [x] Branch `redesign/3d-ui`.
+- [x] `docs/ai/*`, rewrite `AGENTS.md`, add `knowledge.md`.
+- [ ] **User approves concept + dependency list + GIF decision.**
+
+### Phase 2, slice 1 — Tokens, type, theme, shell, nav
+- [ ] Install approved deps with `bun add`.
+- [ ] Add `public/**` to ESLint ignores (fixes baseline lint failure).
+- [ ] Tokens in `globals.css` per `DESIGN_SYSTEM.md` (light + dark), remove tatty
+      circuit-board background, add quiet hairline grid.
+- [ ] Type scale, section shell, StickyNav restyle (same ids, labels, behavior).
+- [ ] Checks + 375/768/1440 screenshots + text diff + commit.
+
+### Phase 2, slice 2 — Hero + 3D scene
+- [ ] `TopologyScene` client component, dynamic `ssr:false`, static SVG placeholder.
+- [ ] Pause offscreen/hidden, DPR cap, quality tiers, reduced-motion static frame,
+      no-WebGL fallback, dispose, `aria-hidden`.
+- [ ] Hero copy unchanged; gopher + tech marquee restyled (same images, same alt).
+- [ ] Checks + screenshots + text diff + bundle report + commit.
+
+### Phase 2, slice 3 — About, Experience, Education
+- [ ] Panels + trace rail restyle, current/in-progress signal pulse.
+- [ ] Primeagen GIF framed (lazy).
+- [ ] Checks + screenshots + text diff + commit.
+
+### Phase 2, slice 4 — Projects + `/projects/posify`
+- [ ] Tilt cards, badges, Show All toggle preserved; case-study page reskin.
+- [ ] Checks + screenshots (incl. case study) + text diff + commit.
+
+### Phase 2, slice 5 — Skills, Resume, Contact
+- [ ] Constellation-style skill groups with level ticks.
+- [ ] PDF viewer frame; download button unchanged; contact endpoint cards.
+- [ ] Checks + screenshots + text diff + commit.
+
+### Phase 2, slice 6 — Polish
+- [ ] Motion pass, perf pass (60fps on mid-range phone; measure), a11y pass
+      (AA contrast both themes, keyboard, focus), mobile pass 360–1920.
+- [ ] Before/after bundle size table; final text diff; final docs update; commit.
+
+## Gate after every slice
+
+`bun run lint`, `npx tsc --noEmit`, `bun run build` all pass → visual check at 375,
+768, 1440 → visible text identical to baseline → update `PROGRESS.md` → commit →
+≤ 5-line summary → wait for "continue".

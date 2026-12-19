@@ -1,0 +1,435 @@
+Available for opportunities
+Ayoub Krimi
+
+Software Developer building high-concurrency distributed systems with Go, React, and Next.js
+
+View Projects
+Contact Me
+SCROLL
+About
+Who I Am
+
+I am a Backend Developer and Computer Science graduate from ISI Ariana. I specialize in building distributed systems and microservices, with a focus on performance and scalability.
+
+Experience
+
+During my final year internship, I contributed to a high-load project intended for airport infrastructure. This opportunity helped me master Go and deep-dive into microservices architecture, where I learned to handle significant traffic and complex asynchronous communications.
+
+Philosophy
+
+I believe in writing clean, efficient, and maintainable code. I prefer simple solutions that are easy to understand and robust enough to handle real-world demands. Beyond coding, I am passionate about sharing knowledge. As the former Head of the High-Level Programming Department at Freeways Club, I led workshops on Git, Linux, and web fundamentals, helping other students build their technical foundations.
+
+Always Growing
+
+I am always looking to learn new tools, automate repetitive tasks, and contribute to open-source software while crafting impactful engineering solutions.
+
+The Primeagen energy I try to channel into my work.
+
+Experience
+Software Developer (Freelance)
+Current
+Jul 2026 - Present · 2 mos
+Asteroidea
+Mégrine, Ben Arous, Tunisia · On-site
+Continued contributing to POSIFY, a production-grade parking management solution, after successfully completing my internship on the same team.
+Developed new backend and frontend features while improving existing functionality through refactoring, performance enhancements, and bug fixing.
+Designed and implemented new REST APIs and contributed to distributed, event-driven communication between internal and external services using NATS.
+Worked closely with the CTO, developers, and QA team to prepare the platform for customer demonstrations and real-world deployment scenarios.
+Performed extensive validation and testing in production-like environments, ensuring reliable integration with parking infrastructure and external microservices.
+Go
+Gin
+PostgreSQL
+React
+TypeScript
+Docker
+NATS
+Full-Stack Developer Intern
+Jan 2026 - Jun 2026 · 6 mos
+Asteroidea
+Mégrine, Ben Arous, Tunisia · On-site
+Contributed to the development of POSIFY, an integrated parking management solution composed of a Point of Sale (POS) system and a Backoffice platform.
+Designed and implemented backend services and REST APIs in Go (Gin), focusing on scalable architecture, business logic, and PostgreSQL data management.
+Developed React/TypeScript interfaces for both the POS and Backoffice applications, delivering operational workflows and administrative features.
+Built event-driven microservices using NATS to synchronize data with external systems and support real-time communication across the platform.
+Developed a dedicated microservice for EPSON receipt printers and integrated the POS with parking hardware, including the PMS, printer, tariff, barrier, and camera systems, through HTTP, Server-Sent Events (SSE), and NATS.
+Implemented authentication, role-based access control (RBAC), dashboards, and configuration management while collaborating on the overall system architecture.
+Containerized services with Docker/Docker Compose and took part in the deployment workflow, publishing application images to a private Nexus registry for validation in the company's testing environment.
+Go
+Gin
+PostgreSQL
+React
+TypeScript
+NATS
+Docker
+Docker Compose
+Education
+Professional Master's Degree — Information Systems and Infrastructure Security
+In Progress
+Sep 2026 – Jun 2028
+Higher Institute of Computer Science (ISI), Ariana
+Ariana, Tunisia
+
+Focused on securing IT systems, networks, and embedded systems. Builds on my backend engineering background with a security-first lens — network and infrastructure security, secure system design, and risk management for real-world ICT environments.
+
+Cybersecurity
+Network Security
+Information Security
+Systems Security
+Risk Management
+Security Architecture
+Bachelor's Degree — Computer Science
+Sep 2023 – Jun 2026
+Higher Institute of Computer Science (ISI), Ariana
+Ariana, Tunisia
+
+A broad, hands-on foundation across the core of computer science — computer architecture, operating systems, algorithms and data structures, databases, computer networks, full-stack web development, and an introduction to artificial intelligence and machine learning. That mix of low-level systems knowledge and modern software engineering practice — combined with real production experience at Asteroidea during my final year — shaped how I approach backend engineering today: understanding not just how to build a system, but how it actually runs underneath.
+
+Go
+Linux
+Distributed Systems
+Microservices
+REST APIs
+PostgreSQL
+View POSIFY Case Study
+Projects
+POSIFY
+Featured
+Deep Dive
+Closed Source
+Jan 2026 – Present
+
+An integrated parking management platform (POS + Backoffice) built for Asteroidea, with event-driven microservices in Go and hardware integrations for printers, barriers, and cameras. Started as my final-year internship (PFE) project, now an ongoing freelance engagement.
+
+Go
+Gin
+PostgreSQL
+React
+TypeScript
+NATS
+Docker
+View Case Study
+SysAct
+Featured
+May 2025
+
+A terminal user interface (TUI) tool built in Go with Bubble Tea that lets you quickly perform system actions like logout, suspend, reboot, or power off—ideal for tiling window manager users.
+
+Go
+Bubble Tea
+Lip Gloss
+Source
+AyatAlHaqq
+Featured
+2024
+
+A responsive web app to read and listen to Quranic verses, built with React and Tailwind CSS, powered by the Quran.com API. Features dark/light mode, Surah navigation, and daily Surah highlights.
+
+React
+TypeScript
+Tailwind CSS
+Quran.com API
+Source
+Live Demo
+Classroom LMS
+Featured
+Dec 2024
+
+A full-stack learning management system inspired by Google Classroom. Teachers create quizzes and manage classrooms; students join, submit work, and get instant feedback. Includes JWT auth, role-based access, and responsive UI.
+
+React
+Tailwind CSS
+Django
+DRF
+MySQL
+Python
+Source
+Show All Projects
+▼
+Skills
+Languages
+Go
+Python
+JavaScript/TypeScript
+HTML
+CSS
+Php
+Java
+Rust
+C/C++
+Frameworks & Libraries
+React
+Next.js
+Django
+Django REST Framework
+Gin
+NestJS
+TailwindCSS
+Zustand
+Databases & Message Brokers
+SQLite
+MySQL
+PostgreSQL
+Redis
+NATS
+RabbitMQ
+Tools
+Git
+Github
+Gitlab
+Docker
+Docker Compose
+Github Actions
+Linux
+Vim/Neovim
+Visual Studio Code
+Zed
+Nginx
+Resume
+1 / 1
+100%
+Ayoub Krimi
+
+
+ayoub.krimi14@gmail.com
+ 
+(+216) 55 409 969
+ 
+Nabeul, Tunisia
+ 
+https://aykrimino.github.io/portfolio/
+
+
+https://www.linkedin.com/in/ayoub-krimi
+ 
+https://www.github.com/AyKrimino
+ 
+https://leetcode.com/u/KRIMINO
+
+
+Summary
+
+
+Backend-leaning full-stack developer with 9 months of production experience building POSIFY, an integrated parking-management
+
+
+platform, at Asteroidea. Skilled in Go, TypeScript/React, and Python/Django, with hands-on experience designing REST APIs,
+
+
+event-driven microservices (NATS), authentication/RBAC, and containerized deployments. Former Head of the High-Level
+
+
+Programming Department at Freeways Club, leading technical workshops for 50+ students. Seeking backend, full-stack, or systems
+
+
+developer roles
+
+
+Experience
+
+
+Asteroidea
+ 
+Megrine, Tunisia
+
+
+Full-Stack Developer Intern
+ 
+Jan 2026 - Jun 2026
+
+
+Software Developer (Freelance)
+ 
+Jul 2026 - Present
+
+
+•
+ 
+Built and shipped backend services and REST APIs in Go (Gin) for POSIFY (POS + Backoffice), covering business logic and PostgreSQL
+
+
+data modeling.
+
+
+•
+ 
+Designed event-driven microservices with NATS to sync POS terminals, the Backoffice, and hardware (EPSON printers, barriers,
+
+
+cameras) via HTTP, SSE, and NATS..
+
+
+•
+ 
+Implemented authentication, role-based access control, and admin dashboards; built React/TypeScript interfaces for operational
+
+
+workflows.
+
+
+•
+ 
+Containerized services with Docker/Docker Compose and shipped images to a private Nexus registry as part of the deployment
+
+
+pipeline.
+
+
+•
+ 
+Continued as a freelancer after the internship – new features, refactors, performance work, and validation for real customer
+
+
+deployments.
+
+
+Freeways Club
+ 
+Ariana, Tunisia
+
+
+Head of High Level Programming Department
+ 
+Sep 2024 - Sep 2025
+
+
+•
+ 
+Led technical workshops for 50+ students on foundational web development (HTML/CSS) and version control (Git/GitHub), improving
+
+
+hands-on collaboration skills across the institute.
+
+
+•
+ 
+Conducted Linux installation workshops for 60+ students, promoting open-source software adoption.
+
+
+Projects
+
+
+kriminoDB
+ 
+Oct 2025
+
+
+•
+ 
+Built an in-memory, Redis-inspired key-value store in Go with a gossip protocol for peer-to-peer replication, cluster membership, and
+
+
+failure detection across multi-node clusters.
+
+
+•
+ 
+Implemented a TCP server (SET/GET) with versioned values for conflict resolution, heartbeat-based liveness checks, and automatic
+
+
+removal of unresponsive nodes after 20s of no contact.
+
+
+SysAct
+ 
+May 2025
+
+
+•
+ 
+Built a Linux terminal utility (Go, Bubble Tea, Lip Gloss) for system operations (logout, suspend, reboot) with customizable
+
+
+keybindings for tiling window managers (i3, sway, awesome).
+
+
+•
+ 
+Gained 10+ GitHub stars and community adoption after sharing; used daily by 3+ developers locally.
+
+
+Education
+
+
+Higher Institute of Computer Science (ISI)
+ 
+Bachelor’s Degree
+
+
+Computer Science
+ 
+Ariana, Tunisia
+ 
+•
+ 
+Sep 2023 - Jun 2026
+
+
+Higher Institute of Computer Science (ISI)
+ 
+Professional Master's Degree
+
+
+Information Systems and Infrastructure Security
+ 
+Ariana, Tunisia
+ 
+•
+ 
+Sep 2026 - Present
+
+
+Skills
+
+
+Languages
+
+
+Go, Python, JavaScript/TypeScript
+
+
+Frameworks
+
+
+React, Nextjs, Django, Django Rest Framework, Gin, NestJs
+
+
+Backend & Infra
+
+
+REST APIs, NATS, Docker, Docker compose, CI/CD
+
+
+Databases
+
+
+PostgreSQL, MySQL, Redis, SQLite
+
+
+Tools
+
+
+Git, Github, Gitlab, Linux, Vim/Neovim, Postman
+
+
+Leetcode
+
+
+115+
+ 
+problems solved
+Download PDF
+Contact
+
+Let's connect. Whether you have a question, a project idea, or just want to say hi — my inbox is always open.
+
+Email
+
+ayoub.krimi14@gmail.com
+
+GitHub
+
+@AyKrimino
+
+LinkedIn
+
+in/ayoub-krimi

@@ -1,41 +1,31 @@
-# Portfolio AGENTS.md
+# AGENTS.md — Portfolio (Ayoub Krimi)
 
-## Commands
+**Read [docs/ai/PROGRESS.md](docs/ai/PROGRESS.md) first.** It holds the current
+status, the exact next step and how to verify. Resume from that file alone.
 
-- Dev: `npm run dev` (Next.js 15 dev server on :3000)
-- Build: `npm run build` (static export to `out/`)
-- Lint: `npm run lint` (ESLint 9 flat config)
-- No test/typecheck scripts in package.json
+## Docs
 
-## Toolchain
+- [docs/ai/PROGRESS.md](docs/ai/PROGRESS.md) — status, next step, known issues, how to run/verify
+- [docs/ai/PROJECT_CONTEXT.md](docs/ai/PROJECT_CONTEXT.md) — stack, architecture, file map, commands, deploy, gotchas
+- [docs/ai/DESIGN_BRIEF.md](docs/ai/DESIGN_BRIEF.md) — goal, constraints, content freeze (ids, links, routes)
+- [docs/ai/DESIGN_SYSTEM.md](docs/ai/DESIGN_SYSTEM.md) — tokens, typography, motion, components, 3D conventions (source of truth for UI)
+- [docs/ai/PLAN.md](docs/ai/PLAN.md) — concept options, dependency list, phase checklist
+- [docs/ai/DECISIONS.md](docs/ai/DECISIONS.md) — decision log
 
-- **Bun** (package manager). CI uses `oven-sh/setup-bun@v1`. Lockfile: `bun.lock`
-- **Next.js 15**, `output: "export"` — fully static, no server runtime
-- **React 19**, **TypeScript** (strict mode), `@/*` alias → `./src/*`
-- **Tailwind CSS v4** — PostCSS `@tailwindcss/postcss`, `@import "tailwindcss"`, `@theme inline` blocks, **no** `tailwind.config`
-- **shadcn/ui** (New York style), Radix primitives, `tw-animate-css`, `lucide-react`, `clsx` + `tailwind-merge`
-- **ESLint 9** flat config: `next/core-web-vitals` + `next/typescript`. Ignores: `node_modules`, `.next`, `out`, `build`, `next-env.d.ts`
-- **Prettier** default config (`{}`)
+## Hard rules
 
-## Architecture
+- Work only on `redesign/3d-ui`. Never commit to, push to or merge into `main`.
+- Never edit `.github/workflows/deploy.yml`. No force-push or destructive git commands.
+- Content freeze: no changes to copy, links, dates, projects, resume PDF, data files,
+  or SEO metadata. No new visible text either. Ask before deleting assets.
+- Static export (`output: "export"`) with basePath `/portfolio` in prod: all public
+  asset URLs must be basePath-aware (`withBasePath`). WebGL is client-only,
+  `next/dynamic` with `ssr: false`, behind a static placeholder.
+- After every slice: `bun run lint`, `npx tsc --noEmit`, `bun run build` must pass;
+  check 375/768/1440; visible text must match `docs/ai/baseline/`; update
+  `docs/ai/PROGRESS.md`; commit (conventional messages); report ≤ 5 lines; wait for "continue".
 
-- Single-page layout: route group `src/app/(home)/page.tsx` → `<StickyNav>` + 6 section components
-- Sections: Hero, About, Projects, Skills, Resume, Contact — each `min-h-screen`
-- IntersectionObserver-based active nav tracking (StickyNav.tsx)
-- Projects data: `src/data/projects.ts` typed via `src/types/projects.ts`
-- Skills data: `src/data/skills.ts` typed via `src/types/skills.ts`
-- UI components: `src/components/ui/` (shadcn). Section components: `src/components/`
-- Font: Fira Code via `next/font/google`
-- Dark mode via `next-themes` + CSS class strategy (`.dark` variables in `globals.css`)
+## Quick commands
 
-## Deployment
-
-- GitHub Actions: `.github/workflows/deploy.yml` — push to `main` → bun install → build → publish to GitHub Pages
-- Artifact path: `./out`
-
-## Gotchas
-
-- `output: "export"` means no API routes, no rewrites, no ISR
-- Add `"use client"` for any component using hooks, event handlers, or state
-- No typecheck script exists — use `npx tsc --noEmit` to check types manually
-- Tailwind v4: no `plugins`, no `content` config, no `@apply` on custom CSS (use `@layer base` instead)
+`bun run dev` · `bun run build` · `bun run lint` · `npx tsc --noEmit` (no test runner, no typecheck script).
+Dependency install gotcha: see `docs/ai/PROJECT_CONTEXT.md` (frozen `bun install` fails; use `bun add` for new deps).
