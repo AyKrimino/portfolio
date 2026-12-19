@@ -15,8 +15,8 @@
 
 Wait for the user's approval. Then start **Phase 2, slice 1** (tokens, type, theme,
 shell, nav):
-1. `bun add three @react-three/fiber motion` (only the approved set; note: this
-   updates `bun.lock`).
+1. `npm install three @react-three/fiber motion` + `npm install -D @types/three`
+   (only the approved set).
 2. Add `public/**` to `eslint.config.mjs` ignores (fixes baseline lint failure).
 3. Implement tokens/typography/background/nav/sticky shell per `DESIGN_SYSTEM.md`.
 4. Run checks, take 375/768/1440 screenshots, diff visible text against
@@ -64,12 +64,8 @@ Nothing. Blocked on concept approval.
 
 1. **Lint fails at baseline** because ESLint lints `public/pdf.worker.min.mjs`.
    Fix planned in slice 1: add `public/**` to ignores.
-2. **Bun lockfile drift**: `bun install --frozen-lockfile` fails
-   ("Overrides changed since last install") because `bun.lock` has no `overrides`
-   block while `package.json` does. CI runs plain `bun install` (it will rewrite the
-   lockfile in the runner). Locally, deps were installed with `npm ci` (lockfiles
-   unchanged). Adding deps with `bun add` will update `bun.lock`.
-3. **Stray `package-lock.json`** exists alongside `bun.lock`; left untouched (flagged).
+2. **Package manager is now npm** (was Bun; `bun.lock` removed). `package-lock.json`
+   is the only lockfile; `npm install` is in sync with `package.json`.
 4. Case-study data references a missing `/case-studies/posify/demo.mp4`; the Demo
    section still renders an empty video (pre-existing data bug, not changed).
 5. Existing hero/contact gift assets are heavy: `theprimeagen.gif` 536 KB,
@@ -80,10 +76,10 @@ Nothing. Blocked on concept approval.
 ## How to run and verify
 
 ```bash
-# deps (sandbox): npm ci        (frozen bun install fails; see issue 2)
-npm run lint                    # = bun run lint; must exit 0 after slice 1
-npx tsc --noEmit                # no typecheck script
-npm run build                   # = bun run build; static export to out/
+npm ci                          # clean install from package-lock.json
+npm run lint                    # must exit 0 after lint fix
+npm run typecheck               # = tsc --noEmit
+npm run build                   # static export to out/
 npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
 ```
 

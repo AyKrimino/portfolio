@@ -26,26 +26,28 @@ Short log: decision, alternatives, why.
 - **Why**: `public/pdf.worker.min.mjs` is a vendored artifact, not source; ignoring
   `public/` is the smallest honest fix and does not weaken source linting.
 
-## D4 — Install deps with `npm ci` in the sandbox for baseline
+## D4 — Install deps with `npm ci` in the sandbox for baseline (superseded by D11)
 
-- **Decision**: do not update lockfiles in Phase 0; `bun` stays the project package
-  manager and `bun add` is used for new dependencies.
+- **Decision**: do not update lockfiles in Phase 0; `bun` was the package manager
+  at that time.
 - **Alternatives**: run plain `bun install` (rewrites `bun.lock` due to missing
   `overrides` block).
 - **Why**: keep the baseline diff clean. Flagged the lockfile drift to the user.
+- **Status**: superseded — the project now uses npm (D11).
 
-## D5 — Concept: recommend Option A "Living Topology / Signal Mesh"
+## D5 — Concept: Option A "Living Topology / Signal Mesh" (approved)
 
-- **Decision**: propose A, with console details borrowed from B.
+- **Decision**: A, with console details borrowed from B. **Approved by the user.**
 - **Alternatives**: B "Cluster Console" (TUI dashboard), C "Packet Journey"
   (scroll-driven WebGL camera through all sections).
 - **Why**: A is memorable and on-brand, keeps 3D where it adds value (hero) without
-  risking readability, mobile performance, or scroll hijacking. Pending user approval.
+  risking readability, mobile performance, or scroll hijacking.
 
-## D6 — Proposed dependencies: `three`, `@react-three/fiber`, `motion` (3 total)
+## D6 — Dependencies: `three`, `@react-three/fiber`, `motion` + dev `@types/three` (approved)
 
-- **Decision**: propose exactly three new dependencies; no `@react-three/drei`, no GSAP.
-  Pending user approval (ask before > 3).
+- **Decision**: exactly three new runtime dependencies; no `@react-three/drei`, no GSAP.
+  **Approved by the user**, plus `@types/three` as a devDependency. Ask before adding more.
+  Pinned exact versions (D12).
 - **Alternatives**: `three` + r3f + drei (drei unused for a small procedural scene;
   extra kB); CSS + IntersectionObserver only (no `motion`, 2 deps, less smooth
   scroll-linked polish).
@@ -73,11 +75,12 @@ Short log: decision, alternatives, why.
 - **Why**: one canvas keeps the 60 fps target and bundle budget realistic; DOM depth
   costs almost nothing and stays accessible.
 
-## D9 — Keep assets; propose GIF removal only
+## D9 — Keep assets; both GIFs stay
 
-- **Decision**: keep both GIFs by default. Propose removing `demo.gif` (248 KB,
-  redundant) and keeping `theprimeagen.gif` (restyled, lazy). No deletion without
-  explicit approval.
+- **Decision**: keep both GIFs (approved). `theprimeagen.gif` is restyled and
+  lazy-loaded; `demo.gif` stays in place, framed and lazy. Revisit after the redesign.
+  No deletion without explicit approval.
+
 - **Why**: user asked to be consulted before deleting assets.
 
 ## D10 — Palette: graphite + warm paper, single amber signal accent
@@ -87,3 +90,23 @@ Short log: decision, alternatives, why.
 - **Alternatives**: phosphor green/teal terminal, rust/vermillion, blue/cyan (NATS/Go).
 - **Why**: amber reads as "signal/trace" without the default blue-purple developer
   look; a darker amber ink keeps AA on paper.
+
+## D11 — Package manager: npm only (approved)
+
+- **Decision**: switch from Bun to npm. `package-lock.json` is the only lockfile;
+  `bun.lock` removed. New script `typecheck` (`tsc --noEmit`). CI uses
+  `actions/setup-node` with npm cache, `npm ci`, `npm run build`. Workflow edit is
+  limited to that switch; triggers/permissions/Pages steps unchanged (still
+  main-only push). Takes effect on `main` when this branch is merged.
+- **Alternatives**: keep Bun (user no longer uses it); yarn/pnpm (not requested).
+- **Why**: user's toolchain is npm; a single lockfile avoids drift.
+
+## D12 — Pinned dependency versions (slice 1)
+
+- `three` `0.187.0` (runtime)
+- `@react-three/fiber` `9.8.2` (runtime; peer React `>=19 <19.4`, three `>=0.156`)
+- `motion` `15.0.3` (runtime; peer React `^18 || ^19`)
+- `@types/three` `0.187.0` (dev, matches three)
+- **Why**: exact versions from the npm registry at install time, mutually compatible
+  and compatible with React 19.1.0 in `package.json`. No `^` range so installs are
+  reproducible.

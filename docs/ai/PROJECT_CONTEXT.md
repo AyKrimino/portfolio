@@ -12,8 +12,9 @@ Live: <https://aykrimino.github.io/portfolio> · Repo: <https://github.com/AyKri
 - shadcn/ui (New York), Radix primitives, `lucide-react`, `tw-animate-css`,
   `next-themes` (class strategy, `.dark`), Fira Code via `next/font/google`.
 - `react-pdf` 10 with `pdfjs-dist` pinned to `4.8.69` via `overrides`.
-- **Bun** is the package manager (`bun.lock`; CI uses Bun). `package-lock.json` is a
-  stray file — do not update it, do not rely on it (flagged to the user).
+- **npm** is the package manager (`package-lock.json` is the only lockfile; CI uses
+  npm). `bun.lock` was removed when the project switched from Bun. Node is the
+  current LTS line (v24 locally; see Deploy).
 
 ## Architecture
 
@@ -71,25 +72,21 @@ docs/ai/                      handoff docs + baseline snapshots
 
 ## Commands
 
-- Dev: `bun run dev` · Build: `bun run build` · Lint: `bun run lint` · Types: `npx tsc --noEmit`
-- No test runner and no `typecheck` script.
-- Install gotcha: `bun install --frozen-lockfile` **fails** because `bun.lock` has no
-  `overrides` entry while `package.json` does (`Overrides changed since last install`).
-  Plain `bun install` rewrites `bun.lock`. In the sandbox, `node_modules` is installed
-  with `npm ci` (does not touch any lockfile). For new dependencies use `bun add`
-  (it will update `bun.lock`, which is expected going forward).
+- Dev: `npm run dev` · Build: `npm run build` · Lint: `npm run lint` · Types: `npm run typecheck` (= `tsc --noEmit`)
+- No test runner.
+- Install: `npm ci` (clean, from lockfile) or `npm install` (syncs `package-lock.json`).
+  New dependencies: `npm install <pkg>` / `npm install -D <pkg>`.
 
 ## Deploy
 
-`.github/workflows/deploy.yml`: on **push to `main` only** → Bun setup → `bun install`
-→ `bun next build` → upload `./out` → `deploy-pages`. Confirmed: it does not deploy
+`.github/workflows/deploy.yml`: on **push to `main` only** → Node setup → `npm ci`
+→ `npm run build` → upload `./out` → `deploy-pages`. Confirmed: it does not deploy
 from other branches or PRs. Do not edit it.
 
 ## Gotchas
 
-- Full `npm run lint` **fails at baseline**: ESLint lints `public/pdf.worker.min.mjs`
-  (7 errors, 1462 warnings). Source-only lint passes (0 errors, 9 `<img>` warnings).
-  Planned fix in slice 1: ignore `public/**`.
+- Lint used to fail at baseline because ESLint linted `public/pdf.worker.min.mjs`.
+  Fixed by ignoring `public/**` in `eslint.config.mjs` (9 `<img>` warnings remain).
 - Next build warnings (pre-existing): 9× `no-img-element`, `experimental.esmExternals`.
 - Static export: no `next/image` optimizer; keep plain `<img>` with explicit sizes.
 - Some existing `<img src="x.svg">` are relative and work only on `/`; anything under

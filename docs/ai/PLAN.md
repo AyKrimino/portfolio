@@ -79,18 +79,24 @@ IntersectionObserver (2 deps).
 - [x] Baseline checks, bundle sizes, asset sizes, live screenshots and visible text.
 - [x] Confirm deploy workflow only runs on pushes to `main`.
 
-### Phase 1 — Docs + plan (done, awaiting approval)
+### Phase 1 — Docs + plan (done, approved)
 - [x] Branch `redesign/3d-ui`.
 - [x] `docs/ai/*`, rewrite `AGENTS.md`, add `knowledge.md`.
-- [ ] **User approves concept + dependency list + GIF decision.**
+- [x] User approved: Option A, deps (`three`, `@react-three/fiber`, `motion` + dev
+      `@types/three`), keep both GIFs.
+
+### Tooling — npm switch, workflow, lint fix
+- [x] Switch Bun → npm (`package-lock.json` only, remove `bun.lock`, `typecheck` script).
+- [x] CI workflow `ci: switch deploy workflow from bun to npm` (separate commit).
+- [x] Ignore `public/**` in ESLint.
 
 ### Phase 2, slice 1 — Tokens, type, theme, shell, nav
-- [ ] Install approved deps with `bun add`.
-- [ ] Add `public/**` to ESLint ignores (fixes baseline lint failure).
-- [ ] Tokens in `globals.css` per `DESIGN_SYSTEM.md` (light + dark), remove tatty
+- [x] Install approved deps with `npm install` (pinned).
+- [x] Add `public/**` to ESLint ignores (fixes baseline lint failure).
+- [x] Tokens in `globals.css` per `DESIGN_SYSTEM.md` (light + dark), remove tatty
       circuit-board background, add quiet hairline grid.
-- [ ] Type scale, section shell, StickyNav restyle (same ids, labels, behavior).
-- [ ] Checks + 375/768/1440 screenshots + text diff + commit.
+- [x] Type scale, section shell, StickyNav restyle (same ids, labels, behavior).
+- [x] Checks + 375/768/1440 screenshots + text diff + commit.
 
 ### Phase 2, slice 2 — Hero + 3D scene
 - [ ] `TopologyScene` client component, dynamic `ssr:false`, static SVG placeholder.
@@ -120,6 +126,6 @@ IntersectionObserver (2 deps).
 
 ## Gate after every slice
 
-`bun run lint`, `npx tsc --noEmit`, `bun run build` all pass → visual check at 375,
+`npm run lint`, `npm run typecheck`, `npm run build` all pass → visual check at 375,
 768, 1440 → visible text identical to baseline → update `PROGRESS.md` → commit →
 ≤ 5-line summary → wait for "continue".
