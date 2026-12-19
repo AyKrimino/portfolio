@@ -2,7 +2,7 @@
 
 import { User, Building2, Lightbulb, Rocket } from "lucide-react";
 
-const ABOUT_PARAGRAPHS = [
+export const ABOUT_PARAGRAPHS = [
   {
     icon: User,
     title: "Who I Am",

@@ -1,0 +1,272 @@
+"use client";
+
+import { useProgress } from "@react-three/drei";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { setStoredMode } from "@/lib/immersive-storage";
+import ImmersiveCreditsDialog from "./ImmersiveCreditsDialog";
+import ImmersiveHud from "./ImmersiveHud";
+import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
+import ImmersiveNotice from "./ImmersiveNotice";
+import ImmersiveOutline from "./ImmersiveOutline";
+import { STATIONS, STATION_COUNT } from "./stations";
+import { useEligibility } from "./useEligibility";
+
+/**
+ * Immersive mode scaffold: eligibility checks, loading screen, HUD with
+ * progress and clickable station mini-map, keyboard stepping, tall native
+ * scroll driver, DOM-only content outline and the Credits panel. The 3D scene
+ * (Canvas, camera path, stations) is added in slices B–E.
+ */
+export default function ImmersiveShell() {
+  const eligibility = useEligibility();
+  const { progress: assetProgress, total: assetTotal } = useProgress();
+
+  const [booted, setBooted] = useState(false);
+  const [station, setStation] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [override, setOverride] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
+
+  const stationRef = useRef(0);
+
+  // Remember the 3D choice and finish the boot frame.
+  useEffect(() => {
+    setStoredMode("3d");
+    let first = 0;
+    let second = 0;
+    first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setBooted(true));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, []);
+
+  // Native scroll drives progress (0..1) and the current station.
+  useEffect(() => {
+    let raf = 0;
+
+    const read = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const next =
+        max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      setProgress(next);
+      const index = Math.min(
+        STATION_COUNT - 1,
+        Math.max(0, Math.round(next * (STATION_COUNT - 1))),
+      );
+      if (index !== stationRef.current) {
+        stationRef.current = index;
+        setStation(index);
+      }
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  const scrollToStation = useCallback(
+    (index: number, smooth = true) => {
+      const clamped = Math.min(STATION_COUNT - 1, Math.max(0, index));
+      const max = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const top = (clamped / (STATION_COUNT - 1)) * max;
+      const behavior: ScrollBehavior =
+        smooth && !eligibility.reducedMotion ? "smooth" : "auto";
+      stationRef.current = clamped;
+      setStation(clamped);
+      window.scrollTo({ top, behavior });
+    },
+    [eligibility.reducedMotion],
+  );
+
+  const handleSelectStation = useCallback(
+    (index: number) => {
+      setMenuOpen(false);
+      scrollToStation(index);
+    },
+    [scrollToStation],
+  );
+
+  const handleJumpToStation = useCallback(
+    (stationId: string) => {
+      const index = STATIONS.findIndex((item) => item.id === stationId);
+      if (index >= 0) scrollToStation(index);
+    },
+    [scrollToStation],
+  );
+
+  // Keyboard stepping: arrows, PageUp/PageDown, Home/End, Space (Shift+Space
+  // back) when focus is on the page body or the content outline. Tab is never
+  // trapped; typing in inputs is never intercepted.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey)
+        return;
+      if (creditsOpen) return;
+
+      const target = event.target as HTMLElement | null;
+      if (target) {
+        const tag = target.tagName;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        )
+          return;
+      }
+
+      const active = document.activeElement;
+      const onBody =
+        active === document.body ||
+        active === document.documentElement ||
+        (active instanceof HTMLElement && active.id === "immersive-content");
+      if (!onBody) return;
+
+      const current = stationRef.current;
+      switch (event.key) {
+        case "ArrowDown":
+        case "ArrowRight":
+        case "PageDown":
+          scrollToStation(current + 1);
+          break;
+        case "ArrowUp":
+        case "ArrowLeft":
+        case "PageUp":
+          scrollToStation(current - 1);
+          break;
+        case "Home":
+          scrollToStation(0);
+          break;
+        case "End":
+          scrollToStation(STATION_COUNT - 1);
+          break;
+        case " ":
+          scrollToStation(current + (event.shiftKey ? -1 : 1));
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [creditsOpen, scrollToStation]);
+
+  // Escape closes the mobile station menu.
+  useEffect(() => {
+    if (!menuOpen || creditsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen, creditsOpen]);
+
+  // Deep links: /immersive#projects-section opens on that station. The
+  // browser's native fragment jump targets the sr-only outline at the top, so
+  // apply the station scroll again after load and on hash changes.
+  useEffect(() => {
+    if (!booted) return;
+    let raf = 0;
+
+    const applyHash = () => {
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      const index = STATIONS.findIndex((item) => item.id === id);
+      if (index > 0) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => scrollToStation(index, false));
+      }
+    };
+
+    applyHash();
+    window.addEventListener("load", applyHash);
+    window.addEventListener("hashchange", applyHash);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", applyHash);
+      window.removeEventListener("hashchange", applyHash);
+    };
+  }, [booted, scrollToStation]);
+
+  const closeCredits = useCallback(() => setCreditsOpen(false), []);
+
+  const showLoading = !booted || !eligibility.checked;
+  const loadingPct =
+    assetTotal > 0
+      ? Math.min(100, Math.max(0, assetProgress))
+      : booted
+        ? eligibility.checked
+          ? 100
+          : 80
+        : 45;
+
+  const hard = eligibility.checked && !eligibility.webgl;
+  const showNotice =
+    eligibility.checked &&
+    eligibility.reasons.length > 0 &&
+    (hard || !override);
+
+  return (
+    <div className="relative isolate min-h-screen text-foreground">
+      <a
+        href="#immersive-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[4px] focus:border focus:border-border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+      >
+        Skip to content
+      </a>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 45% at 50% 42%, color-mix(in oklch, var(--signal) 14%, transparent), transparent 72%)",
+          }}
+        />
+      </div>
+
+      <ImmersiveHud
+        station={station}
+        progress={progress}
+        menuOpen={menuOpen}
+        onToggleMenu={() => setMenuOpen((open) => !open)}
+        onSelectStation={handleSelectStation}
+        onOpenCredits={() => setCreditsOpen(true)}
+      />
+
+      <ImmersiveOutline onJumpToStation={handleJumpToStation} />
+
+      {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
+      <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />
+
+      {showNotice && (
+        <ImmersiveNotice hard={hard} onContinue={() => setOverride(true)} />
+      )}
+
+      {creditsOpen && <ImmersiveCreditsDialog onClose={closeCredits} />}
+
+      {showLoading && <ImmersiveLoadingScreen progress={loadingPct} />}
+    </div>
+  );
+}
