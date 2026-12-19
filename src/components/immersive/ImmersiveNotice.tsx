@@ -7,6 +7,9 @@ type Props = {
   /** True when WebGL is missing: no override, normal mode is the only option. */
   hard: boolean;
   onContinue: () => void;
+  /** WebGL context lost: offers "Reload scene" instead of "Continue anyway". */
+  contextLost?: boolean;
+  onReload?: () => void;
 };
 
 /**
@@ -14,7 +17,12 @@ type Props = {
  * anyway" for soft signals (reduced motion, save-data, low-end device) and
  * always offers the exit to normal mode.
  */
-export default function ImmersiveNotice({ hard, onContinue }: Props) {
+export default function ImmersiveNotice({
+  hard,
+  onContinue,
+  contextLost = false,
+  onReload,
+}: Props) {
   return (
     <div
       role="status"
@@ -22,10 +30,21 @@ export default function ImmersiveNotice({ hard, onContinue }: Props) {
     >
       <div className="rounded-[4px] border border-border bg-card p-4 text-card-foreground">
         <p className="text-sm leading-relaxed text-foreground">
-          Your device may not run 3D mode smoothly. Normal mode is recommended.
+          {contextLost
+            ? "The 3D scene stopped responding. Reload the scene or use normal mode."
+            : "Your device may not run 3D mode smoothly. Normal mode is recommended."}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {!hard && (
+          {contextLost && onReload && (
+            <button
+              type="button"
+              onClick={onReload}
+              className="inline-flex h-11 items-center justify-center rounded-[4px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-primary/90 cursor-pointer"
+            >
+              Reload scene
+            </button>
+          )}
+          {!hard && !contextLost && (
             <button
               type="button"
               onClick={onContinue}

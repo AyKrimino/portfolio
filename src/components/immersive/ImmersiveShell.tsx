@@ -8,14 +8,16 @@ import ImmersiveHud from "./ImmersiveHud";
 import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
 import ImmersiveNotice from "./ImmersiveNotice";
 import ImmersiveOutline from "./ImmersiveOutline";
+import ImmersiveScene from "./scene/ImmersiveScene";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { useEligibility } from "./useEligibility";
 
 /**
- * Immersive mode scaffold: eligibility checks, loading screen, HUD with
- * progress and clickable station mini-map, keyboard stepping, tall native
- * scroll driver, DOM-only content outline and the Credits panel. The 3D scene
- * (Canvas, camera path, stations) is added in slices B–E.
+ * Immersive mode shell: eligibility checks, loading screen, HUD with progress
+ * and clickable station mini-map, keyboard stepping, tall native scroll driver,
+ * DOM-only content outline, Credits panel and the fixed full-viewport scene
+ * (Canvas with the scroll-driven camera path; Home station built in slice B,
+ * other stations in slices C–E).
  */
 export default function ImmersiveShell() {
   const eligibility = useEligibility();
@@ -27,8 +29,11 @@ export default function ImmersiveShell() {
   const [override, setOverride] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
 
   const stationRef = useRef(0);
+  // Scroll progress 0..1 read per frame by the 3D camera rig.
+  const progressRef = useRef(0);
 
   // Remember the 3D choice and finish the boot frame.
   useEffect(() => {
@@ -53,6 +58,7 @@ export default function ImmersiveShell() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const next =
         max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressRef.current = next;
       setProgress(next);
       const index = Math.min(
         STATION_COUNT - 1,
@@ -87,8 +93,11 @@ export default function ImmersiveShell() {
       const top = (clamped / (STATION_COUNT - 1)) * max;
       const behavior: ScrollBehavior =
         smooth && !eligibility.reducedMotion ? "smooth" : "auto";
+      const nextProgress = clamped / (STATION_COUNT - 1);
       stationRef.current = clamped;
+      progressRef.current = nextProgress;
       setStation(clamped);
+      setProgress(nextProgress);
       window.scrollTo({ top, behavior });
     },
     [eligibility.reducedMotion],
@@ -207,6 +216,8 @@ export default function ImmersiveShell() {
   }, [booted, scrollToStation]);
 
   const closeCredits = useCallback(() => setCreditsOpen(false), []);
+  const handleContextLost = useCallback(() => setContextLost(true), []);
+  const reloadScene = useCallback(() => window.location.reload(), []);
 
   const showLoading = !booted || !eligibility.checked;
   const loadingPct =
@@ -219,10 +230,13 @@ export default function ImmersiveShell() {
         : 45;
 
   const hard = eligibility.checked && !eligibility.webgl;
+  const canRenderScene =
+    eligibility.checked && eligibility.webgl && !contextLost;
   const showNotice =
-    eligibility.checked &&
-    eligibility.reasons.length > 0 &&
-    (hard || !override);
+    contextLost ||
+    (eligibility.checked &&
+      eligibility.reasons.length > 0 &&
+      (hard || !override));
 
   return (
     <div className="relative isolate min-h-screen text-foreground">
@@ -233,18 +247,28 @@ export default function ImmersiveShell() {
         Skip to content
       </a>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 45% at 50% 42%, color-mix(in oklch, var(--signal) 14%, transparent), transparent 72%)",
-          }}
+      {canRenderScene ? (
+        <ImmersiveScene
+          progressRef={progressRef}
+          progress={progress}
+          reducedMotion={eligibility.reducedMotion}
+          lowEnd={eligibility.lowEnd}
+          onContextLost={handleContextLost}
         />
-      </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(60% 45% at 50% 42%, color-mix(in oklch, var(--signal) 14%, transparent), transparent 72%)",
+            }}
+          />
+        </div>
+      )}
 
       <ImmersiveHud
         station={station}
@@ -261,7 +285,12 @@ export default function ImmersiveShell() {
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />
 
       {showNotice && (
-        <ImmersiveNotice hard={hard} onContinue={() => setOverride(true)} />
+        <ImmersiveNotice
+          hard={hard && !contextLost}
+          contextLost={contextLost}
+          onReload={reloadScene}
+          onContinue={() => setOverride(true)}
+        />
       )}
 
       {creditsOpen && <ImmersiveCreditsDialog onClose={closeCredits} />}
