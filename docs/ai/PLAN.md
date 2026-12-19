@@ -2,6 +2,7 @@
 
 Branch: `redesign/3d-ui` (base: `main` @ `a1c8bfa`). Never commit, push or merge to `main`.
 Status: `[x]` done, `[~]` in progress, `[ ]` todo.
+History: slice 1 `870fc1d`, slice 2 `72ee4cd` (not pushed past the branch push).
 
 ## Phase 1 decision gate — concept options
 
@@ -100,12 +101,16 @@ IntersectionObserver (2 deps).
 - Results: lint 0 errors; text identical (desktop + mobile); `/` 10.5 kB /
   140 kB first load (0 kB growth); screenshots in `docs/ai/screenshots/slice-1`.
 
-### Phase 2, slice 2 — Hero + 3D scene
-- [ ] `TopologyScene` client component, dynamic `ssr:false`, static SVG placeholder.
-- [ ] Pause offscreen/hidden, DPR cap, quality tiers, reduced-motion static frame,
+### Phase 2, slice 2 — Hero + 3D scene (done)
+- [x] `TopologyScene` client component, dynamic `ssr:false`, static SVG placeholder.
+- [x] Pause offscreen/hidden, DPR cap, quality tiers, reduced-motion static frame,
       no-WebGL fallback, dispose, `aria-hidden`.
-- [ ] Hero copy unchanged; gopher + tech marquee restyled (same images, same alt).
-- [ ] Checks + screenshots + text diff + bundle report + commit.
+- [x] Hero copy unchanged; gopher + tech marquee restyled (same images, same alt).
+- [x] Checks + screenshots + text diff + bundle report + commit.
+- Results: lint/typecheck/build pass; text identical (sha256 matches baseline);
+  `/` 11.5 kB / 141 kB (+1 kB first load); lazy 3D 251.6 kB gz / 209.1 kB br
+  (1.6 kB over the ~250 kB guide); screenshots in `docs/ai/screenshots/slice-2`.
+  Commit `72ee4cd`.
 
 ### Phase 2, slice 3 — About, Experience, Education
 - [ ] Panels + trace rail restyle, current/in-progress signal pulse.

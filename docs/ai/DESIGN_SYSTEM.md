@@ -3,8 +3,10 @@
 Source of truth for the redesign (Option A, "Living Topology / Signal Mesh").
 **Implemented in slice 1:** tokens, type scale, base styles (grid background,
 focus ring, selection, reduced-motion), page shell, StickyNav, ThemeToggle.
+**Implemented in slice 2:** hero restyle (display type, signal status dot, flat
+buttons, 45 s / 38 s marquees) and the hero 3D topology scene (§8).
 Section content restyles (panels, headings, timelines, tilt, skills) are planned
-for slices 3–5 and are marked *(planned)* below. The hero 3D scene is slice 2.
+for slices 3–5 and are marked *(planned)* below.
 
 ## 1. Identity
 
@@ -51,8 +53,8 @@ Rules:
 - Text and icons that carry meaning use `--foreground`, `--muted-foreground`
   or `--signal-ink` (never `--signal` as small text).
 - Status ("Available for opportunities", "Current", "In Progress", level ticks,
-  active nav, pulses) uses the signal accent once sections are restyled. The
-  hero status dot is still green until slice 2.
+  active nav, pulses) uses the signal accent. The hero status dot is signal in
+  slice 2; other section status marks follow in slices 3–5.
 - `--border` is a decorative hairline and is exempt from WCAG 1.4.11. Anything
   that is a UI boundary (inputs, focus, level ticks, status dots, controls)
   uses `--input`, `--ring`, or `--signal`, all ≥ 3:1.
@@ -98,8 +100,9 @@ Single family: Fira Code. Utilities come from `@theme` (`--text-*` keys), so
 | Label | `text-label` | `0.75rem` | 500 | `0.08em` | 1.4 |
 | Micro | `text-micro` | `0.6875rem` | 500 | `0.02em` | 1.4 |
 
-Hero and section headings still use their old classes until slices 2–5; new
-markup uses the utilities above. No decorative labels are added.
+The hero uses `text-display-xl` (slice 2). Section headings still use their old
+classes until slices 3–5; new markup uses the utilities above. No decorative
+labels are added.
 
 ## 4. Spacing and layout (shell implemented)
 
@@ -142,7 +145,7 @@ markup uses the utilities above. No decorative labels are added.
 | `--duration-slow` | 420 ms | section reveals |
 | `--duration-scene` | 800 ms | camera/theme transitions in 3D |
 | `animate-pulse-signal` | 2.8 s loop, opacity 1 → 0.35 | signal pulses |
-| marquee | 45 s / 38 s linear | hero rows (still 40 s / 35 s until slice 2) |
+| marquee | 45 s / 38 s linear | hero rows (`animate-marquee` / `animate-marquee-reverse` in `@theme`, pause on hover, slice 2) |
 
 Use `duration-[var(--duration-fast)] ease-standard` in Tailwind classes
 (Tailwind v4 has no `--duration-*` utility namespace; durations are plain CSS
@@ -168,7 +171,12 @@ Implemented in slice 1:
   outline-offset: 2px; }`. Verified on hero CTA (2 px solid ring, 2 px offset).
 - **Selection**: `::selection` = signal fill, signal-foreground text.
 
-*(planned, slices 2–5)*:
+- **Hero** (slice 2, implemented): copy unchanged; `h1` `text-display-xl` (no
+  gradient); status pill with signal dot + `animate-pulse-signal` halo; buttons
+  44 px high, `rounded-[4px]`, primary solid / secondary bordered; gopher and
+  tech marquees 45 s / 38 s, same images and alt; scroll cue with slow pulse.
+
+*(planned, slices 3–5)*:
 - **Panel** replaces the shadcn `Card` look: `bg-card border border-border
   rounded-[4px]`, optional 1 px signal rule scaling in on hover, no shadow,
   padding `p-5 sm:p-6`.
@@ -188,8 +196,6 @@ Implemented in slice 1:
   `--foreground/50`), same aria-label; optional aria-hidden constellation SVG.
 - **Resume / Contact / Case study**: framed panel, endpoint cards, badges,
   lightbox, tabs and CTA keept as-is in behavior; restyled per DESIGN_BRIEF.
-- **Hero** (slice 2): copy unchanged; static SVG placeholder first; gopher and
-  tech marquees restyled (45 s / 38 s), status dot signal-colored.
 
 ## 8. 3D scene conventions (hero topology, slice 2)
 
@@ -223,3 +229,13 @@ Implemented in slice 1:
 - **Perf**: mount after hero copy (idle or `requestIdleCallback` with 300 ms
   timeout); target 60 fps on mid-range phone; report bundle sizes in
   `PROGRESS.md`.
+
+Implemented (slice 2): `src/components/three/{HeroTopology,TopologyScene,
+TopologyPlaceholder,topology-data}.ts(x)`; overlay masked with a radial gradient
+that keeps copy clear, `opacity-70` light / `opacity-80` dark; 3 draw calls
+(edges, instanced nodes, pulse points); colors resolved from CSS vars through a
+1×1 canvas; pause via `IntersectionObserver` + `visibilitychange` changing R3F
+`frameloop` to `"never"`; reduced motion uses `frameloop="demand"` (one static
+frame); no-WebGL and `webglcontextlost` keep the placeholder. Tier counts:
+high 64/140/24, medium 48/110/16, low 28/60/10. Lazy 3D payload: 251.6 kB gzip
+/ 209.1 kB brotli (scene 8.2, R3F 52.0, three core 103.1, three WebGL 88.3 gz).

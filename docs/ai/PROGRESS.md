@@ -8,113 +8,176 @@
 - Phase 1 (docs + plan): **done**, concept Option A, deps and GIFs **approved**.
 - Tooling: npm switch, CI workflow switch, lint fix, approved deps — **done**.
 - **Phase 2, slice 1** (tokens, type scale, theming, layout shell, nav): **done**
-  and committed. Branch: `redesign/3d-ui` (never commit/push/merge to `main`).
-- No 3D code yet. Sections 2–8 still use their old internal markup with the new
-  tokens (restyled in slices 2–5).
+  (`870fc1d`).
+- **Phase 2, slice 2** (hero restyle + 3D topology scene): **done** (`72ee4cd`).
+  Branch: `redesign/3d-ui` (never commit/push/merge to `main`).
+- Section interiors 3–8 still use their old internal markup with the new tokens
+  (restyled in slices 3–5).
 
-## Next step — Phase 2, slice 2 (hero + 3D scene)
+## Next step — Phase 2, slice 3 (About, Experience, Education)
 
-1. Read `DESIGN_SYSTEM.md` §7 Hero and §8 3D conventions.
-2. Restyle `HeroSection` (copy unchanged; LCP = `<h1>`; signal status dot;
-   marquees 45 s / 38 s; gopher + tech images same src/alt): use `text-display-xl`,
-   remove gradient text, button radii 4 px.
-3. Add `src/components/three/TopologyScene.tsx` (client, procedural, one Canvas)
-   + `TopologyPlaceholder` static SVG, loaded with `next/dynamic(..., { ssr: false,
-   loading: TopologyPlaceholder })` from a client hero shell. `motion` and
-   `three`/`@react-three/fiber` are already installed (pinned).
-4. Implement quality tiers, DPR cap 2, pause offscreen/hidden, reduced-motion
-   static frame, no-WebGL fallback, `aria-hidden`, dispose, theme colors from CSS
-   vars. Keep 3D confined to the hero.
-5. Run `npm run lint`, `npm run typecheck`, `npm run build`; screenshots at
-   375/768/1440 both themes to `docs/ai/screenshots/slice-2`; text diff;
-   bundle report (budget: `/` first load ≤ ~+15 kB excluding lazy 3D chunk; 3D
-   chunk ≤ ~250 kB gzipped); update docs; commit; ≤ 5-line summary; wait for
-   "continue".
+1. Read `DESIGN_SYSTEM.md` §7 (Panel, SectionHeading, Timeline, Chips).
+2. Restyle About, Experience, Education: flat panels (`bg-card border border-border
+   rounded-[4px]`, no shadow, padding `p-5 sm:p-6`), section headings
+   `text-display-lg` with a signal tick and hairline rule (copy unchanged),
+   trace rail timeline (current role / in-progress degree = signal dot + slow
+   `animate-pulse-signal` ring).
+3. Restyle `theprimeagen.gif` as a small framed still with `loading="lazy"`; keep
+   the asset and its alt text.
+4. Optionally use `motion` (`useReducedMotion`) for subtle reveals — `motion` is
+   not imported anywhere yet, so check first-load JS growth when adding it.
+5. Verify: `npm run lint`, `npm run typecheck`, `npm run build`; text diff;
+   screenshots at 375/768/1440 both themes to `docs/ai/screenshots/slice-3`;
+   update docs; commit; ≤ 5-line summary; wait for "continue".
 
-## Done (Phase 0 + 1)
+Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
+Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
+
+## Done — slice 2 (hero + 3D scene)
+
+Files:
+
+- `src/components/HeroSection.tsx`: restyled hero. Copy unchanged; static copy
+  (no opacity gate on mount, LCP = `<h1>`); `text-display-xl`, no gradient text;
+  status pill with `--signal` dot (`animate-pulse-signal` halo); buttons 44 px,
+  `rounded-[4px]`, primary/secondary per design system; marquees restyled (same
+  images and alt text, `loading="lazy"`), 45 s / 38 s, pause on hover; scroll cue
+  with `animate-pulse-signal`.
+- `src/app/globals.css`: added `animate-marquee` (45 s) and
+  `animate-marquee-reverse` (38 s) in `@theme`.
+- `src/components/three/topology-data.ts`: seeded (mulberry32) procedural topology —
+  4 hubs, up to 64 nodes, up to 140 edges, pulse descriptors. Tiers:
+  high 64/140/24 dpr 2 antialias on; medium 48/110/16 dpr 1.5; low 28/60/10
+  dpr 1 antialias off. Tier chosen once on mount (low: width < 768, coarse pointer,
+  `deviceMemory <= 4` or `hardwareConcurrency <= 4`; medium: width < 1200 or
+  memory/cores <= 8; else high).
+- `src/components/three/TopologyPlaceholder.tsx`: static SVG of the low-tier
+  topology (same palette, `aria-hidden`), used before the scene loads, for
+  reduced-motion/no-WebGL fallback and on context loss.
+- `src/components/three/HeroTopology.tsx`: client shell; mounts the dynamic scene
+  after `requestIdleCallback` (300 ms timeout, 150 ms setTimeout fallback);
+  `next/dynamic(..., { ssr: false, loading: TopologyPlaceholder })`.
+- `src/components/three/TopologyScene.tsx`: client scene (one R3F `Canvas`,
+  `flat`, transparent, DPR capped per tier). Draw calls: 3 (`LineSegments` edges,
+  `InstancedMesh` icosahedron nodes, `Points` pulses with custom additive
+  `ShaderMaterial`). Geometry created once and disposed on unmount. Colors read
+  from CSS vars (`--signal`, `--muted-foreground`, `--foreground`) through a
+  1×1 canvas and refreshed when `next-themes` `resolvedTheme` changes. Pause:
+  `IntersectionObserver` + `visibilitychange` switch `frameloop` between
+  `"always"` and `"never"`. Reduced motion: `frameloop="demand"`, one static frame,
+  no animation. No WebGL: placeholder, no `Canvas`. `webglcontextlost`: placeholder.
+  Pointer parallax ±0.15 rad (fine pointer only, lerped), hero scroll drift clamped
+  to 6°; no React state per frame. Wrapper `aria-hidden`, `pointer-events: none`.
+- Hero overlay: absolute, masked with a radial gradient that keeps the center
+  (copy) clear, `opacity-70 dark:opacity-80`.
+
+Checks (slice 2):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (2 in hero, same total) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 5 pages, export 2/2 |
+| Visible text (desktop) | 10027 chars, sha256 `30d15dd3…9dabd8` = baseline |
+| Visible text (mobile) | 9964 chars, sha256 `799f798d…7b1a7430` = baseline |
+
+Bundle — slice 2 build:
+
+| Route | Baseline | Slice 1 | Slice 2 | Delta vs baseline |
+| --- | --- | --- | --- | --- |
+| `/` | 10.4 kB / 140 kB | 10.5 kB / 140 kB | 11.5 kB / 141 kB | +1.1 kB / +1 kB |
+| `/projects/[slug]` | 8.66 kB / 138 kB | 8.7 kB / 138 kB | 8.7 kB / 138 kB | +0.04 kB / 0 |
+| `/_not-found` | 995 B / 104 kB | 995 B / 104 kB | 995 B / 104 kB | 0 |
+| shared by all | 103 kB | 103 kB | 103 kB | 0 |
+
+Budget: `/` first-load growth ≤ ~15 kB → **+1 kB** (ok). Lazy 3D chunks (not in
+first load):
+
+| Chunk | gzip | brotli |
+| --- | --- | --- |
+| Scene (`525`, includes topology data) | 8.2 kB | 7.4 kB |
+| `@react-three/fiber` (`e49654ac`) | 52.0 kB | 45.5 kB |
+| `three` core (`bd904a5c`) | 103.1 kB | 82.6 kB |
+| `three` WebGL (`b536a0f1`) | 88.3 kB | 73.5 kB |
+| **Total lazy 3D** | **251.6 kB** | **209.1 kB** |
+
+Budget: lazy 3D ≤ ~250 kB gzipped → **1.6 kB over the guide in gzip, 209 kB in
+brotli** (flagged; `@react-three/fiber` is 52 kB of it).
+
+Browser checks (dev server, production-equivalent code):
+
+- Canvas: 1 hero canvas inside `aria-hidden` overlay at 375/768/1440; sizes
+  follow tier/DPR (375: 328×812 low; 768: 705×1024; 1440: 1088×900).
+- Hero `h1` font-size 44 / 53.76 / 88 px; marquee durations 45s / 38s; status dot
+  `--signal` (`oklch(0.64 0.155 73)` light, `oklch(0.82 0.15 78)` dark); no
+  horizontal overflow (scrollWidth 360/753/1425 vs innerWidth 375/768/1440).
+- No console errors or page errors at any size/theme.
+- Reduced motion (`reducedMotion: "reduce"`): canvas mounts and shows one static
+  frame; CSS animations reduced to `1e-05s`; no errors.
+- No WebGL (init script makes `getContext("webgl"|"webgl2")` return null): no hero
+  canvas, static placeholder SVG shown; no errors.
+- Theme changes: dark and light screenshots show the scene in both palettes.
+
+Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,dark}.png`,
+`home-1440-dark-reduced-motion.png`, `home-1440-dark-no-webgl.png`.
+
+## Done — slice 1 (record)
+
+- Commits: slice 1 tokens/nav/shell (`870fc1d` etc.); lint 0 errors; text identical
+  (desktop 10027, mobile 9964); `/` 10.5 kB / 140 kB; screenshots in
+  `docs/ai/screenshots/slice-1/` (9).
+- Tokens (graphite dark / warm paper light / amber signal), shadcn + signal + grid
+  tokens, type scale utilities, easings, durations, `animate-pulse-signal`.
+- Removed circuit-board SVG background; flat bg + 64 px hairline grid.
+- Base: `scroll-margin-top: 4.5rem` on `section[id]`, focus-visible ring, selection,
+  reduced-motion kill switch.
+- Home shell `<main class="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">`;
+  prose sections `max-w-3xl` with `py-[clamp(5rem,10vh,7.5rem)]`.
+- StickyNav: 52/56 px bar, transparent → `bg-background/85 backdrop-blur-md
+  border-b border-border` after 20 px, active signal underline, 40 × 40 mobile
+  trigger, left Sheet restyled, theme toggle 40 × 40. All ids/labels/behavior kept.
+
+## Done — Phase 0 + 1 (record)
 
 - Read whole repo; verified stack against code and live site.
-- Baseline checks on `a1c8bfa` (deps via `npm ci`):
-
-| Check | Baseline | Slice 1 |
-| --- | --- | --- |
-| `npm run lint` | fail (7 errors in `public/pdf.worker.min.mjs`) | **pass** (0 errors, 9 `<img>` warnings) |
-| `npm run typecheck` (`tsc --noEmit`) | pass | **pass** |
-| `npm run build` | pass, export to `out/` | **pass** (5 pages, export 2/2) |
-
-- Baseline bundle → slice 1 (Next build report):
-
-| Route | Baseline | Slice 1 | Delta |
-| --- | --- | --- | --- |
-| `/` | 10.4 kB / 140 kB | 10.5 kB / 140 kB | +0.1 kB / 0 kB |
-| `/projects/[slug]` (`/projects/posify`) | 8.66 kB / 138 kB | 8.7 kB / 138 kB | +0.04 kB / 0 kB |
-| `/_not-found` | 995 B / 104 kB | 995 B / 104 kB | 0 |
-| shared by all | 103 kB | 103 kB | 0 |
-
-Budget: `/` first-load growth ≤ ~15 kB (currently +0 kB, 3D chunk pending);
-lazy 3D chunk ≤ ~250 kB gzipped (not built yet).
-
+- Baseline checks on `a1c8bfa`: lint fail (7 errors in `public/pdf.worker.min.mjs`,
+  fixed by ignoring `public/**`); typecheck pass; build pass.
 - Live baseline screenshots + rendered text: `docs/ai/baseline/live-*.png|txt`;
   static HTML text `index-text.txt`, `posify-text.txt`.
 - Docs written: `PROJECT_CONTEXT.md`, `DESIGN_BRIEF.md`, `DESIGN_SYSTEM.md`,
   `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`; root `AGENTS.md` rewritten;
   `knowledge.md` added.
-- Tooling commits:
-  - `chore: switch package manager from bun to npm` (`package-lock.json` only,
-    `bun.lock` removed, `typecheck` script, docs updated).
-  - `ci: switch deploy workflow from bun to npm` (Node 24, `npm ci`,
-    `npm run build`; trigger still **push to `main` only** — takes effect on
-    `main` when this branch is merged; review before merge).
-  - `chore: ignore public/** in eslint`.
-  - `chore(deps): add three, r3f and motion` (`three` 0.187.0,
-    `@react-three/fiber` 9.8.2, `motion` 15.0.3, dev `@types/three` 0.187.0,
-    all pinned exact).
-- Slice 1 implemented (`src/app/globals.css`, `StickyNav.tsx`, `ThemeToggle.tsx`,
-  `(home)/page.tsx`, section wrapper classes):
-  - Tokens (graphite dark / warm paper light / amber signal), shadcn + signal +
-    grid tokens, type scale utilities, easings, durations, `animate-pulse-signal`.
-  - Removed circuit-board SVG background; flat bg + 64 px hairline grid.
-  - Base: `scroll-margin-top: 4.5rem` on `section[id]`, focus-visible ring
-    (`2px solid var(--ring)`, offset 2), selection, reduced-motion kill switch.
-  - Home shell `<main class="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">`;
-    prose sections `max-w-3xl` with `py-[clamp(5rem,10vh,7.5rem)]`.
-  - StickyNav: 52/56 px bar, transparent → `bg-background/85 backdrop-blur-md
-    border-b border-border` after 20 px, active signal underline, 40 × 40 mobile
-    trigger, left Sheet restyled, theme toggle 40 × 40. All ids/labels/behavior
-    kept.
-- Slice 1 verification (dev server via preview URL):
-  - Text: `document.body.innerText` normalized equals baseline exactly for
-    desktop (10027 chars) and mobile (9964 chars). "Show All Projects" still
-    expands to the 7 projects.
-  - Nav active tracking lands on Projects when `#projects-section` is scrolled
-    in; scrolled bar has the border + blur; theme toggle switching dark → light
-    works; first Tab lands on "View Projects" with a visible 2 px ring; mobile
-    sheet opens with all 8 links; no console errors.
-  - Screenshots (9): `docs/ai/screenshots/slice-1/` — top of page at
-    375/768/1440 in both themes, scrolled nav at projects (1440 dark), light
-    toggled (1440), mobile menu open (375 light).
-  - CONTRAST: table in `DESIGN_SYSTEM.md` §2 (all text pairs ≥ 4.5:1, signal /
-    ring / input ≥ 3:1 both themes).
+- Tooling commits: npm switch (`b51f27c`, `package-lock.json` only, `bun.lock`
+  removed, `typecheck` script), CI switch (`ebbad3d`, Node 24, `npm ci`,
+  `npm run build`; trigger still push to `main` only), eslint ignore (`f752412`),
+  deps (`ca2d00f`: `three` 0.187.0, `@react-three/fiber` 9.8.2, `motion` 15.0.3,
+  dev `@types/three` 0.187.0, exact pins).
 
 ## Known issues / flags for the user
 
-1. **Hero and section interiors are not restyled yet** (old gradient headings,
-   green status dots, rounded cards, shadows). That is slices 2–5 by plan. The
-   new tokens already apply through the shadcn variable names.
-2. **CI workflow takes effect only when merged to `main`** — review commit
-   `ci: switch deploy workflow from bun to npm` first (Node 24, `npm ci`,
-   `npm run build`; no trigger/permission/Pages changes).
-3. 9 pre-existing `<img>` lint warnings (Next `no-img-element`), untouched by
+1. **Sections 3–8 interiors are not restyled yet** (old headings, cards, shadows,
+   green dots where any). That is slices 3–5 by plan. The hero is done.
+2. **Lazy 3D chunks are 251.6 kB gzip (209 kB brotli)** — 1.6 kB over the ~250 kB
+   guide. Review whether that is acceptable or if the R3F scene should be
+   rewritten on raw `three` later (would remove the 52 kB R3F chunk).
+3. `motion` is approved and installed but not imported yet (planned for slices
+   3–4). Check first-load JS growth when it is first added.
+4. **CI workflow takes effect only when merged to `main`** — review commit
+   `ebbad3d` (Node 24, `npm ci`, `npm run build`; no trigger/permission/Pages
+   changes).
+5. 9 pre-existing `<img>` lint warnings (Next `no-img-element`), untouched by
    request. `experimental.esmExternals` build warning is pre-existing.
-4. Case-study data references a missing `/case-studies/posify/demo.mp4`; the
-   Demo section still renders an empty video (pre-existing data bug).
-5. Both GIFs stay (`theprimeagen.gif` restyle + lazy in slice 3, `demo.gif`
+6. Case-study data references a missing `/case-studies/posify/demo.mp4`; the Demo
+   section still renders an empty video (pre-existing data bug).
+7. Both GIFs stay (`theprimeagen.gif` restyle + lazy in slice 3, `demo.gif`
    framed + lazy in slice 5). `gotham.svg` / `zustand-logo.svg` stay as is.
-6. At 768 px the desktop nav shows all 8 links; they fit but are tight (same
-   `md` breakpoint as before). Re-check in slice 2 if the hero restyle changes
-   the bar.
-7. `background-attachment: fixed` on the body grid may be ignored by iOS
-   Safari (acceptable; grid still renders).
+8. At 768 px the desktop nav shows all 8 links; they still fit with the sun/moon
+   toggle after the hero restyle.
+9. `background-attachment: fixed` on the body grid may be ignored by iOS Safari
+   (acceptable; grid still renders).
+10. Running `npm run build` while `next dev` is running corrupts the dev server
+    (`.next` overwritten → 404/500). Restart dev after builds (kill PIDs,
+    `rm -rf .next`, start again).
 
 ## How to run and verify
 
@@ -133,16 +196,21 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   in the cloud browser.
 - Visual check widths: 375, 768, 1440 (also 360 and 1920 at final polish).
 - Visible-text diff: extract `document.body.innerText` from the running page,
-  normalize whitespace (`replace(/\s+/g, " ").trim()`), compare with
-  `docs/ai/baseline/live-text-{desktop,mobile}.txt` (wait for the PDF text
-  layer: `.react-pdf__Page__textContent`). Also check "Show All Projects"
-  expanded state against `src/data/projects.ts` (titles: POSIFY, SysAct,
-  AyatAlHaqq, Classroom LMS, ResumeGen, ClassicPhp Store, Donation System).
-- Report bundle size before/after using the Next build output table.
+  normalize whitespace (`replace(/\s+/g, " ").trim()`), compare its sha256 with
+  `docs/ai/baseline/live-text-{desktop,mobile}.txt` (wait for `.react-pdf__Page__textContent`).
+  Baseline sha256: desktop `30d15dd3ad49a23825d9ed6805471888d59497ffa3155cfeaa2c45a4959dabd8`,
+  mobile `799f798d3eddbabdb1d6b11c2195f816f893d6abc12fb1656696d4427b1a7430`.
+  Also check "Show All Projects" expanded state against `src/data/projects.ts`.
+- Report bundle size before/after using the Next build output table and per-chunk
+  gzip/brotli sizes for lazy chunks (`out/_next/static/chunks/`).
+- Reduced motion: Playwright `emulateMedia({ reducedMotion: "reduce" })`.
+  No-WebGL: `page.addInitScript` overriding `HTMLCanvasElement.prototype.getContext`
+  to return null for `webgl`/`webgl2` (must run in the same signed-in page context;
+  the preview host rejects a fresh browser context).
 
 ## Last commits
 
 - Base on `main`: `a1c8bfa` (feat: update resume).
-- Docs: `95a86c3`; npm switch: `b51f27c`; CI switch: `ebabd3`; lint ignore:
-  `f752412`; deps: `ca2d00f`; slice 1: see `git log -1 --oneline` (update this
-  line at the start of slice 2).
+- Docs: `95a86c3`; npm switch: `b51f27c`; CI switch: `ebbad3d`; lint ignore:
+  `f752412`; deps: `ca2d00f`; slice 1: `7ef71ad`, `870fc1d`; slice 2:
+  `72ee4cd` (feat: restyle hero and add 3D topology scene), plus this docs update.

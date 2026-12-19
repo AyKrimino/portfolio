@@ -142,3 +142,35 @@ Short log: decision, alternatives, why.
   (~48 rem); section interiors are restyled in slices 3–5.
 - **Why**: one container owns page width and gutters; avoids double padding on
   mobile.
+
+## D16 — Hero 3D scene implementation (slice 2)
+
+- **Decision**: `TopologyScene` (R3F `Canvas`) mounts lazily from `HeroTopology`
+  after `requestIdleCallback` (300 ms timeout) or a 150 ms timeout, with a static
+  SVG `TopologyPlaceholder` as loading and fallback view. Exactly one hero canvas,
+  inside an `aria-hidden`, `pointer-events: none` overlay. The overlay is masked
+  with a radial gradient (clear at the center behind the copy) at `opacity-70`
+  light / `opacity-80` dark.
+- **Scene**: seeded topology (mulberry32, 4 hubs, max 64 nodes / 140 edges);
+  3 draw calls (`LineSegments` edges, `InstancedMesh` icosahedron nodes, `Points`
+  pulses with a custom additive `ShaderMaterial`). No textures, models,
+  postprocessing or drei. Geometry created once and disposed on unmount.
+- **Tiers** (chosen once on mount): high 64/140/24, dpr ≤ 2, antialias on; medium
+  48/110/16, dpr ≤ 1.5; low 28/60/10, dpr ≤ 1, antialias off. Low when width <
+  768, coarse pointer, `deviceMemory <= 4` or `hardwareConcurrency <= 4`; medium
+  when width < 1200 or memory/cores <= 8.
+- **Pause / motion**: `IntersectionObserver` (rootMargin 64 px) and
+  `visibilitychange` switch R3F `frameloop` between `"always"` and `"never"`, so
+  no rAF runs offscreen or on a hidden tab. Reduced motion uses `frameloop="demand"`
+  and one static frame. No WebGL (detected before mounting) or
+  `webglcontextlost` → placeholder. Pointer parallax ±0.15 rad (fine pointer only,
+  lerped) and hero scroll drift clamped to 6°, via refs only.
+- **Colors**: read from CSS vars (`--signal`, `--muted-foreground`, `--foreground`)
+  and resolved to sRGB through a 1×1 2D canvas (works with `oklch()`); refreshed
+  when `next-themes` `resolvedTheme` changes.
+- **Why not motion in the hero**: removed the old mount fade state so the `<h1>`
+  paints immediately (LCP) and kept `motion` out of the first-load bundle;
+  first-load growth stays +1 kB. `motion` is planned for slices 3–4.
+- **Cost**: lazy 3D chunks total 251.6 kB gzip / 209.1 kB brotli (scene 8.2,
+  R3F 52.0, three core 103.1, three WebGL 88.3 gzip). 1.6 kB over the ~250 kB gz
+  guide; flagged in `PROGRESS.md`.
