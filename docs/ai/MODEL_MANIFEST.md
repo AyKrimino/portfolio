@@ -34,7 +34,9 @@ adding the file and tuning scale/offset/rotation.
 
 Slice B uses `ModelOrFallback id="gopher"` on the Home island: no GLB exists
 (`available: false`), so the procedural gopher stand-in renders (3 instanced
-draw calls) and no model request is made.
+draw calls) and no model request is made. Slice C adds the small gopher copy
+on the About workbench through the same `ModelOrFallback id="gopher"` entry
+(stand-in, no request); no new model id was added.
 
 Everything else (arch, racks, desk, books, blackboard, open book, constellation,
 lectern, contact pedestal, particles, mesh sea) is procedural only.

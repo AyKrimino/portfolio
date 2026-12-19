@@ -6,7 +6,7 @@ path.
 
 - Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Push every
   commit to `origin/feat/immersive-mode` (D24).
-- Status: **approved (Variant A, 2026-12-19); slice B done, slice C next.**
+- Status: **approved (Variant A, 2026-12-19); slice C done, slice D next.**
 - Slices A–G are listed at the bottom. After each slice: checks, visual check,
   content check, bundle/model report, docs, commits, ≤ 5-line summary, wait for
   "continue".
@@ -207,6 +207,10 @@ text and are listed in `DECISIONS.md`:
 - Credits panel: asset names, authors, licenses, URLs (see `CREDITS.md`).
 - Context-loss notice (slice B, §3): `The 3D scene stopped responding. Reload
   the scene or use normal mode.` and `Reload scene` (logged in D26).
+- Station action buttons (slice C, DOM controls for the canvas objects): `About
+  workbench`, `Education desk` (`Server rack 1` / `Server rack 2` are already
+  listed above; logged in D27). Panel headings are the station names, and the
+  panel close button is `Close` (already listed).
 
 No other new visible text. Decorative in-canvas labels (numbers, glyphs) are
 `aria-hidden` and not translated from copy.
@@ -379,9 +383,9 @@ the bar; logged as a bug/contrast fix in `DECISIONS.md`.
   native container, keyboard stepping, HUD (station name, progress bar,
   mini-map), Home station with procedural arch, mesh sea and gopher stand-in;
   pause/dispose/context loss.
-- **C — About, Experience, Education**: workbench + framed GIF panel; rack
-  corridor with approach lighting and click-expand panels; desk/books station
-  with in-progress pulse and case-study link.
+- **C — About, Experience, Education** (done): workbench + framed GIF panel;
+  rack corridor with approach lighting and click-expand panels; desk/books
+  station with in-progress pulse and case-study link.
 - **D — Projects**: 7 procedural dioramas, hover/tap, click-to-focus camera,
   project panels from `projects.ts`, Show All toggle, POSIFY case-study link.
 - **E — Skills, Resume, Contact**: constellation from `skills.ts` with

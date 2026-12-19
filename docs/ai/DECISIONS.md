@@ -408,3 +408,61 @@ Short log: decision, alternatives, why.
   and R3F now load with the shell; GLTFLoader 21.4 kB is deferred-worthy until
   a GLB exists (flag 14).
 
+
+## D27 — Immersive slice C implementation notes
+
+- **Scene modules**: `src/components/immersive/scene/{AboutStation,
+  ExperienceStation,EducationStation}.tsx`; shared `instancing.tsx`
+  (`InstancedParts`, `StationIsland`, `ISLAND_TOP`; `HomeStation` now imports
+  `InstancedParts` and exports `GopherStandin`), `approach.ts`
+  (`approachAt`, `stationApproach`: smooth 0..1 factor around a station's
+  scroll progress). `ImmersiveScene` mounts stations 2–4; `StationBeacons`
+  now marks only stations 5–8. No new dependency, no new light (still
+  hemisphere + directional + ambient on high).
+- **About set**: island, desk, backboard with 8 instanced notes, monitor frame
+  + emissive screen (flicker), instanced keys (3×6; 2×5 low), mug + 5 steam
+  puffs (medium/high, off low/reduced), bench lamp glow disc + desk pool that
+  switch on with `stationApproach`, small gopher copy via `ModelOrFallback
+  id="gopher"` (stand-in, no request).
+- **Experience set**: island radius 5, two server racks (instanced bodies),
+  instanced LED rows (7×3 per rack high/medium, 4×3 low) that light up amber
+  with approach, staggered ±0.015 progress between rack 1 and rack 2; trace
+  rail with approach-driven emissive and a sliding pulse (medium/high). Low
+  keeps the rail, no pulse.
+- **Education set**: island, desk, blackboard with frame, lamp glow + desk
+  pool, two instanced book stacks (master's 3, bachelor's 4), pulsing signal
+  ring around the master's stack (static under reduced motion), 8 dust motes
+  (medium/high, off low/reduced).
+- **DOM panels**: `src/components/immersive/panels/StationPanel.tsx`
+  (non-modal `role="dialog"`, heading + `Close` 44 px; right panel from `sm`
+  with `top-24`, `bottom-44 lg:bottom-28`, 21–23 rem wide; phones: bottom sheet
+  above the HUD capped at `min(58svh, 100svh - 13rem)`), `AboutPanel.tsx`
+  (`ABOUT_PARAGRAPHS` + framed `theprimeagen.gif` DOM `<img loading="lazy">`
+  via `withBasePath`), `ExperiencePanel.tsx` (both roles, per-role
+  expand button with `aria-expanded`/`aria-controls`, highlights + tech chips,
+  one open at a time), `EducationPanel.tsx` (both entries, `In Progress`
+  badge with `animate-pulse-signal` dot, skills, `View POSIFY Case Study` link
+  to `/projects/posify`). Reveal/expand uses the native `hidden` attribute;
+  all copy stays in the DOM and the sr-only outline remains canonical.
+- **Behaviour** (`ImmersiveShell`): `PANEL_BY_STATION` maps stations 2–4 to
+  their panel. Panels open when the station becomes active from 640 px up,
+  and close on the next station. Under 640 px the panel does not auto-open
+  (the 3D set stays visible); the station action buttons open it on demand.
+  `Close` or Esc closes; opening from a button focuses `Close`, and focus
+  returns to the invoking station action on close (also when Esc closes a
+  panel whose focused element was inside). `StationActions` shows DOM buttons
+  for the current station while its panel is closed: `About workbench`,
+  `Server rack 1`, `Server rack 2` (opens Experience with that role
+  expanded), `Education desk`. Canvas click/hover on these objects is not
+  wired yet (slices D/F).
+- **Chrome addendum to D21**: `About workbench` and `Education desk`
+  (accessible names / visible labels of the station action buttons). `Server
+  rack 1`, `Server rack 2` and `Close` were already in D21. Logged in
+  `IMMERSIVE_PLAN.md` §8.
+- **Why**: slice C brings the first three content stations and the reusable
+  panel shell; phones keep the 3D view first, desktop shows the panel beside
+  the set. Verified `/` unchanged (13.2 kB / 143 kB, no immersive chunk
+  requests, 10079 text chars); immersive shell dynamic total 303.2 kB gzip /
+  254.0 kB brotli (+11.1 kB gzip vs slice B). High-tier-only postprocessing is
+  108.4 kB gzip (library chunk `f6211eb1` 87.0 kB was missed in slice B's
+  21.0 kB figure) — flag 18.

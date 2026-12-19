@@ -15,21 +15,23 @@
   internal markup with the new tokens. Do not restyle them further; only
   minimal real-bug fixes (contrast, broken layout), each logged in
   `DECISIONS.md`.
-- **Immersive mode = in progress (slice B done).** Branch
+- **Immersive mode = in progress (slice C done).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. User approved the
   plan and Variant A "Signal Archipelago" on 2026-12-19. Read
   `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
   this branch (D24). Never touch `main`.
 
-## Next step — slice C (About, Experience, Education)
+## Next step — slice D (Projects)
 
-1. Start **slice C** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: About workbench
-   station with framed GIF in the DOM panel; Experience rack corridor with
-   approach lighting and click-expand panels; Education desk/books station
-   with in-progress pulse and the POSIFY case-study link. Add the matching DOM
-   panels (real copy from `src/data/*`), keep `ModelOrFallback` stand-ins for
-   `retro-terminal` until a GLB exists. Camera anchors, tiers, palette,
-   context loss and pause are already in place from slice B.
+1. Start **slice D** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`: 7 procedural
+   dioramas on the Projects island (POSIFY = parking barrier + ticket kiosk,
+   SysAct = retro terminal via `ModelOrFallback` stand-in, AyatAlHaqq = open
+   book, Classroom LMS = blackboard + desk, ResumeGen = document press,
+   ClassicPhp Store = shop shelf/cart, Donation System = coin box), 4 featured
+   on the main path + 3 behind. Hover/tap + click-to-focus camera, project
+   panels from `src/data/projects.ts` (Show All toggle, POSIFY case-study
+   link). Reuse the panel shell (`panels/StationPanel.tsx`), station action
+   buttons and auto-open behaviour from slice C.
 2. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
    1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
    normal `/` bundle unchanged/small; report bundle and model sizes; update
@@ -43,6 +45,165 @@ Never push `main`.
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
+
+## Done — immersive slice C (About, Experience, Education)
+
+Files (new): `src/components/immersive/scene/{AboutStation,ExperienceStation,
+EducationStation}.tsx`, `instancing.tsx` (shared `InstancedParts`,
+`StationIsland`, `ISLAND_TOP`), `approach.ts` (smooth approach factor per
+station); `src/components/immersive/panels/{StationPanel,AboutPanel,
+ExperiencePanel,EducationPanel}.tsx`; `src/components/immersive/
+StationActions.tsx`. Modified: `HomeStation.tsx` (uses shared `InstancedParts`,
+exports `GopherStandin`), `ImmersiveScene.tsx` (mounts stations 2–4; beacons
+now only for stations 5–8), `ImmersiveShell.tsx` (panel state, Esc, focus
+restore, station action buttons).
+
+- **3D sets** (all procedural, instanced where possible, palette-driven):
+  - **About** (`AboutStation`): island, workbench desk, backboard with 8 notes,
+    monitor frame + emissive screen (flicker), keyboard (instanced keys, 3×6;
+    2×5 on low), coffee mug + rising steam (5 instanced puffs on medium/high,
+    off low/reduced), bench lamp with glow disc + desk light pool that switch
+    on as the camera approaches (`stationApproach`), small gopher copy through
+    `ModelOrFallback id="gopher"` (stand-in, no GLB request).
+  - **Experience** (`ExperienceStation`): island (radius 5), two server racks
+    (instanced bodies), instanced LED rows per rack (7 rows × 3 cols high/
+    medium, 4 × 3 low) that light up amber as the camera approaches with a
+    slight stagger between rack 1 and rack 2 (off colour = surfaceAlt mixed
+    toward ink; subtle blink, off reduced), amber trace rail linking the racks
+    (emissive ramps with approach) and a sliding pulse (medium/high only).
+  - **Education** (`EducationStation`): island, desk, blackboard with frame,
+    lamp with glow disc + desk pool, two instanced book stacks (master's 3
+    books, bachelor's 4), pulsing signal ring around the in-progress master's
+    stack (static ring under reduced motion), 8 drifting dust motes (medium/
+    high, off low/reduced).
+  - No new lights (still hemisphere + directional + ambient on high).
+- **DOM panels** (`panels/`): `StationPanel` is a non-modal `role="dialog"`
+  with heading and `Close` button (44 px); right-side panel with fixed top and
+  bottom bounds on `sm+` (`sm:top-24 sm:bottom-44 lg:bottom-28`, 21–23 rem
+  wide), bottom sheet on phones capped at `min(58svh, 100svh - 13rem)` and
+  placed above the bottom HUD. Body scrolls inside (`overscroll-contain`).
+  - `AboutPanel`: 4 paragraphs from `ABOUT_PARAGRAPHS`, framed
+    `theprimeagen.gif` as a DOM `<img loading="lazy">` with `withBasePath`,
+    alt `The Primeagen`, caption.
+  - `ExperiencePanel`: both roles from `EXPERIENCE`; each role is a rack panel
+    button (`aria-expanded`, `aria-controls`) that expands its highlights and
+    tech chips (one open at a time; current role open by default). Content is
+    kept in the DOM (`hidden` when collapsed).
+  - `EducationPanel`: both entries from `EDUCATION` with status badge
+    (`In Progress` + `animate-pulse-signal` dot on the master's),
+    period/institution/location/description/skill chips and the
+    `View POSIFY Case Study` link (`/projects/posify`) on the bachelor's.
+- **Panel behaviour** (`ImmersiveShell`): panels open automatically when their
+  station becomes active from 640 px up (scroll, mini-map, keyboard or deep
+  link) and close when another station becomes active. On phones (< 640 px)
+  the scene stays visible first; the station's action buttons open the sheet
+  on demand. `Close` or Esc closes the panel; focus moves to `Close` when a
+  panel is opened from a button, and returns to that station action button on
+  close (also when Esc closes a panel whose focused element was inside it).
+  Station actions (`StationActions`, same position as the panel): `About
+  workbench`, `Server rack 1` / `Server rack 2` (opens Experience with that
+  role expanded), `Education desk`; shown only for the active station while
+  its panel is closed. The sr-only outline still holds the canonical copy.
+- **Chrome addendum (D27)**: panel action buttons `About workbench` and
+  `Education desk` (`Server rack 1`/`Server rack 2` were already listed in
+  D21); `Close` was already listed.
+
+Checks (slice C):
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 9 existing `<img>` warnings (no growth) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2 |
+| `/` bundle | 13.2 kB / 143 kB (unchanged from slice B) |
+| `/immersive` route | 963 B / 108 kB (unchanged) |
+| `/` requests | 8 JS requests, none of the immersive chunks (`474`, `851`, `139`, `a3cd4a83`, `f6211eb1`); no panel, outline or scene wrapper in `/` DOM; text 10079 chars |
+| Immersive DOM | 95 checked strings from `AboutSection`/`experience.ts`/`education.ts` all present in the DOM (outline + panels); outline counts unchanged (7 projects, 2 roles, 2 education, 34 skill rows, 3 contact links); canonical + title unchanged |
+
+Bundle — slice C build (zlib gzip level 9 / brotli):
+
+| Route | Slice B | Slice C | Delta |
+| --- | --- | --- | --- |
+| `/` | 13.2 kB / 143 kB | 13.2 kB / 143 kB | 0 |
+| `/immersive` | 963 B / 108 kB | 963 B / 108 kB | 0 |
+| `/projects/[slug]` | 8.75 kB / 139 kB | 8.75 kB / 139 kB | 0 |
+| shared by all | 103 kB | 103 kB | 0 |
+
+Immersive dynamic shell chunks (loaded on `/immersive`, never on `/`):
+
+| Chunk | gzip | brotli |
+| --- | --- | --- |
+| `474` scene + stations + panels (59.7 kB raw) | 16.5 kB | 14.1 kB |
+| `851` immersive helper (15.1 kB raw) | 5.8 kB | 5.2 kB |
+| `152` immersive helper (13.7 kB raw) | 5.4 kB | 4.5 kB |
+| `639` shared helper chunk (33.1 kB raw) | 10.9 kB | 9.5 kB |
+| `139` drei `useGLTF` / GLTFLoader (73.4 kB raw) | 21.9 kB | 19.1 kB |
+| `bd904a5c` three core (393.3 kB raw) | 102.6 kB | 82.6 kB |
+| `e49654ac` `@react-three/fiber` (165.8 kB raw) | 51.9 kB | 45.5 kB |
+| `b536a0f1` three WebGL (368.5 kB raw) | 88.1 kB | 73.5 kB |
+| **Total immersive shell** | **303.2 kB** | **254.0 kB** |
+
+High-tier-only post chunks (manifest under `Effects`, not requested on low/
+medium): `f6211eb1` postprocessing library (131.9 kB raw) 87.0 kB gz / 84.1 kB
+br, `a3cd4a83` 17.6 / 15.3, `347` 3.6 / 3.1, `380` 0.3 / 0.2 → **108.4 kB gzip
+/ 102.8 kB brotli**. Note: slice B reported 21.0 kB gzip because it did not
+count the postprocessing library chunk `f6211eb1`; the current full total is
+108.4 kB, over the ~60 kB postprocessing guide (flag 18).
+
+- Budget: shell total 303.2 kB gzip (+11.1 kB vs slice B: scene chunk 12.0 →
+  16.5 kB, plus the three/R3F chunks measure slightly higher). Under the
+  ~450 kB 3D-scene guide; over the ~250 kB shell+HUD guide (flag 14).
+- Model payload: 0 B (no GLB files).
+- Draw calls (estimated from the geometry): ~50 high, ~49 medium, ~41 low
+  (Home 18/17/16; About 14/14/11; Experience 7/7/5; Education 9/9/7; mesh sea
+  1; beacons 1). Under the high/medium guides (80/40 → medium is over 40) and
+  over the 25 low guide; trim in slice G (flag 19).
+
+Browser checks (dev server, headless Chromium):
+
+- 1440×900 dark + light: About station renders workbench, notes, glowing
+  monitor, keys, mug, lamp pool and small gopher; Experience renders both
+  racks with lit LED rows, trace rail and pulse; Education renders desk,
+  blackboard, books, in-progress ring and dust. Panels open on arrival with
+  the real content; no horizontal overflow; no console or page errors.
+- About panel: 4 headings (`Who I Am`, `Experience`, `Philosophy`, `Always
+  Growing`), caption, GIF `src=/theprimeagen.gif` (in dev; basePath in prod),
+  `alt="The Primeagen"`, `loading="lazy"`, loads (natural 330×238). `Close`
+  hides the panel and shows `About workbench`; clicking it opens the panel
+  with focus on `Close`; Esc closes and returns focus to `About workbench`.
+- Experience panel: role 1 expanded by default (`Current`, company link
+  `https://asteroidea.co/`, location, 5 highlights, tech chips); `Server rack
+  1`/`Server rack 2` actions reopen the panel with the matching role expanded
+  (role 2 shows the 7 highlights incl. EPSON receipt printers).
+- Education panel: both entries, `In Progress` badge on the master's, all
+  skills, `View POSIFY Case Study` → `/projects/posify`.
+- 375×812 (low tier): scene first with station actions above the HUD (no
+  overlap); tapping `About workbench` opens the bottom sheet (y 217–688,
+  header ends 114, HUD starts 696, no overflow), focus on `Close`; Esc closes
+  and returns focus to the action; Experience sheet opens role 2 from `Server
+  rack 2`. First mobile layout attempt had the sheet under the two-row header
+  (Close blocked); fixed by capping the sheet height and anchoring it above
+  the HUD.
+- 768×1024 light (medium tier): panels auto-open at right (x 393–729, y
+  96–848, exactly above the HUD), no overflow, no errors.
+- Forced low tier (memory/cores 2 → notice → `Continue anyway`) at 1440:
+  canvas 1425×900 at DPR 1, low-density props (no steam, no dust, no pulse,
+  2×5 keys, 4 LED rows), no bloom chunk requested, panels and stations work.
+- Reduced motion: notice → `Continue anyway` → demand rendering; two
+  screenshots 900 ms apart at About are byte-identical; panel opens and Esc
+  works; no errors.
+- Screenshots (20) in `docs/ai/screenshots/slice-C/`:
+  `immersive-1440-dark-{about,experience,experience-rack2,education}`,
+  `immersive-1440-light-{about,experience,education}`,
+  `immersive-1440-dark-reduced-motion-about`,
+  `immersive-1440-dark-low-tier-{about,experience,education}`,
+  `immersive-768-light-{about,experience,education}`,
+  `immersive-375-light-{about-scene,about,experience-scene,experience}`,
+  `immersive-375-dark-{education-scene,education}` (all `.png`).
+
+Notes: stations 5–8 show only a beacon ring until slices D–E. Panels auto-open
+only from 640 px up; on phones use the station action buttons. The action
+buttons are placeholders for the canvas click/hover in slices D and F.
 
 ## Done — immersive slice B (scene foundation)
 
@@ -497,8 +658,19 @@ Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,
 15. D21 chrome addendum from slice B (context loss, planned in
     `IMMERSIVE_PLAN.md` §3): `The 3D scene stopped responding. Reload the scene
     or use normal mode.` and `Reload scene`. Logged in D26.
-16. Stations 2–8 show only a dim beacon ring in the scene until slices C–E;
-    the camera path and beacons are in place.
+16. Stations 5–8 (Projects, Skills, Resume, Contact) show only a dim beacon
+    ring in the scene until slices D–E; stations 2–4 are built (slice C).
+17. Immersive panels open automatically on station arrival from 640 px up and
+    on demand from station action buttons on phones; new chrome strings `About
+    workbench` and `Education desk` are logged in D27. Canvas click/hover on
+    the workbench, racks and desk is not wired yet (slices D/F).
+18. High-tier-only postprocessing is 108.4 kB gzip (`f6211eb1` 87.0 +
+    `a3cd4a83` 17.6 + `347` 3.6 + `380` 0.3), over the ~60 kB guide; slice B
+    under-counted it as 21.0 kB (library chunk missed). Low/medium never request
+    it. Decide in slice G (trim or accept).
+19. Estimated draw calls ~50 high / ~49 medium / ~41 low; over the ≤ 40 medium
+    and ≤ 25 low guides. Slice G perf pass: merge Home arch strips and low-tier
+    props; counts are estimates from geometry, not GPU-measured.
 
 ## How to run and verify
 
@@ -538,5 +710,6 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
 - `feat/immersive-mode` (from `3a7359b`): immersive docs `b1cdfb6`, push-rule
   docs `df621d5`; slice A commits (deps, nav/CTA/card, immersive scaffold, docs)
-  pushed to `origin/feat/immersive-mode`; slice B scene commit `26b36d3` and
-  its docs commit (this file), both pushed to `origin/feat/immersive-mode`.
+  pushed to `origin/feat/immersive-mode`; slice B commits `26b36d3` (scene) and
+  `f65b0ba` (docs); slice C commits: stations + panels (code) and its docs
+  commit (this file), both pushed to `origin/feat/immersive-mode`.
