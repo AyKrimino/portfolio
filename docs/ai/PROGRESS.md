@@ -9,31 +9,50 @@
 - Tooling: npm switch, CI workflow switch, lint fix, approved deps — **done**.
 - **Phase 2, slice 1** (tokens, type scale, theming, layout shell, nav): **done**
   (`870fc1d`).
-- **Phase 2, slice 2** (hero restyle + 3D topology scene): **done** (`72ee4cd`).
-  Branch: `redesign/3d-ui` (never commit/push/merge to `main`). Always push
-  every commit to the remote branch (`git push origin redesign/3d-ui`).
-- Section interiors 3–8 still use their old internal markup with the new tokens
-  (restyled in slices 3–5).
+- **Phase 2, slice 2** (hero restyle + 3D topology scene): **done** (`72ee4cd`)
+  and **accepted by the user**, including the 251.6 kB gzip lazy 3D chunk (D18).
+- **Normal mode = paused after slice 2.** Section interiors 3–8 keep their old
+  internal markup with the new tokens. Do not restyle them further; only
+  minimal real-bug fixes (contrast, broken layout), each logged in
+  `DECISIONS.md`.
+- **Immersive mode = in progress (docs stage).** Branch
+  `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. Read
+  `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. **Do not push this
+  branch** — the user pushes it. Never touch `main`.
 
-## Next step — Phase 2, slice 3 (About, Experience, Education)
+## Next step — waiting for approval of the immersive docs
 
-1. Read `DESIGN_SYSTEM.md` §7 (Panel, SectionHeading, Timeline, Chips).
-2. Restyle About, Experience, Education: flat panels (`bg-card border border-border
-   rounded-[4px]`, no shadow, padding `p-5 sm:p-6`), section headings
-   `text-display-lg` with a signal tick and hairline rule (copy unchanged),
-   trace rail timeline (current role / in-progress degree = signal dot + slow
-   `animate-pulse-signal` ring).
-3. Restyle `theprimeagen.gif` as a small framed still with `loading="lazy"`; keep
-   the asset and its alt text.
-4. Optionally use `motion` (`useReducedMotion`) for subtle reveals — `motion` is
-   not imported anywhere yet, so check first-load JS growth when adding it.
-5. Verify: `npm run lint`, `npm run typecheck`, `npm run build`; text diff;
-   screenshots at 375/768/1440 both themes to `docs/ai/screenshots/slice-3`;
-   update docs; commit; push `redesign/3d-ui` to origin; ≤ 5-line summary;
+1. No code until the user approves the direction (concept variant, slice list,
+   chrome labels). `IMMERSIVE_PLAN.md` §4 recommends Variant A "Signal
+   Archipelago".
+2. After approval, start **slice A** in `IMMERSIVE_PLAN.md` §15 / `PLAN.md`:
+   mode switch, `/immersive` scaffold, eligibility checks, loading screen,
+   fallbacks, exit control.
+3. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
+   1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
+   normal `/` bundle unchanged/small; report bundle and model sizes; update
+   `PROGRESS.md` and `DECISIONS.md`; small commits (no push); ≤ 5-line summary;
    wait for "continue".
+4. Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
+
+Branch rule: `redesign/3d-ui` commits are pushed (`git push origin
+redesign/3d-ui`); `feat/immersive-mode` commits stay local (user pushes).
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
+
+## Immersive mode docs — done (awaiting approval)
+
+- `docs/ai/IMMERSIVE_PLAN.md`: route/mode switching, eligibility, 2 look
+  variants + recommendation (A "Signal Archipelago"), 8 stations with 3D sets,
+  interactions and DOM panels, camera path and scroll model, interaction
+  inventory, HUD/chrome label list, a11y plan, architecture, quality tiers,
+  budgets, pinned deps, slice list A–G.
+- `docs/ai/MODEL_MANIFEST.md`: gopher (top priority), parking-barrier,
+  ticket-kiosk, retro-terminal — all with procedural stand-ins and budgets.
+- `docs/ai/CREDITS.md`: register + license rules (empty for now, all
+  procedural).
+- `DECISIONS.md` D18–D23; `PLAN.md`, `AGENTS.md`, this file updated.
 
 ## Done — slice 2 (hero + 3D scene)
 
@@ -159,9 +178,8 @@ Screenshots (8): `docs/ai/screenshots/slice-2/` — `home-{375,768,1440}-{light,
 
 1. **Sections 3–8 interiors are not restyled yet** (old headings, cards, shadows,
    green dots where any). That is slices 3–5 by plan. The hero is done.
-2. **Lazy 3D chunks are 251.6 kB gzip (209 kB brotli)** — 1.6 kB over the ~250 kB
-   guide. Review whether that is acceptable or if the R3F scene should be
-   rewritten on raw `three` later (would remove the 52 kB R3F chunk).
+2. **Lazy 3D chunks accepted at 251.6 kB gzip (209 kB brotli)** — 1.6 kB over
+   the ~250 kB guide; user accepted slice 2 including this (D18). No action.
 3. `motion` is approved and installed but not imported yet (planned for slices
    3–4). Check first-load JS growth when it is first added.
 4. **CI workflow takes effect only when merged to `main`** — review commit
@@ -212,8 +230,10 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
 
 ## Last commits
 
-- All commits below are pushed to `origin/redesign/3d-ui`.
-- Base on `main`: `a1c8bfa` (feat: update resume).
+- `redesign/3d-ui` commits are pushed to `origin/redesign/3d-ui`; base on
+  `main`: `a1c8bfa`.
 - Docs: `95a86c3`; npm switch: `b51f27c`; CI switch: `ebbad3d`; lint ignore:
   `f752412`; deps: `ca2d00f`; slice 1: `7ef71ad`, `870fc1d`; slice 2:
-  `72ee4cd` (feat: restyle hero and add 3D topology scene), plus this docs update.
+  `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
+- `feat/immersive-mode` (from `3a7359b`, not pushed): immersive docs commit
+  follows this update.

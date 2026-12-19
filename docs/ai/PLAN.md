@@ -1,8 +1,17 @@
 # Plan
 
-Branch: `redesign/3d-ui` (base: `main` @ `a1c8bfa`). Never commit, push or merge to `main`.
-Status: `[x]` done, `[~]` in progress, `[ ]` todo.
-History: slice 1 `870fc1d`, slice 2 `72ee4cd` (not pushed past the branch push).
+Branches: `redesign/3d-ui` (normal-mode restyle; base `main` @ `a1c8bfa`) and
+`feat/immersive-mode` (current; immersive 3D mode, from `redesign/3d-ui` @
+`3a7359b`). Never commit, push or merge to `main`.
+Status: `[x]` done, `[~]` in progress, `[ ]` todo, `[paused]` paused.
+History: slice 1 `870fc1d`, slice 2 `72ee4cd`.
+
+**Current state:**
+- **Normal mode** = the site after slice 2. **Paused.** Slices 3–6 below do
+  not run now. Only minimal real-bug fixes (contrast, broken layout), logged in
+  `DECISIONS.md`.
+- **Immersive mode** = **in progress** (docs stage, waiting for approval).
+  See `IMMERSIVE_PLAN.md` for the full plan; slice list copied below.
 
 ## Phase 1 decision gate — concept options
 
@@ -112,27 +121,87 @@ IntersectionObserver (2 deps).
   (1.6 kB over the ~250 kB guide); screenshots in `docs/ai/screenshots/slice-2`.
   Commit `72ee4cd`.
 
-### Phase 2, slice 3 — About, Experience, Education
+### Phase 2, slice 3 — About, Experience, Education [paused]
 - [ ] Panels + trace rail restyle, current/in-progress signal pulse.
 - [ ] Primeagen GIF framed (lazy).
 - [ ] Checks + screenshots + text diff + commit.
 
-### Phase 2, slice 4 — Projects + `/projects/posify`
+### Phase 2, slice 4 — Projects + `/projects/posify` [paused]
 - [ ] Tilt cards, badges, Show All toggle preserved; case-study page reskin.
 - [ ] Checks + screenshots (incl. case study) + text diff + commit.
 
-### Phase 2, slice 5 — Skills, Resume, Contact
+### Phase 2, slice 5 — Skills, Resume, Contact [paused]
 - [ ] Constellation-style skill groups with level ticks.
 - [ ] PDF viewer frame; download button unchanged; contact endpoint cards.
 - [ ] Checks + screenshots + text diff + commit.
 
-### Phase 2, slice 6 — Polish
+### Phase 2, slice 6 — Polish [paused]
 - [ ] Motion pass, perf pass (60fps on mid-range phone; measure), a11y pass
       (AA contrast both themes, keyboard, focus), mobile pass 360–1920.
 - [ ] Before/after bundle size table; final text diff; final docs update; commit.
 
+## Immersive mode (`feat/immersive-mode`, in progress)
+
+Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
+`CREDITS.md`. Do not push this branch (user pushes it).
+
+### Docs stage (done, waiting for approval)
+- [x] `IMMERSIVE_PLAN.md` (variants, stations, camera, interactions, HUD, a11y,
+      perf, slices), `MODEL_MANIFEST.md`, `CREDITS.md`.
+- [x] Update `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `AGENTS.md`.
+- [ ] User approval of the direction (Variant A recommended).
+
+### Slice A — Mode switch and scaffold
+- [ ] `/immersive` route + metadata + canonical to `/`; code-split shell.
+- [ ] `Normal | 3D` toggle in both navs; hero CTA; dismissible first-visit card;
+      localStorage in try/catch; no forced redirects; exit control.
+- [ ] Eligibility checks (WebGL, reduced motion, save-data, low-end) + notices
+      with override except missing WebGL; loading screen with real progress and
+      switch escape; fallbacks.
+- [ ] Static DOM outline of all content, skip link; `ModelOrFallback` + config
+      map; `/` bundle check (no immersive chunks).
+
+### Slice B — Scene foundation
+- [ ] Canvas, quality tiers, procedural lighting, theme colors, pause/dispose,
+      context loss.
+- [ ] Scroll-driven camera path on a tall native container; keyboard stepping;
+      HUD (station, progress, clickable mini-map).
+- [ ] Home station + procedural gopher stand-in.
+
+### Slice C — About, Experience, Education
+- [ ] Stations + DOM panels; rack corridor lights up on approach, expands on
+      click; in-progress degree pulse; case-study link.
+
+### Slice D — Projects
+- [ ] 7 procedural dioramas; hover/tap, click-to-focus camera, panels from
+      `projects.ts`; Show All toggle; POSIFY case-study link.
+
+### Slice E — Skills, Resume, Contact
+- [ ] Constellation from `skills.ts` with derived-only cross-links; lectern +
+      `PDFViewer` + download; contact pedestal + links + demo GIF panel.
+
+### Slice F — Interaction polish
+- [ ] Tap ripples, hover feedback, particle bursts, cursor parallax, gopher
+      behaviors, 3 unobtrusive easter eggs.
+
+### Slice G — Perf, a11y, mobile, assets
+- [ ] Lowest-tier check, 375/768/1440 both themes, reduced motion, no-WebGL,
+      keyboard-only, screen-reader outline, content reachability, normal `/`
+      bundle check, model size report.
+- [ ] Integrate user GLBs (`gltf-transform inspect`/`optimize`, pivot/scale/
+      animation fixes, manifest + credits) and the Credits panel.
+
 ## Gate after every slice
 
-`npm run lint`, `npm run typecheck`, `npm run build` all pass → visual check at 375,
-768, 1440 → visible text identical to baseline → update `PROGRESS.md` → commit →
-push `redesign/3d-ui` to origin → ≤ 5-line summary → wait for "continue".
+Immersive slices: `npm run lint`, `npm run typecheck`, `npm run build` all pass →
+visual check at 375, 768, 1440 + lowest tier (if browser available) → every
+content string from data files and baseline reachable in the immersive DOM →
+normal-mode `/` bundle not grown beyond the slice A allowance → report bundle
+and model sizes → update `PROGRESS.md` and `DECISIONS.md` → small focused
+commits (do not push `feat/immersive-mode`) → ≤ 5-line summary → wait for
+"continue".
+
+Normal-mode slices (paused): `npm run lint`, `npm run typecheck`, `npm run build`
+all pass → visual check at 375, 768, 1440 → visible text identical to baseline →
+update `PROGRESS.md` → commit → push `redesign/3d-ui` to origin → ≤ 5-line
+summary → wait for "continue".

@@ -182,3 +182,84 @@ Short log: decision, alternatives, why.
   push to `main` or another branch, and never force-push.
 - **Why**: the user asked to always keep the remote branch up to date.
   Recorded in `AGENTS.md`, `PROGRESS.md`, `PLAN.md` and here.
+- **Update (D19)**: on `feat/immersive-mode` the user pushes the branch
+  themselves; do **not** push that branch.
+
+## D18 — Slice 2 accepted, including the 251.6 kB gzip lazy 3D chunk
+
+- **Decision**: the user accepted slice 2 (`72ee4cd`, `3ea1c91`) as the final
+  normal-mode hero state, including the lazy 3D chunk at 251.6 kB gzip /
+  209.1 kB brotli (1.6 kB over the ~250 kB guide). No rewrite on raw `three`
+  is needed for the hero.
+- **Why**: user review accepted the size. Removes the open flag in
+  `PROGRESS.md`. Normal mode is frozen after slice 2 (D19).
+
+## D19 — Branch `feat/immersive-mode`; normal mode paused; push rule change
+
+- **Decision**: create `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`.
+  All immersive work happens on this branch. Never touch `main`.
+  **Do not push** this branch — the user pushes it. D17 (always push) stays
+  in force for `redesign/3d-ui` only.
+- **Normal mode**: the site as it is after slice 2. Slices 3–6 of the
+  normal-mode restyle are **paused**. No further restyle of normal-mode
+  sections, except minimal fixes to real bugs (contrast, broken layout), each
+  logged here.
+- **Why**: user wants a second, opt-in 3D mode alongside the accepted normal
+  site.
+
+## D20 — Immersive dependencies (approved, pinned)
+
+- **Decision**: add `@react-three/drei` `10.7.9`,
+  `@react-three/postprocessing` `3.2.2`, and `postprocessing` `6.39.6` (the peer
+  required by `@react-three/postprocessing`) as exact-pinned runtime deps,
+  installed in slice A. `maath` `0.10.8` is optional and not installed unless
+  needed; `@gltf-transform/cli` `4.5.1` is a dev tool run with `npx`, never a
+  dependency.
+- **Why**: drei gives GLTF loading (`useGLTF`), loading progress
+  (`useProgress`) and a few helpers; `@react-three/postprocessing` gives
+  high-tier-only selective bloom. Peer checks at pin time: drei needs
+  `react ^19`, `three >=0.159`, `@react-three/fiber ^9`; postprocessing needs
+  `react ^19`, `three >=0.156`, `@react-three/fiber >=9.7`, `postprocessing
+  ^6.36` — all satisfied by the installed `three 0.187.0`, `@react-three/fiber
+  9.8.2`, `react 19.1.0`. No physics engine, no GSAP. Ask before adding
+  anything else.
+- **Constraint**: no library may fetch from a CDN at runtime (no drei
+  `Environment` presets, no font loaders, no remote Draco/meshopt). Use
+  procedural lights, self-host any decoder under `public/`, prefer meshopt over
+  Draco.
+
+## D21 — New visible text allowed in immersive mode (UI chrome)
+
+- **Decision**: the content freeze still holds for all real content (identical
+  to `src/data/*` and `docs/ai/baseline/`). Immersive mode adds only UI chrome,
+  listed in `IMMERSIVE_PLAN.md` §8: mode toggle `Normal` / `3D`, hero CTA
+  `Explore in 3D`, first-visit card `Continue in 3D mode` / `Not now`,
+  loading screen text and `Switch to normal mode`, eligibility notice and
+  `Continue anyway` / `Exit to normal mode`, HUD labels (`Exit to normal mode`,
+  `Credits`, `Close`, `Skip to content`, station names, progress label,
+  `Open station menu`), accessible names for canvas objects, and the Credits
+  panel entries.
+- **Why**: the user allowed HUD labels and UI chrome in immersive mode but
+  asked for the list. Normal mode gains only the toggle and the entry CTA /
+  card, which do not change the canonical baseline text check for `/` beyond
+  those additions (the baseline diff needs a documented exception for them).
+
+## D22 — 3D asset policy for immersive mode
+
+- **Decision**: procedural geometry first. External assets only from
+  clearly licensed sources with a direct file URL, verified license, recorded
+  in `CREDITS.md`. User GLBs go in `public/models/<id>.glb` and are picked up by
+  `ModelOrFallback` with no code change; every entry in `MODEL_MANIFEST.md` has
+  a procedural stand-in. Blocked or awkward sources are logged in `CREDITS.md`
+  once and skipped. Payload limits: ≤ 5 MB total, ≤ 500 KB per model (mascot
+  ≤ 1 MB), ≤ 50k triangles, WebP textures ≤ 1024 px.
+- **Why**: user's asset policy. Keeps the route fast and license-clean.
+
+## D23 — World look: Variant A "Signal Archipelago" (proposed, awaiting approval)
+
+- **Decision**: propose Variant A (floating islands over the signal mesh) over
+  Variant B (night data-center corridor), with a rack corridor as set dressing
+  for the Experience station only. Details and comparison in
+  `IMMERSIVE_PLAN.md` §4. Not final until the user approves.
+- **Why**: reuses the hero topology language, gives each station a distinct
+  silhouette, supports both themes and better camera shots.
