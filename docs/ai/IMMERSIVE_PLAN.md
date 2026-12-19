@@ -4,8 +4,8 @@ Second way to experience the same portfolio: one continuous, scroll-driven 3D
 world on its own route `/immersive`. Normal mode stays the default and the safe
 path.
 
-- Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Do not push;
-  the user pushes this branch.
+- Branch: `feat/immersive-mode` (from `redesign/3d-ui` @ `3a7359b`). Push every
+  commit to `origin/feat/immersive-mode` (D24).
 - Status: **docs stage — waiting for user approval before any code.**
 - Slices A–G are listed at the bottom. After each slice: checks, visual check,
   content check, bundle/model report, docs, commits, ≤ 5-line summary, wait for

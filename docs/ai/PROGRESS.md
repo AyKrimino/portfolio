@@ -17,8 +17,8 @@
   `DECISIONS.md`.
 - **Immersive mode = in progress (docs stage).** Branch
   `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`. Read
-  `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. **Do not push this
-  branch** — the user pushes it. Never touch `main`.
+  `IMMERSIVE_PLAN.md`, `MODEL_MANIFEST.md`, `CREDITS.md`. Push every commit on
+  this branch (D24). Never touch `main`.
 
 ## Next step — waiting for approval of the immersive docs
 
@@ -31,12 +31,13 @@
 3. Gate after each immersive slice: lint/typecheck/build; visual check 375/768/
    1440 + lowest tier; all data/baseline strings reachable in immersive DOM;
    normal `/` bundle unchanged/small; report bundle and model sizes; update
-   `PROGRESS.md` and `DECISIONS.md`; small commits (no push); ≤ 5-line summary;
-   wait for "continue".
+   `PROGRESS.md` and `DECISIONS.md`; small commits, pushed to
+   `origin/feat/immersive-mode`; ≤ 5-line summary; wait for "continue".
 4. Paused normal-mode slices 3–6 (`PLAN.md`) do not run unless the user asks.
 
-Branch rule: `redesign/3d-ui` commits are pushed (`git push origin
-redesign/3d-ui`); `feat/immersive-mode` commits stay local (user pushes).
+Branch rule (D24): push every commit on the active working branch
+(`git push origin feat/immersive-mode` or `git push origin redesign/3d-ui`).
+Never push `main`.
 
 Note: `npm run build` overwrites `.next`, which breaks a running `next dev`.
 Restart the dev server (kill its PIDs, `rm -rf .next`, start again) after builds.
@@ -235,5 +236,5 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
 - Docs: `95a86c3`; npm switch: `b51f27c`; CI switch: `ebbad3d`; lint ignore:
   `f752412`; deps: `ca2d00f`; slice 1: `7ef71ad`, `870fc1d`; slice 2:
   `72ee4cd`, docs `3ea1c91`, push-rule docs `3a7359b`.
-- `feat/immersive-mode` (from `3a7359b`, not pushed): immersive docs commit
-  follows this update.
+- `feat/immersive-mode` (from `3a7359b`): immersive docs `b1cdfb6`, push-rule
+  docs commit follows this update; both pushed to `origin/feat/immersive-mode`.

@@ -20,7 +20,8 @@ status, the exact next step and how to verify. Resume from that file alone.
 - `redesign/3d-ui` — normal-mode restyle, paused after slice 2 (hero + 3D scene,
   accepted). Always push commits on this branch: `git push origin redesign/3d-ui`.
 - `feat/immersive-mode` — **current branch**, opt-in 3D mode on `/immersive`.
-  **Do not push this branch**; the user pushes it.
+  Always push commits on this branch too: `git push origin feat/immersive-mode`.
+- Push after every commit (user rule, D17 / D24), on both working branches.
 - Never commit to, push to, force-push or merge into `main` or another branch.
 
 ## Hard rules
@@ -48,7 +49,8 @@ status, the exact next step and how to verify. Resume from that file alone.
 - After every slice: `npm run lint`, `npm run typecheck`, `npm run build` must
   pass; check 375/768/1440; content checks per `PLAN.md` gate; update
   `docs/ai/PROGRESS.md` and `docs/ai/DECISIONS.md`; small focused commits;
-  report ≤ 5 lines; wait for "continue". Push only `redesign/3d-ui`.
+  report ≤ 5 lines; wait for "continue". Push the active working branch
+  (`redesign/3d-ui` or `feat/immersive-mode`) to origin after every commit.
 
 ## Quick commands
 

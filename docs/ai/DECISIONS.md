@@ -183,7 +183,7 @@ Short log: decision, alternatives, why.
 - **Why**: the user asked to always keep the remote branch up to date.
   Recorded in `AGENTS.md`, `PROGRESS.md`, `PLAN.md` and here.
 - **Update (D19)**: on `feat/immersive-mode` the user pushes the branch
-  themselves; do **not** push that branch.
+  themselves; do **not** push that branch. **Superseded by D24**.
 
 ## D18 — Slice 2 accepted, including the 251.6 kB gzip lazy 3D chunk
 
@@ -199,7 +199,7 @@ Short log: decision, alternatives, why.
 - **Decision**: create `feat/immersive-mode` from `redesign/3d-ui` @ `3a7359b`.
   All immersive work happens on this branch. Never touch `main`.
   **Do not push** this branch — the user pushes it. D17 (always push) stays
-  in force for `redesign/3d-ui` only.
+  in force for `redesign/3d-ui` only. **Push rule superseded by D24.**
 - **Normal mode**: the site as it is after slice 2. Slices 3–6 of the
   normal-mode restyle are **paused**. No further restyle of normal-mode
   sections, except minimal fixes to real bugs (contrast, broken layout), each
@@ -263,3 +263,14 @@ Short log: decision, alternatives, why.
   `IMMERSIVE_PLAN.md` §4. Not final until the user approves.
 - **Why**: reuses the hero topology language, gives each station a distinct
   silhouette, supports both themes and better camera shots.
+
+## D24 — Push every commit on the active working branch (user rule)
+
+- **Decision**: after every commit, push the active working branch to `origin`:
+  `git push origin feat/immersive-mode` while on the immersive work, and
+  `git push origin redesign/3d-ui` for any normal-mode work. This includes docs
+  commits. Supersedes the "do not push `feat/immersive-mode`" parts of D19 and
+  D17's update note. Never push to `main` or another branch, never force-push.
+- **Why**: the user asked to push every change to the remote repository, on our
+  branches. Recorded in `AGENTS.md`, `PROGRESS.md`, `PLAN.md`,
+  `IMMERSIVE_PLAN.md` and here.

@@ -143,7 +143,7 @@ IntersectionObserver (2 deps).
 ## Immersive mode (`feat/immersive-mode`, in progress)
 
 Full plan: `IMMERSIVE_PLAN.md`. Models: `MODEL_MANIFEST.md`. Assets:
-`CREDITS.md`. Do not push this branch (user pushes it).
+`CREDITS.md`. Push every commit to `origin/feat/immersive-mode` (D24).
 
 ### Docs stage (done, waiting for approval)
 - [x] `IMMERSIVE_PLAN.md` (variants, stations, camera, interactions, HUD, a11y,
@@ -198,7 +198,7 @@ visual check at 375, 768, 1440 + lowest tier (if browser available) → every
 content string from data files and baseline reachable in the immersive DOM →
 normal-mode `/` bundle not grown beyond the slice A allowance → report bundle
 and model sizes → update `PROGRESS.md` and `DECISIONS.md` → small focused
-commits (do not push `feat/immersive-mode`) → ≤ 5-line summary → wait for
+commits → push `feat/immersive-mode` to origin → ≤ 5-line summary → wait for
 "continue".
 
 Normal-mode slices (paused): `npm run lint`, `npm run typecheck`, `npm run build`
