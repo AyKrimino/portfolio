@@ -16,11 +16,13 @@ import EducationStation from "./EducationStation";
 import ExperienceStation from "./ExperienceStation";
 import HomeStation from "./HomeStation";
 import MeshSea from "./MeshSea";
+import ContactStation from "./ContactStation";
 import ProjectsStation from "./ProjectsStation";
+import ResumeStation from "./ResumeStation";
+import SkillsStation from "./SkillsStation";
 import { readPalette, type ScenePalette } from "./palette";
 import {
   HOME_CAMERA_POSITION,
-  STATION_CENTERS,
   sampleCamera,
 } from "./path";
 import { dioramaFocus } from "./projects-layout";
@@ -29,53 +31,6 @@ import { detectQ, QUALITY, type QualityTier } from "./quality";
 /** Bloom is its own chunk and only loads on the high tier. */
 const Effects = dynamic(() => import("./Effects"), { ssr: false });
 
-// Stations 6–8 (Skills, Resume, Contact) get beacons until slice E.
-const BEACON_CENTERS = STATION_CENTERS.slice(5);
-
-/** Dim amber rings marking the stations that are built in later slices. */
-function StationBeacons({
-  palette,
-  tier,
-}: {
-  palette: ScenePalette;
-  tier: QualityTier;
-}) {
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-
-  useEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-    const dummy = new THREE.Object3D();
-    BEACON_CENTERS.forEach((center, index) => {
-      dummy.position.set(center[0], center[1] - 0.9, center[2]);
-      dummy.rotation.set(Math.PI / 2, 0, 0);
-      dummy.scale.setScalar(1.9);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(index, dummy.matrix);
-      mesh.setColorAt(index, palette.signal);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [palette]);
-
-  return (
-    <instancedMesh
-      ref={meshRef}
-      args={[undefined, undefined, BEACON_CENTERS.length]}
-      frustumCulled={false}
-    >
-      <torusGeometry args={[1, 0.035, 6, tier === "low" ? 28 : 44]} />
-      <meshBasicMaterial
-        color="#ffffff"
-        transparent
-        opacity={0.55}
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </instancedMesh>
-  );
-}
 
 type RigProps = {
   progressRef: RefObject<number>;
@@ -286,7 +241,27 @@ function SceneContents({
         focusIndex={focusProject}
         onSelectProject={onSelectProject}
       />
-      <StationBeacons palette={palette} tier={tier} />
+      <SkillsStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+      />
+      <ResumeStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+      />
+      <ContactStation
+        palette={palette}
+        tier={tier}
+        reduced={reduced}
+        shadow={config.shadows}
+        progressRef={progressRef}
+      />
 
       {config.post && <Effects />}
     </>

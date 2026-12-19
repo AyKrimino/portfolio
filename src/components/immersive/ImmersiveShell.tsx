@@ -11,15 +11,18 @@ import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
 import ImmersiveNotice from "./ImmersiveNotice";
 import ImmersiveOutline from "./ImmersiveOutline";
 import AboutPanel from "./panels/AboutPanel";
+import ContactPanel from "./panels/ContactPanel";
 import EducationPanel from "./panels/EducationPanel";
 import ExperiencePanel from "./panels/ExperiencePanel";
 import ProjectPanel from "./panels/ProjectPanel";
+import ResumePanel from "./panels/ResumePanel";
+import SkillsPanel from "./panels/SkillsPanel";
 import ImmersiveScene from "./scene/ImmersiveScene";
 import StationActions, { type StationAction } from "./StationActions";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { useEligibility } from "./useEligibility";
 
-type PanelKind = "about" | "experience" | "education" | "projects";
+type PanelKind = "about" | "experience" | "education" | "projects" | "skills" | "resume" | "contact";
 
 /** Panel shown automatically when its station is active (slice E adds more). */
 const PANEL_BY_STATION: (PanelKind | null)[] = [
@@ -28,9 +31,9 @@ const PANEL_BY_STATION: (PanelKind | null)[] = [
   "experience",
   "education",
   "projects",
-  null,
-  null,
-  null,
+  "skills",
+  "resume",
+  "contact",
 ];
 
 /** Project indices shown before "Show all projects" (data order). */
@@ -48,6 +51,9 @@ const PANEL_ACTION_ID: Record<PanelKind, string> = {
   experience: "immersive-action-rack-1",
   education: "immersive-action-education",
   projects: projectActionId(0),
+  skills: "immersive-action-skills",
+  resume: "immersive-action-resume",
+  contact: "immersive-action-email",
 };
 
 /**
@@ -431,6 +437,30 @@ export default function ImmersiveShell() {
           onSelect: () => handleSelectProject(index),
         });
       }
+    } else if (station === 5) {
+      actions.push({
+        id: "immersive-action-skills",
+        label: "Skills",
+        onSelect: () => openPanel("skills", undefined, "immersive-action-skills"),
+      });
+    } else if (station === 6) {
+      actions.push({
+        id: "immersive-action-resume",
+        label: "Resume",
+        onSelect: () => openPanel("resume", undefined, "immersive-action-resume"),
+      });
+    } else if (station === 7) {
+      for (const item of [
+        { id: "immersive-action-email", label: "Email" },
+        { id: "immersive-action-github", label: "GitHub" },
+        { id: "immersive-action-linkedin", label: "LinkedIn" },
+      ]) {
+        actions.push({
+          id: item.id,
+          label: item.label,
+          onSelect: () => openPanel("contact", undefined, item.id),
+        });
+      }
     }
   }
 
@@ -504,6 +534,15 @@ export default function ImmersiveShell() {
           onToggleShowAll={toggleShowAllProjects}
           focusedIndex={focusedProject}
         />
+      )}
+      {panel === "skills" && (
+        <SkillsPanel onClose={closePanel} focusOnMount={focusPanel} />
+      )}
+      {panel === "resume" && (
+        <ResumePanel onClose={closePanel} focusOnMount={focusPanel} />
+      )}
+      {panel === "contact" && (
+        <ContactPanel onClose={closePanel} focusOnMount={focusPanel} />
       )}
       <StationActions actions={actions} />
 
