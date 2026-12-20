@@ -1216,3 +1216,9 @@ feat/immersive-v4`). Never push `main`.
 - Checks: lint 0 errors (9 warnings), typecheck pass, build pass; `/` 13.3 kB /
   144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged); dev server
   renders `/immersive` (200) with no console errors.
+
+## Motion slice follow-up — camera damping
+
+- Reverted camera damping from critically damped spring (velocity state) back to
+  frame-rate-independent exponential damping (rate 10) to avoid drag lag/coasting.
+  Spring helpers remain in motion.ts for other uses. No overshoot; proven feel.

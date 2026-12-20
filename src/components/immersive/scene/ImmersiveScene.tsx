@@ -74,10 +74,6 @@ function OpenWorldCamera({
   const polar = useRef(0.8);
   const desiredPolar = useRef(0.8);
   const velocity = useRef(new THREE.Vector2());
-  const targetVel = useRef(new THREE.Vector3());
-  const distVel = useRef(0);
-  const azVel = useRef(0);
-  const polVel = useRef(0);
   const dragging = useRef(false);
   const dragStart = useRef({ x: 0, y: 0, tx: 0, ty: 0, az: 0 });
   const moved = useRef(false);
@@ -350,39 +346,19 @@ function OpenWorldCamera({
         azimuth.current = desiredAzimuth.current;
         polar.current = desiredPolar.current;
       } else {
-        // Critically damped spring (frame-rate independent).
-        const omega = 10;
-        const zeta = 1;
-        const c = 2 * zeta * omega;
-        const k = omega * omega;
-        const dtc = Math.min(step, 0.1);
-        // target x
-        let a = -k * (target.current.x - desiredTarget.current.x) - c * targetVel.current.x;
-        targetVel.current.x += a * dtc;
-        target.current.x += targetVel.current.x * dtc;
-        // target y
-        a = -k * (target.current.y - desiredTarget.current.y) - c * targetVel.current.y;
-        targetVel.current.y += a * dtc;
-        target.current.y += targetVel.current.y * dtc;
-        // target z
-        a = -k * (target.current.z - desiredTarget.current.z) - c * targetVel.current.z;
-        targetVel.current.z += a * dtc;
-        target.current.z += targetVel.current.z * dtc;
-        // distance
-        a = -k * (distance.current - desiredDistance.current) - c * distVel.current;
-        distVel.current += a * dtc;
-        distance.current += distVel.current * dtc;
-        // azimuth (shortest path)
+        // Frame-rate-independent exponential damping (proven feel; no spring
+        // velocity coasting during drag). Critically damped equivalent.
+        const damp = 1 - Math.exp(-10 * step);
+        target.current.x += (desiredTarget.current.x - target.current.x) * damp;
+        target.current.y += (desiredTarget.current.y - target.current.y) * damp;
+        target.current.z += (desiredTarget.current.z - target.current.z) * damp;
+        distance.current += (desiredDistance.current - distance.current) * damp;
+        // azimuth shortest path
         let azErr = desiredAzimuth.current - azimuth.current;
         while (azErr > Math.PI) azErr -= Math.PI * 2;
         while (azErr < -Math.PI) azErr += Math.PI * 2;
-        a = -k * (-azErr) - c * azVel.current;
-        azVel.current += a * dtc;
-        azimuth.current += azVel.current * dtc;
-        // polar
-        a = -k * (polar.current - desiredPolar.current) - c * polVel.current;
-        polVel.current += a * dtc;
-        polar.current += polVel.current * dtc;
+        azimuth.current += azErr * damp;
+        polar.current += (desiredPolar.current - polar.current) * damp;
         // Momentum decay on release (pan inertia)
         if (!dragging.current) {
           desiredTarget.current.x += velocity.current.x * step;
