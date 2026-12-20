@@ -87,6 +87,7 @@ export default function ImmersiveShell() {
   );
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
+  const [highlightedSkillCategory, setHighlightedSkillCategory] = useState<string | null>(null);
   const [focusShot, setFocusShot] = useState<{
     position: [number, number, number];
     target: [number, number, number];
@@ -232,6 +233,7 @@ export default function ImmersiveShell() {
     setFocusPanel(false);
     setFocusedProject(null);
     setFocusShot(null);
+    setHighlightedSkillCategory(null);
   }, [panel, focusedProject]);
 
   const openPanel = useCallback(
@@ -294,8 +296,15 @@ export default function ImmersiveShell() {
         return;
       }
       if (entry.entityType === "skill") {
+        if (entry.id.startsWith("skill-planet-") && entry.entityId === null) {
+          const cat = entry.id.replace("skill-planet-", "");
+          setHighlightedSkillCategory(cat);
+        } else {
+          setHighlightedSkillCategory(null);
+        }
         openPanel("skills", undefined, "immersive-action-skills");
-        setFocusShot(null);
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        else setFocusShot(null);
         return;
       }
       if (entry.entityType === "resume") {
@@ -508,7 +517,7 @@ export default function ImmersiveShell() {
       actions.push({
         id: "immersive-action-skills",
         label: "Skills",
-        onSelect: () => openPanel("skills", undefined, "immersive-action-skills"),
+        onSelect: () => { setHighlightedSkillCategory(null); openPanel("skills", undefined, "immersive-action-skills"); },
       });
     } else if (station === 6) {
       actions.push({
@@ -613,7 +622,7 @@ export default function ImmersiveShell() {
         />
       )}
       {panel === "skills" && (
-        <SkillsPanel onClose={closePanel} focusOnMount={focusPanel} />
+        <SkillsPanel onClose={closePanel} focusOnMount={focusPanel} highlightCategory={highlightedSkillCategory} />
       )}
       {panel === "resume" && (
         <ResumePanel onClose={closePanel} focusOnMount={focusPanel} />

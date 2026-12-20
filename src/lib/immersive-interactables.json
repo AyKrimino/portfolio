@@ -2414,7 +2414,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        29.4,
+        6.0,
+        -48.6
+      ],
+      "target": [
+        29.4,
+        2.8,
+        -53.6
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -2433,7 +2444,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        34.6,
+        6.0,
+        -48.6
+      ],
+      "target": [
+        34.6,
+        2.8,
+        -53.6
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -2452,7 +2474,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        29.4,
+        6.0,
+        -45.4
+      ],
+      "target": [
+        29.4,
+        2.8,
+        -50.4
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -2471,7 +2504,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        34.6,
+        6.0,
+        -45.4
+      ],
+      "target": [
+        34.6,
+        2.8,
+        -50.4
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"

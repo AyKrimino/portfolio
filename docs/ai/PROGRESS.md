@@ -1236,3 +1236,13 @@ feat/immersive-v4`). Never push `main`.
 - Checks: lint 0 errors (11 warnings), typecheck pass, build pass;
   `/` 13.3 kB / 144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged);
   check:interactions passes (83 interactables, 34 skills).
+
+## Done — skills planet tap opens category + animation
+
+- Planet click now flies camera to the planet (cameraFocus per planet) and opens
+  the Skills panel with that category highlighted (scroll + ring).
+- 3D animation: clicked planet scales up (1.3) and pulses; its tokens grow
+  (1.25) and orbit faster (1.2 rad/s); other planets' tokens dim (0.7). Resets
+  after 2.5 s. Other planets reset to scale 1.
+- Highlighted category resets on panel close, station action button, and close.
+- Checks: lint 0 errors, typecheck, build pass; check:interactions passes.

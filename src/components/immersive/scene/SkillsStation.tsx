@@ -9,7 +9,6 @@ import { stationApproach } from "./approach";
 import {
   ISLAND_TOP,
   StationIsland,
-  type Part,
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
@@ -48,7 +47,10 @@ export default function SkillsStation({
   onInteract,
 }: Props) {
   const [textures, setTextures] = useState<Record<string, THREE.Texture>>({});
+  const activePlanetRef = useRef<string | null>(null);
   const planetRefs = useRef<(THREE.Group | null)[]>([]);
+  const planetScaleRefs = useRef<number[]>(SKILLS.map(() => 1));
+  const activeUntilRef = useRef(0);
   const tokenGroupRefs = useRef<(THREE.Group | null)[]>([]);
 
   // Load logo textures (neutral; one texture per unique logo file).
@@ -84,16 +86,32 @@ export default function SkillsStation({
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
+    const now = performance.now() / 1000;
+    if (now > activeUntilRef.current && activePlanetRef.current !== null) {
+      activePlanetRef.current = null;
+    }
     if (reduced) return;
-    // Orbit token groups around their planets.
-    tokenGroupRefs.current.forEach((g) => {
-      if (g) g.rotation.y = t * 0.35;
+    // Orbit token groups: active planet orbits faster.
+    SKILLS.forEach((cat, pi) => {
+      const g = tokenGroupRefs.current[pi];
+      if (!g) return;
+      const speed = activePlanetRef.current === cat.id ? 1.2 : 0.35;
+      g.rotation.y = t * speed;
+      // Scale tokens: active planet's tokens grow.
+      const targetScale = activePlanetRef.current === cat.id ? 1.25 : activePlanetRef.current ? 0.7 : 1;
+      g.scale.setScalar(
+        g.scale.x + (targetScale - g.scale.x) * 0.08,
+      );
     });
-    // Gentle planet bob.
+    // Planet scale pulse + bob.
     planetRefs.current.forEach((g, i) => {
-      if (g) {
-        g.position.y = PLANET_POSITIONS[i][1] + Math.sin(t * 0.8 + i * 1.2) * 0.08;
-      }
+      if (!g) return;
+      const cat = SKILLS[i];
+      const isActive = activePlanetRef.current === cat.id;
+      const targetScale = isActive ? 1.3 : 1;
+      const s = g.scale.x + (targetScale - g.scale.x) * 0.12;
+      g.scale.setScalar(s);
+      g.position.y = PLANET_POSITIONS[i][1] + Math.sin(t * 0.8 + i * 1.2) * 0.08;
     });
   });
 
@@ -121,6 +139,8 @@ export default function SkillsStation({
             <mesh
               onClick={(e) => {
                 e.stopPropagation();
+                activePlanetRef.current = cat.id;
+                activeUntilRef.current = performance.now() / 1000 + 2.5;
                 onInteract?.(`skill-planet-${cat.id}`);
               }}
               onPointerOver={() => {
