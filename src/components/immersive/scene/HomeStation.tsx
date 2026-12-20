@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import ModelOrFallback from "../ModelOrFallback";
+import Gopher from "./Gopher";
 import { InstancedParts, type Part } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
@@ -109,8 +110,8 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
     return () => window.removeEventListener("immersive:gopher-run", onRun);
   }, []);
 
-  const handleGopherClick = (event: { stopPropagation: () => void }) => {
-    event.stopPropagation();
+  const handleGopherClick = (event?: { stopPropagation?: () => void }) => {
+    event?.stopPropagation?.();
     squashUntil.current = performance.now() / 1000 + 0.35;
     clicks.current += 1;
     if (clicks.current >= 5) {
@@ -328,7 +329,12 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
       >
         <ModelOrFallback
           id="gopher"
-          fallback={<GopherStandin palette={palette} castShadow={shadow} />}
+          fallback={
+            <Gopher
+              reducedMotion={reduced}
+              onClick={handleGopherClick}
+            />
+          }
         />
       </group>
     </group>

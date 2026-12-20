@@ -20,7 +20,7 @@ export type GopherProps = {
   reactOnClick?: boolean;
   label?: string;
   reducedMotion?: boolean;
-  onClick?: () => void;
+  onClick?: (event?: { stopPropagation?: () => void }) => void;
 };
 
 const BODY = "#96d6ff";
@@ -119,10 +119,11 @@ export default function Gopher({
     }
   });
 
-  const handleClick = () => {
+  const handleClick = (event?: { stopPropagation?: () => void }) => {
+    if (event?.stopPropagation) event.stopPropagation();
     if (!reactOnClick) return;
     setSquashUntil((current) => Math.max(current, 0) + 0.18);
-    if (onClick) onClick();
+    if (onClick) onClick(event);
   };
 
   return (

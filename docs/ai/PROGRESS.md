@@ -1013,3 +1013,11 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   (`idle`, `wave`, `jump`, `walk`, `sit`) plus accessory props.
 - Checks: lint pass (0 errors, 9 warnings), typecheck pass, build pass.
   `/` bundle 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB.
+
+## Done — HomeStation gopher replacement
+
+- `HomeStation` now uses the new procedural `Gopher` component (with click
+  handling retained for squash/spin/run easter eggs) instead of the old
+  instanced gopher stand-in.
+- Verified the toy-diorama palette and gopher on `/immersive` in the browser
+  (light mode, no console errors).
