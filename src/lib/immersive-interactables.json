@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "station-home",
+    "entityType": "station",
+    "entityId": "home",
+    "descriptionSource": "ImmersiveOutline hero section",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 0,
+    "label": "Home station",
+    "keyboardOrder": 0
+  },
+  {
+    "id": "zone-station-0",
+    "entityType": "station",
+    "entityId": "home",
+    "descriptionSource": "ImmersiveOutline hero section",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 0,
+    "label": "Home zone",
+    "keyboardOrder": 1
+  },
+  {
+    "id": "station-about",
+    "entityType": "station",
+    "entityId": "about",
+    "descriptionSource": "ABOUT_PARAGRAPHS",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 1,
+    "label": "About station",
+    "keyboardOrder": 2
+  },
+  {
+    "id": "zone-station-1",
+    "entityType": "station",
+    "entityId": "about",
+    "descriptionSource": "about",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 1,
+    "label": "About zone",
+    "keyboardOrder": 3
+  },
+  {
+    "id": "station-experience",
+    "entityType": "station",
+    "entityId": "experience",
+    "descriptionSource": "EXPERIENCE_PARAGRAPHS",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 2,
+    "label": "Experience station",
+    "keyboardOrder": 4
+  },
+  {
+    "id": "zone-station-2",
+    "entityType": "station",
+    "entityId": "experience",
+    "descriptionSource": "experience",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 2,
+    "label": "Experience zone",
+    "keyboardOrder": 5
+  },
+  {
+    "id": "station-education",
+    "entityType": "station",
+    "entityId": "education",
+    "descriptionSource": "EDUCATION_PARAGRAPHS",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 3,
+    "label": "Education station",
+    "keyboardOrder": 6
+  },
+  {
+    "id": "zone-station-3",
+    "entityType": "station",
+    "entityId": "education",
+    "descriptionSource": "education",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 3,
+    "label": "Education zone",
+    "keyboardOrder": 7
+  },
+  {
+    "id": "station-projects",
+    "entityType": "station",
+    "entityId": "projects",
+    "descriptionSource": "projects",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 4,
+    "label": "Projects station",
+    "keyboardOrder": 8
+  },
+  {
+    "id": "zone-station-4",
+    "entityType": "station",
+    "entityId": "projects",
+    "descriptionSource": "projects",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 4,
+    "label": "Projects zone",
+    "keyboardOrder": 9
+  },
+  {
+    "id": "station-skills",
+    "entityType": "station",
+    "entityId": "skills",
+    "descriptionSource": "SKILLS",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 5,
+    "label": "Skills station",
+    "keyboardOrder": 10
+  },
+  {
+    "id": "zone-station-5",
+    "entityType": "station",
+    "entityId": "skills",
+    "descriptionSource": "skills",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 5,
+    "label": "Skills zone",
+    "keyboardOrder": 11
+  },
+  {
+    "id": "station-resume",
+    "entityType": "station",
+    "entityId": "resume",
+    "descriptionSource": "resume.pdf",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 6,
+    "label": "Resume station",
+    "keyboardOrder": 12
+  },
+  {
+    "id": "zone-station-6",
+    "entityType": "station",
+    "entityId": "resume",
+    "descriptionSource": "resume",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 6,
+    "label": "Resume zone",
+    "keyboardOrder": 13
+  },
+  {
+    "id": "station-contact",
+    "entityType": "station",
+    "entityId": "contact",
+    "descriptionSource": "LINK_ITEMS",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "ripple",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 7,
+    "label": "Contact station",
+    "keyboardOrder": 14
+  },
+  {
+    "id": "zone-station-7",
+    "entityType": "station",
+    "entityId": "contact",
+    "descriptionSource": "contact",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "ripple"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "large"
+    },
+    "station": 7,
+    "label": "Contact zone",
+    "keyboardOrder": 15
+  },
+  {
+    "id": "project-posify",
+    "entityType": "project",
+    "entityId": "posify",
+    "descriptionSource": "projects[0]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "POSIFY diorama",
+    "keyboardOrder": 16
+  },
+  {
+    "id": "project-sysact",
+    "entityType": "project",
+    "entityId": "sysact",
+    "descriptionSource": "projects[1]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "SysAct diorama",
+    "keyboardOrder": 17
+  },
+  {
+    "id": "project-ayat-al-haqq",
+    "entityType": "project",
+    "entityId": "ayat-al-haqq",
+    "descriptionSource": "projects[2]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "AyatAlHaqq diorama",
+    "keyboardOrder": 18
+  },
+  {
+    "id": "project-classroom-lms",
+    "entityType": "project",
+    "entityId": "classroom-lms",
+    "descriptionSource": "projects[3]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "Classroom LMS diorama",
+    "keyboardOrder": 19
+  },
+  {
+    "id": "project-resume-generator",
+    "entityType": "project",
+    "entityId": "resume-generator",
+    "descriptionSource": "projects[4]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "ResumeGen diorama",
+    "keyboardOrder": 20
+  },
+  {
+    "id": "project-classic-php-store",
+    "entityType": "project",
+    "entityId": "classic-php-store",
+    "descriptionSource": "projects[5]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "ClassicPhp Store diorama",
+    "keyboardOrder": 21
+  },
+  {
+    "id": "project-donation-system",
+    "entityType": "project",
+    "entityId": "donation-system",
+    "descriptionSource": "projects[6]",
+    "tapBehavior": "focus-camera",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 4,
+    "label": "Donation System diorama",
+    "keyboardOrder": 22
+  },
+  {
+    "id": "role-asteroidea-freelance",
+    "entityType": "role",
+    "entityId": "asteroidea-freelance",
+    "descriptionSource": "EXPERIENCE[0]",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 2,
+    "label": "Server rack 1",
+    "keyboardOrder": 23
+  },
+  {
+    "id": "role-asteroidea-internship",
+    "entityType": "role",
+    "entityId": "asteroidea-internship",
+    "descriptionSource": "EXPERIENCE[1]",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 2,
+    "label": "Server rack 2",
+    "keyboardOrder": 24
+  },
+  {
+    "id": "education-masters",
+    "entityType": "education",
+    "entityId": "isi-masters-ssii",
+    "descriptionSource": "EDUCATION[0]",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 3,
+    "label": "Master's books",
+    "keyboardOrder": 25
+  },
+  {
+    "id": "education-bachelors",
+    "entityType": "education",
+    "entityId": "isi-bachelors",
+    "descriptionSource": "EDUCATION[1]",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 3,
+    "label": "Bachelor's books",
+    "keyboardOrder": 26
+  },
+  {
+    "id": "skill-go",
+    "entityType": "skill",
+    "entityId": "go",
+    "descriptionSource": "SKILLS (item go)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "go node",
+    "keyboardOrder": 27
+  },
+  {
+    "id": "skill-python",
+    "entityType": "skill",
+    "entityId": "python",
+    "descriptionSource": "SKILLS (item python)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "python node",
+    "keyboardOrder": 28
+  },
+  {
+    "id": "skill-ts",
+    "entityType": "skill",
+    "entityId": "ts",
+    "descriptionSource": "SKILLS (item ts)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "ts node",
+    "keyboardOrder": 29
+  },
+  {
+    "id": "skill-html",
+    "entityType": "skill",
+    "entityId": "html",
+    "descriptionSource": "SKILLS (item html)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "html node",
+    "keyboardOrder": 30
+  },
+  {
+    "id": "skill-css",
+    "entityType": "skill",
+    "entityId": "css",
+    "descriptionSource": "SKILLS (item css)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "css node",
+    "keyboardOrder": 31
+  },
+  {
+    "id": "skill-php",
+    "entityType": "skill",
+    "entityId": "php",
+    "descriptionSource": "SKILLS (item php)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "php node",
+    "keyboardOrder": 32
+  },
+  {
+    "id": "skill-java",
+    "entityType": "skill",
+    "entityId": "java",
+    "descriptionSource": "SKILLS (item java)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "java node",
+    "keyboardOrder": 33
+  },
+  {
+    "id": "skill-rust",
+    "entityType": "skill",
+    "entityId": "rust",
+    "descriptionSource": "SKILLS (item rust)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "rust node",
+    "keyboardOrder": 34
+  },
+  {
+    "id": "skill-c",
+    "entityType": "skill",
+    "entityId": "c",
+    "descriptionSource": "SKILLS (item c)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "c node",
+    "keyboardOrder": 35
+  },
+  {
+    "id": "skill-react",
+    "entityType": "skill",
+    "entityId": "react",
+    "descriptionSource": "SKILLS (item react)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "react node",
+    "keyboardOrder": 36
+  },
+  {
+    "id": "skill-next",
+    "entityType": "skill",
+    "entityId": "next",
+    "descriptionSource": "SKILLS (item next)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "next node",
+    "keyboardOrder": 37
+  },
+  {
+    "id": "skill-django",
+    "entityType": "skill",
+    "entityId": "django",
+    "descriptionSource": "SKILLS (item django)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "django node",
+    "keyboardOrder": 38
+  },
+  {
+    "id": "skill-drf",
+    "entityType": "skill",
+    "entityId": "drf",
+    "descriptionSource": "SKILLS (item drf)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "drf node",
+    "keyboardOrder": 39
+  },
+  {
+    "id": "skill-gin",
+    "entityType": "skill",
+    "entityId": "gin",
+    "descriptionSource": "SKILLS (item gin)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "gin node",
+    "keyboardOrder": 40
+  },
+  {
+    "id": "skill-nest",
+    "entityType": "skill",
+    "entityId": "nest",
+    "descriptionSource": "SKILLS (item nest)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "nest node",
+    "keyboardOrder": 41
+  },
+  {
+    "id": "skill-tailwindcss",
+    "entityType": "skill",
+    "entityId": "tailwindcss",
+    "descriptionSource": "SKILLS (item tailwindcss)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "tailwindcss node",
+    "keyboardOrder": 42
+  },
+  {
+    "id": "skill-zustand",
+    "entityType": "skill",
+    "entityId": "zustand",
+    "descriptionSource": "SKILLS (item zustand)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "zustand node",
+    "keyboardOrder": 43
+  },
+  {
+    "id": "skill-sqlite",
+    "entityType": "skill",
+    "entityId": "sqlite",
+    "descriptionSource": "SKILLS (item sqlite)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "sqlite node",
+    "keyboardOrder": 44
+  },
+  {
+    "id": "skill-mysql",
+    "entityType": "skill",
+    "entityId": "mysql",
+    "descriptionSource": "SKILLS (item mysql)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "mysql node",
+    "keyboardOrder": 45
+  },
+  {
+    "id": "skill-postgres",
+    "entityType": "skill",
+    "entityId": "postgres",
+    "descriptionSource": "SKILLS (item postgres)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "postgres node",
+    "keyboardOrder": 46
+  },
+  {
+    "id": "skill-redis",
+    "entityType": "skill",
+    "entityId": "redis",
+    "descriptionSource": "SKILLS (item redis)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "redis node",
+    "keyboardOrder": 47
+  },
+  {
+    "id": "skill-nats",
+    "entityType": "skill",
+    "entityId": "nats",
+    "descriptionSource": "SKILLS (item nats)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "nats node",
+    "keyboardOrder": 48
+  },
+  {
+    "id": "skill-rabbitmq",
+    "entityType": "skill",
+    "entityId": "rabbitmq",
+    "descriptionSource": "SKILLS (item rabbitmq)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "rabbitmq node",
+    "keyboardOrder": 49
+  },
+  {
+    "id": "skill-git",
+    "entityType": "skill",
+    "entityId": "git",
+    "descriptionSource": "SKILLS (item git)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "git node",
+    "keyboardOrder": 50
+  },
+  {
+    "id": "skill-github",
+    "entityType": "skill",
+    "entityId": "github",
+    "descriptionSource": "SKILLS (item github)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "github node",
+    "keyboardOrder": 51
+  },
+  {
+    "id": "skill-gitlab",
+    "entityType": "skill",
+    "entityId": "gitlab",
+    "descriptionSource": "SKILLS (item gitlab)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "gitlab node",
+    "keyboardOrder": 52
+  },
+  {
+    "id": "skill-docker",
+    "entityType": "skill",
+    "entityId": "docker",
+    "descriptionSource": "SKILLS (item docker)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "docker node",
+    "keyboardOrder": 53
+  },
+  {
+    "id": "skill-dockercompose",
+    "entityType": "skill",
+    "entityId": "dockercompose",
+    "descriptionSource": "SKILLS (item dockercompose)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "dockercompose node",
+    "keyboardOrder": 54
+  },
+  {
+    "id": "skill-githubactions",
+    "entityType": "skill",
+    "entityId": "githubactions",
+    "descriptionSource": "SKILLS (item githubactions)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "githubactions node",
+    "keyboardOrder": 55
+  },
+  {
+    "id": "skill-linux",
+    "entityType": "skill",
+    "entityId": "linux",
+    "descriptionSource": "SKILLS (item linux)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "linux node",
+    "keyboardOrder": 56
+  },
+  {
+    "id": "skill-vimneovim",
+    "entityType": "skill",
+    "entityId": "vimneovim",
+    "descriptionSource": "SKILLS (item vimneovim)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "vimneovim node",
+    "keyboardOrder": 57
+  },
+  {
+    "id": "skill-vscode",
+    "entityType": "skill",
+    "entityId": "vscode",
+    "descriptionSource": "SKILLS (item vscode)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "vscode node",
+    "keyboardOrder": 58
+  },
+  {
+    "id": "skill-zed",
+    "entityType": "skill",
+    "entityId": "zed",
+    "descriptionSource": "SKILLS (item zed)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "zed node",
+    "keyboardOrder": 59
+  },
+  {
+    "id": "skill-nginx",
+    "entityType": "skill",
+    "entityId": "nginx",
+    "descriptionSource": "SKILLS (item nginx)",
+    "tapBehavior": "filter-skill",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "nginx node",
+    "keyboardOrder": 60
+  },
+  {
+    "id": "resume-main",
+    "entityType": "resume",
+    "entityId": "resume",
+    "descriptionSource": "resume.pdf",
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "medium"
+    },
+    "station": 6,
+    "label": "Resume lectern",
+    "keyboardOrder": 61
+  },
+  {
+    "id": "contact-email",
+    "entityType": "contact",
+    "entityId": "email",
+    "descriptionSource": "LINK_ITEMS (email)",
+    "tapBehavior": "open-link",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 7,
+    "label": "Email beacon",
+    "keyboardOrder": 62
+  },
+  {
+    "id": "contact-github",
+    "entityType": "contact",
+    "entityId": "github",
+    "descriptionSource": "LINK_ITEMS (github)",
+    "tapBehavior": "open-link",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 7,
+    "label": "Github beacon",
+    "keyboardOrder": 63
+  },
+  {
+    "id": "contact-linkedin",
+    "entityType": "contact",
+    "entityId": "linkedin",
+    "descriptionSource": "LINK_ITEMS (linkedin)",
+    "tapBehavior": "open-link",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "particle-burst",
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 7,
+    "label": "Linkedin beacon",
+    "keyboardOrder": 64
+  },
+  {
+    "id": "char-gopher-home",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": null,
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 0,
+    "label": "char-gopher-home",
+    "keyboardOrder": 65
+  },
+  {
+    "id": "char-gopher-about",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": null,
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 1,
+    "label": "char-gopher-about",
+    "keyboardOrder": 66
+  },
+  {
+    "id": "char-tux-experience",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": null,
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 2,
+    "label": "char-tux-experience",
+    "keyboardOrder": 67
+  },
+  {
+    "id": "char-ferris-skills",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": null,
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "char-ferris-skills",
+    "keyboardOrder": 68
+  },
+  {
+    "id": "secret-gopher-hidden-1",
+    "entityType": "secret",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "discover-secret",
+    "cameraFocus": null,
+    "animation": "pop",
+    "feedback": [
+      "sparkle",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 0,
+    "label": "Hidden gopher",
+    "keyboardOrder": 69
+  },
+  {
+    "id": "secret-golden-gopher",
+    "entityType": "secret",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "discover-secret",
+    "cameraFocus": null,
+    "animation": "pop",
+    "feedback": [
+      "sparkle",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "small"
+    },
+    "station": 4,
+    "label": "Golden gopher",
+    "keyboardOrder": 70
+  },
+  {
+    "id": "prop-deco-0",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 0,
+    "label": "Decoration 0",
+    "keyboardOrder": 71
+  },
+  {
+    "id": "prop-deco-1",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 1,
+    "label": "Decoration 1",
+    "keyboardOrder": 72
+  },
+  {
+    "id": "prop-deco-2",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 2,
+    "label": "Decoration 2",
+    "keyboardOrder": 73
+  },
+  {
+    "id": "prop-deco-3",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 3,
+    "label": "Decoration 3",
+    "keyboardOrder": 74
+  },
+  {
+    "id": "prop-deco-4",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 4,
+    "label": "Decoration 4",
+    "keyboardOrder": 75
+  },
+  {
+    "id": "prop-deco-5",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-only",
+    "cameraFocus": null,
+    "animation": "wobble",
+    "feedback": [
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "box",
+      "size": "small"
+    },
+    "station": 5,
+    "label": "Decoration 5",
+    "keyboardOrder": 76
+  }
+]

@@ -85,6 +85,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -97,6 +99,7 @@ export default function SkillsStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const hubsRef = useRef<THREE.Group>(null);
   const nodesRef = useRef<THREE.Group>(null);
@@ -205,6 +208,16 @@ export default function SkillsStation({
           })}
         </group>
       )}
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, ISLAND_TOP + 1.5, 0]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("zone-station-5"); }}
+        onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}
+      >
+        <boxGeometry args={[8, 4, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </group>
   );
 }

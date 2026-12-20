@@ -92,6 +92,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -105,6 +107,7 @@ export default function EducationStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const ringRef = useRef<THREE.Mesh>(null);
   const ringMatRef = useRef<THREE.MeshBasicMaterial>(null);
@@ -196,6 +199,35 @@ export default function EducationStation({
       </mesh>
 
       {tier !== "low" && !reduced && <DustMotes palette={palette} />}
+      {/* Book stack hit targets */}
+      <mesh
+        position={[-0.35, DESK_TOP + 0.3, -0.35]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("education-masters"); }}
+        onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}
+      >
+        <boxGeometry args={[1.2, 0.6, 0.9]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh
+        position={[0.95, DESK_TOP + 0.3, -0.3]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("education-bachelors"); }}
+        onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}
+      >
+        <boxGeometry args={[1.2, 0.6, 0.9]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, 1.5, -0.5]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("zone-station-3"); }}
+        onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}
+      >
+        <boxGeometry args={[6, 3, 6]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </group>
   );
 }

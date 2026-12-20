@@ -402,7 +402,9 @@ type Props = {
   showAll: boolean;
   /** Focused diorama index (camera focus shot), or null. */
   focusIndex: number | null;
+  highlightAll?: boolean;
   onSelectProject: (index: number) => void;
+  onInteract?: (id: string) => void;
 };
 
 /**
@@ -419,8 +421,14 @@ export default function ProjectsStation({
   progressRef,
   showAll,
   focusIndex,
+  highlightAll,
   onSelectProject,
+  onInteract,
 }: Props) {
+  const highlightAllRef = useRef(highlightAll);
+  useEffect(() => {
+    highlightAllRef.current = highlightAll ?? false;
+  }, [highlightAll]);
   const [hovered, setHovered] = useState<number | null>(null);
   const gl = useThree((state) => state.gl);
 
@@ -493,7 +501,8 @@ export default function ProjectsStation({
         0.1 +
           approach * 0.35 +
           (hovered === index ? 0.55 : 0) +
-          (focusIndex === index ? 0.95 : 0),
+          (focusIndex === index ? 0.95 : 0) +
+          (highlightAllRef.current ? 0.6 : 0),
       );
       colorDummy.copy(base).lerp(signal, k);
       mesh.setColorAt(instance, colorDummy);
@@ -519,6 +528,7 @@ export default function ProjectsStation({
     const index = visible[instance];
     if (index === undefined) return;
     onSelectProject(index);
+    onInteract?.(`project-${projects[index].slug}`);
   };
 
   return (
@@ -584,6 +594,14 @@ export default function ProjectsStation({
           toneMapped={false}
         />
       </instancedMesh>
+      {/* Station zone hit target (empty floor) */}
+      <mesh
+        position={[0, 0.05, 0]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("zone-station-4"); }}
+      >
+        <boxGeometry args={[PROJECTS_ISLAND_RADIUS*2, 0.1, PROJECTS_ISLAND_RADIUS*2]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </group>
   );
 }

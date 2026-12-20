@@ -16,6 +16,8 @@ type HomeProps = {
   tier: QualityTier;
   reduced: boolean;
   shadow: boolean;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /** Footprint meshes left after the gopher easter egg. */
@@ -30,7 +32,7 @@ const FOOTPRINTS: [number, number, number][] = [
  * Home station island: floating platform, signal arch with a floating amber
  * glyph, the procedural gopher mascot and a light pool on the floor.
  */
-export default function HomeStation({ palette, tier, reduced, shadow }: HomeProps) {
+export default function HomeStation({ palette, tier, reduced, shadow, onInteract }: HomeProps) {
   const gopherRef = useRef<THREE.Group>(null);
   const glyphRef = useRef<THREE.Mesh>(null);
   const topY = useRef(ISLAND_TOP + 0.02);
@@ -64,6 +66,7 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
         setShowFootprints(true);
       }
     }
+    onInteract?.("char-gopher-home");
   };
 
   useFrame((state) => {
@@ -251,6 +254,24 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
           depthWrite={false}
           toneMapped={false}
         />
+      </mesh>
+
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, ISLAND_TOP + 0.5, 0]}
+        onClick={(e) => {
+          e.stopPropagation();
+          onInteract?.("zone-station-0");
+        }}
+        onPointerOver={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "";
+        }}
+      >
+        <boxGeometry args={[7, 2, 7]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
 
       {/* Gopher mascot */}

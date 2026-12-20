@@ -30,6 +30,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -42,6 +44,7 @@ export default function ResumeStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const frameRef = useRef<THREE.MeshStandardMaterial>(null);
   const glowRef = useRef<THREE.MeshBasicMaterial>(null);
@@ -145,6 +148,24 @@ export default function ResumeStation({
           depthWrite={false}
           toneMapped={false}
         />
+      </mesh>
+      {/* Lectern hit target */}
+      <mesh
+        position={[0, 2.0, 0]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("resume-main"); }}
+        onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}
+      >
+        <boxGeometry args={[2.6, 3.0, 1.8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, 1.5, 0]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("zone-station-6"); }}
+      >
+        <boxGeometry args={[6, 3, 6]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
   );

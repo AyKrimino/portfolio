@@ -124,6 +124,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -136,6 +138,7 @@ export default function ExperienceStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const railRef = useRef<THREE.MeshStandardMaterial>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
@@ -187,13 +190,16 @@ export default function ExperienceStation({
         progressRef={progressRef}
       />
 
-      {/* Easter-egg hit boxes: click both racks to light the rail */}
+      {/* Rack hit boxes */}
       {RACK_X.map((x, i) => (
         <mesh
           key={i}
           position={[x, 1.95, 0.02]}
           onClick={(e) => {
             e.stopPropagation();
+            onInteract?.(
+              i === 0 ? "role-asteroidea-freelance" : "role-asteroidea-internship",
+            );
             handleRackClick(i);
           }}
           onPointerOver={() => {
@@ -233,6 +239,23 @@ export default function ExperienceStation({
           />
         </mesh>
       )}
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, 1.5, 0]}
+        onClick={(e) => {
+          e.stopPropagation();
+          onInteract?.("zone-station-2");
+        }}
+        onPointerOver={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "";
+        }}
+      >
+        <boxGeometry args={[8, 3, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </group>
   );
 }

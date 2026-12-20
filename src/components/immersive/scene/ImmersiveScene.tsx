@@ -161,7 +161,9 @@ function SceneContents({
   progress,
   focusProject,
   showAllProjects,
+  highlightAll,
   onSelectProject,
+  onInteract,
   onContextLost,
 }: {
   palette: ScenePalette;
@@ -171,7 +173,9 @@ function SceneContents({
   progress: number;
   focusProject: number | null;
   showAllProjects: boolean;
+  highlightAll: boolean;
   onSelectProject: (index: number) => void;
+  onInteract: (id: string) => void;
   onContextLost: () => void;
 }) {
   const config = QUALITY[tier];
@@ -229,6 +233,8 @@ function SceneContents({
         tier={tier}
         reduced={reduced}
         shadow={config.shadows}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <AboutStation
         palette={palette}
@@ -236,6 +242,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <ExperienceStation
         palette={palette}
@@ -243,6 +251,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <EducationStation
         palette={palette}
@@ -250,6 +260,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <ProjectsStation
         palette={palette}
@@ -259,7 +271,9 @@ function SceneContents({
         progressRef={progressRef}
         showAll={showAllProjects}
         focusIndex={focusProject}
+        highlightAll={highlightAll}
         onSelectProject={onSelectProject}
+        onInteract={onInteract}
       />
       <SkillsStation
         palette={palette}
@@ -267,6 +281,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <ResumeStation
         palette={palette}
@@ -274,6 +290,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
       <ContactStation
         palette={palette}
@@ -281,6 +299,8 @@ function SceneContents({
         reduced={reduced}
         shadow={config.shadows}
         progressRef={progressRef}
+        onInteract={onInteract}
+        highlightAll={highlightAll}
       />
 
       {config.post && <Effects />}
@@ -300,8 +320,12 @@ type Props = {
   focusProject: number | null;
   /** Show all projects: reveals the 3 non-featured dioramas. */
   showAllProjects: boolean;
+  /** Pulse all interactive objects for 3s when true. */
+  highlightAll: boolean;
   /** Called when a diorama is clicked or tapped. */
   onSelectProject: (index: number) => void;
+  /** Called when any interactable is activated. */
+  onInteract: (id: string) => void;
   onContextLost: () => void;
 };
 
@@ -318,7 +342,9 @@ export default function ImmersiveScene({
   lowEnd,
   focusProject,
   showAllProjects,
+  highlightAll,
   onSelectProject,
+  onInteract,
   onContextLost,
 }: Props) {
   const { resolvedTheme } = useTheme();
@@ -389,7 +415,9 @@ export default function ImmersiveScene({
           progress={progress}
           focusProject={focusProject}
           showAllProjects={showAllProjects}
+          highlightAll={highlightAll}
           onSelectProject={onSelectProject}
+          onInteract={onInteract}
           onContextLost={onContextLost}
         />
       </Canvas>

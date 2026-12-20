@@ -6,6 +6,9 @@ import { EXPERIENCE } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { setStoredMode } from "@/lib/immersive-storage";
 import ImmersiveCreditsDialog from "./ImmersiveCreditsDialog";
+import ImmersiveCoachmark from "./ImmersiveCoachmark";
+import ImmersiveKeyboardMirror from "./ImmersiveKeyboardMirror";
+import { getInteractable } from "@/lib/immersive-interactables";
 import ImmersiveHud from "./ImmersiveHud";
 import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
 import ImmersiveNotice from "./ImmersiveNotice";
@@ -81,6 +84,14 @@ export default function ImmersiveShell() {
   );
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
+  const [highlightAll, setHighlightAll] = useState(false);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleShowInteractables = useCallback(() => {
+    setHighlightAll(true);
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = setTimeout(() => setHighlightAll(false), 3000);
+  }, []);
   // Easter egg 3: tracks the last two typed keys for the "go" trigger.
   const keyBufferRef = useRef("");
 
@@ -324,6 +335,62 @@ export default function ImmersiveShell() {
     [panel, openPanel],
   );
 
+  // Central interaction handler: any interactable id (from canvas or keyboard
+  // mirror) resolves to the same result as the DOM station actions.
+  const handleInteract = useCallback(
+    (id: string) => {
+      const entry = getInteractable(id);
+      if (!entry) return;
+      if (entry.entityType === "decoration" || entry.entityType === "secret") {
+        window.dispatchEvent(
+          new CustomEvent("immersive:react", { detail: { id } }),
+        );
+        if (entry.entityType === "secret") {
+          window.dispatchEvent(
+            new CustomEvent("immersive:discover", { detail: { id } }),
+          );
+        }
+        return;
+      }
+      if (entry.entityType === "project" && entry.entityId) {
+        const index = projects.findIndex((p) => p.slug === entry.entityId);
+        if (index >= 0) handleSelectProject(index);
+        return;
+      }
+      if (entry.entityType === "role" && entry.entityId) {
+        openPanel("experience", entry.entityId, id);
+        return;
+      }
+      if (entry.entityType === "skill") {
+        openPanel("skills", undefined, "immersive-action-skills");
+        return;
+      }
+      if (entry.entityType === "resume") {
+        openPanel("resume", undefined, "immersive-action-resume");
+        return;
+      }
+      if (entry.entityType === "contact") {
+        openPanel("contact", undefined, "immersive-action-email");
+        return;
+      }
+      if (entry.entityType === "education") {
+        openPanel("education", undefined, "immersive-action-education");
+        return;
+      }
+      const kind = PANEL_BY_STATION[entry.station];
+      if (kind) {
+        openPanel(
+          kind,
+          kind === "experience" ? EXPERIENCE[0].id : undefined,
+          PANEL_ACTION_ID[kind],
+        );
+      } else {
+        scrollToStation(entry.station);
+      }
+    },
+    [handleSelectProject, openPanel, scrollToStation],
+  );
+
   const toggleShowAllProjects = useCallback(() => {
     const next = !showAllProjects;
     setShowAllProjects(next);
@@ -543,7 +610,9 @@ export default function ImmersiveShell() {
           lowEnd={eligibility.lowEnd}
           focusProject={focusedProject}
           showAllProjects={showAllProjects}
+          highlightAll={highlightAll}
           onSelectProject={handleSelectProject}
+          onInteract={handleInteract}
           onContextLost={handleContextLost}
         />
       ) : (
@@ -611,6 +680,15 @@ export default function ImmersiveShell() {
         <ContactPanel onClose={closePanel} focusOnMount={focusPanel} />
       )}
       <StationActions actions={actions} />
+      <ImmersiveKeyboardMirror onInteract={handleInteract} />
+      <ImmersiveCoachmark />
+      <button
+        type="button"
+        onClick={handleShowInteractables}
+        className="fixed right-3 bottom-[calc(7.75rem+env(safe-area-inset-bottom))] z-30 inline-flex h-11 items-center justify-center rounded-[4px] border border-border bg-background/85 px-3 text-sm font-medium text-foreground backdrop-blur-md transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent cursor-pointer sm:right-6 sm:bottom-44 lg:bottom-28"
+      >
+        Show interactive objects
+      </button>
 
       {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />

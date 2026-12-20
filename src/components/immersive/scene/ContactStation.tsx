@@ -36,6 +36,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -49,6 +51,7 @@ export default function ContactStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const beaconMats = useRef<THREE.MeshStandardMaterial[]>([]);
   const glowMats = useRef<THREE.MeshBasicMaterial[]>([]);
@@ -91,7 +94,19 @@ export default function ContactStation({
               metalness={0.2}
             />
           </mesh>
-          <mesh position={[0, 1.35, 0]}>
+          <mesh
+            position={[0, 1.35, 0]}
+            onClick={(e) => {
+              e.stopPropagation();
+              onInteract?.(`contact-${beacon.id}`);
+            }}
+            onPointerOver={() => {
+              if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              if (typeof document !== "undefined") document.body.style.cursor = "";
+            }}
+          >
             <sphereGeometry args={[0.22, 16, 12]} />
             <meshStandardMaterial
               ref={(mat) => {
@@ -147,6 +162,14 @@ export default function ContactStation({
           depthWrite={false}
           toneMapped={false}
         />
+      </mesh>
+      {/* Station zone hit target */}
+      <mesh
+        position={[0, 1.5, 0]}
+        onClick={(e) => { e.stopPropagation(); onInteract?.("zone-station-7"); }}
+      >
+        <boxGeometry args={[6, 3, 6]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
   );

@@ -1059,3 +1059,14 @@ Branch: `feat/immersive-v3` (from `feat/immersive-v2`). Never touch `main`.
 ### Next step
 
 Await user approval of the v3 plan. Then begin slice M (interaction foundation).
+
+## Done — immersive v3 slice M (interaction foundation)
+
+- Registry: `src/lib/immersive-interactables.ts` + `.json` (77 entries: 8 stations, 8 zones, 7 projects, 2 roles, 2 education, 34 skills, 1 resume, 3 contacts, 4 characters, 2 secrets, 6 deco props).
+- Coverage check: `scripts/check-interaction-coverage.mjs` + `npm run check:interactions` (passes).
+- Gesture helpers: `src/lib/gesture.ts` (tap thresholds).
+- Canvas wiring: all stations now expose hit targets calling `onInteract`; Projects dioramas call it too.
+- Shell: central `handleInteract` maps ids to panel open / project focus / react / discover; `highlightAll` state + "Show interactive objects" button (3 s pulse).
+- A11y: `ImmersiveKeyboardMirror` (sr-only button list for all interactables).
+- UX: `ImmersiveCoachmark` one-time "Tap objects to explore".
+- Checks: lint 0 errors (11 warnings), typecheck pass, build pass; `/` 13.3 kB/144 kB, `/immersive` 964 B/108 kB.

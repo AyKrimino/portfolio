@@ -118,6 +118,8 @@ type Props = {
   reduced: boolean;
   shadow: boolean;
   progressRef: RefObject<number>;
+  onInteract?: (id: string) => void;
+  highlightAll?: boolean;
 };
 
 /**
@@ -131,6 +133,7 @@ export default function AboutStation({
   reduced,
   shadow,
   progressRef,
+  onInteract,
 }: Props) {
   const screenRef = useRef<THREE.MeshStandardMaterial>(null);
   const lampGlowRef = useRef<THREE.MeshBasicMaterial>(null);
@@ -237,9 +240,37 @@ export default function AboutStation({
         position={[-1.55, ISLAND_TOP + 0.02, 0.55]}
         rotation={[0, 0.35, 0]}
         scale={0.45}
+        onClick={(e) => {
+          e.stopPropagation();
+          onInteract?.("char-gopher-about");
+        }}
+        onPointerOver={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "";
+        }}
       >
         <Gopher reducedMotion={reduced} />
       </group>
+
+      {/* Station zone hit target (workbench) */}
+      <mesh
+        position={[0.4, ISLAND_TOP + 1.0, -0.5]}
+        onClick={(e) => {
+          e.stopPropagation();
+          onInteract?.("zone-station-1");
+        }}
+        onPointerOver={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          if (typeof document !== "undefined") document.body.style.cursor = "";
+        }}
+      >
+        <boxGeometry args={[4.0, 2.2, 2.0]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </group>
   );
 }
