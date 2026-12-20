@@ -11,7 +11,10 @@ status, the exact next step and how to verify. Resume from that file alone.
 - [docs/ai/DESIGN_SYSTEM.md](docs/ai/DESIGN_SYSTEM.md) — tokens, typography, motion, components, 3D conventions (source of truth for UI)
 - [docs/ai/PLAN.md](docs/ai/PLAN.md) — concepts, dependency list, phase checklist (normal mode paused after slice 2; immersive mode in progress)
 - [docs/ai/DECISIONS.md](docs/ai/DECISIONS.md) — decision log
-- [docs/ai/IMMERSIVE_PLAN.md](docs/ai/IMMERSIVE_PLAN.md) — immersive `/immersive` mode: world, stations, camera, HUD, a11y, perf, slices A–G
+- [docs/ai/IMMERSIVE_PLAN.md](docs/ai/IMMERSIVE_PLAN.md) — immersive `/immersive` mode v1/v2: world, stations, camera, HUD, a11y, perf, slices A–G
+- [docs/ai/IMMERSIVE_V3_PLAN.md](docs/ai/IMMERSIVE_V3_PLAN.md) — immersive v3 plan: touchable world, characters, props, interaction registry
+- [docs/ai/INTERACTION_MAP.md](docs/ai/INTERACTION_MAP.md) — interaction registry spec for v3
+- [docs/ai/QA_CHECKLIST.md](docs/ai/QA_CHECKLIST.md) — manual QA steps for v3
 - [docs/ai/MODEL_MANIFEST.md](docs/ai/MODEL_MANIFEST.md) — wanted GLB models + procedural stand-ins
 - [docs/ai/CREDITS.md](docs/ai/CREDITS.md) — external asset register and license rules
 
@@ -19,9 +22,13 @@ status, the exact next step and how to verify. Resume from that file alone.
 
 - `redesign/3d-ui` — normal-mode restyle, paused after slice 2 (hero + 3D scene,
   accepted). Always push commits on this branch: `git push origin redesign/3d-ui`.
-- `feat/immersive-v2` — **current branch**, v2 of the immersive mode (from
-  `feat/immersive-mode`). All v2 work happens here. Push every commit:
-  `git push origin feat/immersive-v2`. Never touch `main`.
+- `feat/immersive-v2` — v2 of the immersive mode (from `feat/immersive-mode`).
+  Accepted. Push: `git push origin feat/immersive-v2`. Never touch `main`.
+- `feat/immersive-v3` — **current branch**, v3 of the immersive mode (from
+  `feat/immersive-v2`). All v3 work happens here. Push every commit:
+  `git push origin feat/immersive-v3`. Never touch `main`.
+  Plan: `docs/ai/IMMERSIVE_V3_PLAN.md`. Interaction map:
+  `docs/ai/INTERACTION_MAP.md`.
 - `feat/immersive-mode` — v1 of the immersive mode (accepted, slices A–G).
 - Push after every commit (user rule, D17 / D24), on both working branches.
 - Never commit to, push to, force-push or merge into `main` or another branch.

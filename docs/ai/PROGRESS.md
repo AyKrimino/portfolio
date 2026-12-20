@@ -1037,3 +1037,25 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
 - Verified `/immersive` in the browser (dock opens via deep link, no console
   errors); lint/typecheck/build pass; `/` 13.3 kB / 144 kB; `/immersive`
   962 B / 108 kB.
+
+## Immersive v3 (in progress)
+
+Branch: `feat/immersive-v3` (from `feat/immersive-v2`). Never touch `main`.
+
+### Phase 0 — Audit and plan (docs only)
+
+- Created branch `feat/immersive-v3`.
+- Wrote `docs/ai/IMMERSIVE_V3_PLAN.md` (audit, interaction design, character/prop
+  plan, budgets, slice plan M–R, QA plan).
+- Wrote `docs/ai/INTERACTION_MAP.md` (registry spec, content entity mapping,
+  coverage check rules).
+- Wrote `docs/ai/QA_CHECKLIST.md` (manual QA steps with expected results).
+- Updated `docs/ai/CREDITS.md` (mascot design references, licenses to verify).
+- Updated `AGENTS.md` (branch, docs references).
+- Updated `PLAN.md` (v3 section).
+- Updated `DECISIONS.md` (v3 decisions).
+- **Status**: awaiting user approval before any feature code.
+
+### Next step
+
+Await user approval of the v3 plan. Then begin slice M (interaction foundation).

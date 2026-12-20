@@ -70,3 +70,16 @@ They are not downloaded yet and are not in the register above.
 If these are downloaded, convert to WebP where useful, self-host under
 `public/gophers/`, add basePath-aware paths, and move the rows into the
 register above with attribution in the in-app Credits panel.
+
+## Planned v3 mascots (not yet built, licenses to verify)
+
+| Asset | Type | Planned use | Author / source | URL | License | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Go gopher design | Design reference | Gopher component colors and shape | Renee French | https://go.dev/blog/gopher | CC BY 3.0 (to verify) | Procedural 3D stand-in; design credit only |
+| Tux (Linux penguin) | Design reference | Tux character, procedural | Larry Ewing | https://isc.tamu.edu/~lewing/linux/ | Credit requested (to verify) | Procedural 3D stand-in; design credit only |
+| Ferris the crab | Design reference | Ferris cameo, procedural | Karen Rustad Tolva | https://rustacean.net/ | CC0 (to verify) | Procedural 3D stand-in; design credit only |
+
+These are design references for procedural geometry, not downloaded files.
+Licenses are marked "to verify" because online verification was not performed
+in Phase 0. If verification fails, the designs will be adjusted to avoid
+trademark issues.

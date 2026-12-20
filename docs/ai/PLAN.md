@@ -207,3 +207,69 @@ Normal-mode slices (paused): `npm run lint`, `npm run typecheck`, `npm run build
 all pass → visual check at 375, 768, 1440 → visible text identical to baseline →
 update `PROGRESS.md` → commit → push `redesign/3d-ui` to origin → ≤ 5-line
 summary → wait for "continue".
+
+## Immersive v3 (`feat/immersive-v3`, in progress)
+
+Full plan: `IMMERSIVE_V3_PLAN.md`. Interaction map: `INTERACTION_MAP.md`.
+QA checklist: `QA_CHECKLIST.md`. Push every commit to `origin/feat/immersive-v3`.
+
+### Phase 0 — Audit and plan (done, awaiting approval)
+- [x] Audit of current immersive mode (coverage table of all objects/areas).
+- [x] `IMMERSIVE_V3_PLAN.md` (interaction design, character/prop plan, budgets,
+      slice plan M–R, QA plan).
+- [x] `INTERACTION_MAP.md` (registry spec, content entity mapping, coverage check).
+- [x] `QA_CHECKLIST.md` (manual QA steps with expected results).
+- [x] Updated `CREDITS.md`, `AGENTS.md`, `PROGRESS.md`, `DECISIONS.md`, `PLAN.md`.
+- [ ] User approval of the v3 plan.
+
+### Slice M — Interaction foundation
+- [ ] Interactable registry (`src/lib/immersive-interactables.ts`).
+- [ ] Gesture arbitration (tap vs drag, ~250 ms / ~8 px).
+- [ ] Hit proxies (min 44 px effective).
+- [ ] Hover + tap feedback (highlight, squash, particle burst).
+- [ ] Keyboard mirror list (DOM, visually hidden or compact panel).
+- [ ] Coachmark ("Tap objects to explore").
+- [ ] "Show interactive objects" button.
+- [ ] Idle shimmer on content objects.
+- [ ] Wire existing models (stations, projects, roles, education).
+
+### Slice N — Content wiring
+- [ ] Station zones (large invisible hit zones per station).
+- [ ] Object taps open correct description in dock/sheet.
+- [ ] Camera focus on tap.
+- [ ] Mobile: sheet opens in peek state.
+- [ ] Coverage check script passes.
+
+### Slice O — Prop library + world layout
+- [ ] Reusable prop library (trees, rocks, crates, cables, etc.).
+- [ ] Layout system (seeded Poisson-disc, vignettes).
+- [ ] First dressing pass on every station.
+- [ ] Decoration interaction (wobble, puff, pop).
+
+### Slice P — Characters
+- [ ] More gopher variants (builder, laptop, gamer, hacker, astronaut, chef,
+      DJ, firefighter, book, sleeping, waving).
+- [ ] Tux (Linux penguin, procedural).
+- [ ] Ferris (Rust crab, procedural).
+- [ ] Character behaviors (wander, sit, wave, look-at, react, carry packets).
+- [ ] Speech bubbles (~30 lines, no repeats back to back).
+- [ ] LOD and instancing per tier.
+
+### Slice Q — Playground toys, secrets, discoveries
+- [ ] Fling/kick toys (simple physics, pooled).
+- [ ] Hidden gophers, golden gopher.
+- [ ] Discoveries counter.
+- [ ] Secret discovery messages.
+
+### Slice R — Perf, a11y, mobile pass
+- [ ] QA checklist completion.
+- [ ] Credits panel updated (mascots).
+- [ ] Final perf report (draw calls, triangles per tier).
+- [ ] Final bundle report.
+- [ ] Update PROGRESS.md and DECISIONS.md.
+
+### Gate after every slice
+Same as v1/v2: lint, typecheck, build pass; screenshots at 375/768/1440;
+coverage check passes; content strings reachable; `/` bundle unchanged;
+report draw calls and triangles; update docs; commit and push; ≤ 5-line
+summary; wait for "continue".

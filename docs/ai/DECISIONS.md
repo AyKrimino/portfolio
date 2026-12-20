@@ -681,3 +681,68 @@ Short log: decision, alternatives, why.
 - **Scope**: no normal-mode changes; `/` bundle unchanged.
 - **Status**: slice H code complete; checks pass. Awaiting user review before
   slice I.
+
+## D29 — Immersive v3 branch and plan
+
+- **Decision**: create `feat/immersive-v3` from `feat/immersive-v2`. All v3 work
+  (touchable world, characters, props) happens on this branch. Never touch `main`.
+- **Push rule**: push every commit to `origin/feat/immersive-v3` (D24 applies).
+- **Plan**: `docs/ai/IMMERSIVE_V3_PLAN.md`. Interaction map:
+  `docs/ai/INTERACTION_MAP.md`. QA checklist: `docs/ai/QA_CHECKLIST.md`.
+- **Why**: v2 is accepted; v3 is a new iteration with a larger scope.
+
+## D30 — v3 content freeze (same as v1/v2)
+
+- **Decision**: same copy, links, data files, routes as v1/v2. New text may only
+  be UI microcopy and short character lines. Every new string must be listed in
+  DECISIONS.md. Microcopy must never make claims about the user.
+- **Allowed new strings**: coachmark "Tap objects to explore", "Show interactive
+  objects", "Interactive objects" (panel heading), ~30 speech bubble lines
+  (light dev humor), discovery messages (e.g. "You found a hidden gopher!"),
+  mode/tool labels if needed.
+- **Why**: content freeze from v1/v2 still applies.
+
+## D31 — Reuse v2 panel system, no second panel
+
+- **Decision**: keep the info dock / bottom sheet system from v2
+  (`StationPanel`, `StationActions`). v3 adds interaction on top; it does not
+  build a new panel system.
+- **Why**: user explicitly said to reuse them and not build a second one.
+
+## D32 — Character and mascot licenses (to verify)
+
+- **Decision**: Go gopher design by Renee French (CC BY 3.0), Tux by Larry Ewing,
+  Ferris by Karen Rustad Tolva (CC0). All marked "to verify" in CREDITS.md
+  because online verification was not performed in Phase 0.
+- **Why**: user asked to record as "to verify" if licenses cannot be confirmed.
+- **If verification fails**: adjust designs to avoid trademark issues.
+
+## D33 — Mascots are procedural, design references only
+
+- **Decision**: Tux, Ferris, and gopher variants are built as procedural geometry
+  in the same chunky toy style. No GLB files for mascots in v3. Design
+  references only (colors, shapes), not downloaded assets.
+- **Why**: procedural first policy (D22). No new dependencies or asset downloads.
+
+## D34 — Coverage check as a build gate
+
+- **Decision**: a script checks that every content entity has a touchable object
+  and every content-claiming object has a description source. Decoration may map
+  to no entity. The check runs as part of `npm run build` or as a separate
+  `npm run check:interactions`.
+- **Why**: user asked for a check that fails if coverage is incomplete.
+
+## D35 — Gesture arbitration spec
+
+- **Decision**: a tap is a short press with little movement (~250 ms, ~8 px).
+  Tour mode (default): drags scroll, taps interact. Explore mode: drags
+  move/look. When a tool is active: drags belong to the tool. Active tool is
+  visually obvious. Native scroll never breaks.
+- **Why**: user specified this behavior in section 3.
+
+## D36 — Speech bubble pool rules
+
+- **Decision**: ~30 lines of light dev humor. No repeats back to back (track
+  last index). No claims about the user. Decorative characters only (no content
+  description).
+- **Why**: user specified these rules in section 4.
