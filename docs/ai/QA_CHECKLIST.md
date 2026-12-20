@@ -162,11 +162,6 @@ Branch: `feat/immersive-v3`. Never touch `main`.
 - **Expected**: "Tap objects to explore" coachmark appears once. Dismissed state
   persists. Does not reappear on reload.
 
-### 9.2 Show interactive objects
-- **Steps**: Click "Show interactive objects" button.
-- **Expected**: All touchable objects pulse/highlight for ~3 seconds, then return
-  to normal.
-
 ### 9.3 Idle shimmer
 - **Steps**: Observe the scene at rest.
 - **Expected**: Important content objects have a subtle shimmer. Decoration does
@@ -176,13 +171,11 @@ Branch: `feat/immersive-v3`. Never touch `main`.
 
 ### 10.1 Hidden gopher
 - **Steps**: Find and tap a hidden gopher.
-- **Expected**: Sparkle/particle effect. Discovery counter increments. Message
-  appears (e.g. "You found a hidden gopher!").
+- **Expected**: Sparkle/particle effect. (Discovery counter removed; no message.)
 
 ### 10.2 Golden gopher
 - **Steps**: Find and tap the golden gopher.
-- **Expected**: Special effect. Discovery counter increments. Distinct from
-  regular hidden gopher.
+- **Expected**: Special effect. Distinct from regular hidden gopher. (No counter.)
 
 ### 10.3 No repeat discovery
 - **Steps**: Tap the same secret again.

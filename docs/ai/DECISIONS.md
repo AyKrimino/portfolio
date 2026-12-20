@@ -778,3 +778,10 @@ Short log: decision, alternatives, why.
   station, a kickable ToyCrate, a discoveries counter in the HUD, and a
   discovery message on secret find.
 - **Why**: slice Q scope (secrets, discoveries, toys).
+
+## D41 — Slice R perf, a11y, mobile pass
+
+- **Decision**: updated credits panel and CREDITS.md with procedural mascots;
+  removed discoveries counter and discovery message per user request; ran
+  lint, typecheck, build, interaction coverage checks.
+- **Why**: slice R scope (QA checklist, credits, final reports).

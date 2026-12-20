@@ -83,3 +83,11 @@ These are design references for procedural geometry, not downloaded files.
 Licenses are marked "to verify" because online verification was not performed
 in Phase 0. If verification fails, the designs will be adjusted to avoid
 trademark issues.
+
+## Procedural mascots
+
+| Asset | Type | Where used | Author / source | URL | License | Attribution required | Date added | Modifications |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Go gopher (procedural) | 3D mesh | Home station | Renee French (original character) | https://go.dev/blog/gopher | CC BY 3.0 (to verify) | yes | 2026-12 | Procedural stand-in |
+| Tux (procedural) | 3D mesh | Experience station | Larry Ewing (original character) | https://isc.tamu.edu/~lewing/linux/ | to verify | yes | 2026-12 | Procedural stand-in |
+| Ferris (procedural) | 3D mesh | Skills station | Karen Rustad Tolva (original character) | https://rustacean.net/ | CC0 (to verify) | no | 2026-12 | Procedural stand-in |

@@ -1114,3 +1114,11 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
 - Added kickable ToyCrate with basic physics.
 - Added discoveries counter and discovery message.
 - Checks: lint 0 errors (9 warnings), typecheck pass, build pass.
+
+## Done — immersive slice R (perf, a11y, mobile pass)
+
+- Updated credits panel and docs with procedural mascots.
+- Removed discoveries counter and discovery message.
+- Final checks: lint 0 errors (9 warnings), typecheck pass, build pass,
+  interaction coverage 77 interactables.
+- Bundle: / 13.3 kB / 144 kB; /immersive 964 B / 108 kB.

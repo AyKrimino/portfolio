@@ -80,18 +80,6 @@ export default function ImmersiveShell() {
   const [contextLost, setContextLost] = useState(false);
   const [panel, setPanel] = useState<PanelKind | null>(null);
   const [speech, setSpeech] = useState<string | null>(null);
-  const [discoveries, setDiscoveries] = useState(0);
-  const [discoveryMsg, setDiscoveryMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    const onDiscover = () => {
-      setDiscoveries((d) => d + 1);
-      setDiscoveryMsg("You found a hidden gopher!");
-      window.setTimeout(() => setDiscoveryMsg(null), 3000);
-    };
-    window.addEventListener("immersive:discover", onDiscover);
-    return () => window.removeEventListener("immersive:discover", onDiscover);
-  }, []);
   const [focusPanel, setFocusPanel] = useState(false);
   const [expandedRole, setExpandedRole] = useState<string | null>(
     EXPERIENCE[0].id,
@@ -718,14 +706,7 @@ export default function ImmersiveShell() {
           {speech}
         </div>
       )}
-      {discoveryMsg && (
-        <div className="fixed bottom-32 left-1/2 z-40 -translate-x-1/2 rounded-[4px] border border-border bg-background/90 px-4 py-2 text-sm text-foreground backdrop-blur-md">
-          {discoveryMsg}
-        </div>
-      )}
-      <div className="fixed top-20 right-3 z-40 rounded-[4px] border border-border bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md sm:right-6">
-        Discoveries: {discoveries}
-      </div>
+
 
       {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />
