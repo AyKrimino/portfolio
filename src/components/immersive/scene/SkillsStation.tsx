@@ -93,6 +93,7 @@ export default function SkillsStation({
     if (pending === 0) {
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.flipY = false;
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
       setAtlas(tex);
@@ -118,11 +119,12 @@ export default function SkillsStation({
         const dx = x + (CELL - dw) / 2;
         const dy = y + (CELL - dh) / 2;
         ctx.drawImage(img, dx, dy, dw, dh);
-        map[logo] = [x / width, y / height, CELL / width, CELL / height];
+        map[logo] = [x / width, (height - y - CELL) / height, CELL / width, CELL / height];
         pending--;
         if (pending === 0) {
           const tex = new THREE.CanvasTexture(canvas);
           tex.colorSpace = THREE.SRGBColorSpace;
+          tex.flipY = false;
           tex.generateMipmaps = false;
           tex.minFilter = THREE.LinearFilter;
           setAtlas(tex);
@@ -134,6 +136,7 @@ export default function SkillsStation({
         if (pending === 0) {
           const tex = new THREE.CanvasTexture(canvas);
           tex.colorSpace = THREE.SRGBColorSpace;
+          tex.flipY = false;
           tex.generateMipmaps = false;
           tex.minFilter = THREE.LinearFilter;
           setAtlas(tex);
@@ -184,8 +187,10 @@ export default function SkillsStation({
           // instance matrix translation = token center
           vec4 center = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
           vec4 mvCenter = modelViewMatrix * center;
+          // per-instance scale (uniform)
+          float scl = length(instanceMatrix[0].xyz);
           // billboard: offset in view space
-          mvCenter.xy += position.xy;
+          mvCenter.xy += position.xy * scl;
           gl_Position = projectionMatrix * mvCenter;
           vUv = uv * aAtlas.zw + aAtlas.xy;
         }
