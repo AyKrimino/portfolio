@@ -5,7 +5,18 @@
     "entityId": "home",
     "descriptionSource": "ImmersiveOutline hero section",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        3.0,
+        10.5
+      ],
+      "target": [
+        0,
+        2.0,
+        0
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -26,7 +37,18 @@
     "entityId": "home",
     "descriptionSource": "ImmersiveOutline hero section",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        3.0,
+        10.5
+      ],
+      "target": [
+        0,
+        2.0,
+        0
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -45,7 +67,18 @@
     "entityId": "about",
     "descriptionSource": "ABOUT_PARAGRAPHS",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        4.5,
+        -6.0
+      ],
+      "target": [
+        8,
+        2.0,
+        -16
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -66,7 +99,18 @@
     "entityId": "about",
     "descriptionSource": "about",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        4.5,
+        -6.0
+      ],
+      "target": [
+        8,
+        2.0,
+        -16
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -85,7 +129,18 @@
     "entityId": "experience",
     "descriptionSource": "EXPERIENCE_PARAGRAPHS",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -106,7 +161,18 @@
     "entityId": "experience",
     "descriptionSource": "experience",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -125,7 +191,18 @@
     "entityId": "education",
     "descriptionSource": "EDUCATION_PARAGRAPHS",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        7,
+        4.4,
+        -37.0
+      ],
+      "target": [
+        7,
+        2.0,
+        -48
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -146,7 +223,18 @@
     "entityId": "education",
     "descriptionSource": "education",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        7,
+        4.4,
+        -37.0
+      ],
+      "target": [
+        7,
+        2.0,
+        -48
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -165,7 +253,18 @@
     "entityId": "projects",
     "descriptionSource": "projects",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6.6,
+        4.2,
+        -55.6
+      ],
+      "target": [
+        -6.4,
+        1.8,
+        -66
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -186,7 +285,18 @@
     "entityId": "projects",
     "descriptionSource": "projects",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6.6,
+        4.2,
+        -55.6
+      ],
+      "target": [
+        -6.4,
+        1.8,
+        -66
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -205,7 +315,18 @@
     "entityId": "skills",
     "descriptionSource": "SKILLS",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -226,7 +347,18 @@
     "entityId": "skills",
     "descriptionSource": "skills",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -245,7 +377,18 @@
     "entityId": "resume",
     "descriptionSource": "resume.pdf",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6,
+        4.2,
+        -89.0
+      ],
+      "target": [
+        -6,
+        2.2,
+        -100
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -266,7 +409,18 @@
     "entityId": "resume",
     "descriptionSource": "resume",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6,
+        4.2,
+        -89.0
+      ],
+      "target": [
+        -6,
+        2.2,
+        -100
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -285,7 +439,18 @@
     "entityId": "contact",
     "descriptionSource": "LINK_ITEMS",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        4.0,
+        -108.0
+      ],
+      "target": [
+        0,
+        2.0,
+        -118
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -306,7 +471,18 @@
     "entityId": "contact",
     "descriptionSource": "contact",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        4.0,
+        -108.0
+      ],
+      "target": [
+        0,
+        2.0,
+        -118
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "ripple"
@@ -325,7 +501,18 @@
     "entityId": "posify",
     "descriptionSource": "projects[0]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -12.524000000000001,
+        3.9699999999999998,
+        -59.0
+      ],
+      "target": [
+        -11.200000000000001,
+        1.52,
+        -65.0
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -345,7 +532,18 @@
     "entityId": "sysact",
     "descriptionSource": "projects[1]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -9.508000000000001,
+        3.9699999999999998,
+        -59.0
+      ],
+      "target": [
+        -8.600000000000001,
+        1.52,
+        -65.0
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -365,7 +563,18 @@
     "entityId": "ayat-al-haqq",
     "descriptionSource": "projects[2]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6.492,
+        3.9699999999999998,
+        -59.0
+      ],
+      "target": [
+        -6.0,
+        1.52,
+        -65.0
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -385,7 +594,18 @@
     "entityId": "classroom-lms",
     "descriptionSource": "projects[3]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -3.4759999999999995,
+        3.9699999999999998,
+        -59.0
+      ],
+      "target": [
+        -3.3999999999999995,
+        1.52,
+        -65.0
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -405,7 +625,18 @@
     "entityId": "resume-generator",
     "descriptionSource": "projects[4]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -11.48,
+        3.9699999999999998,
+        -62.599999999999994
+      ],
+      "target": [
+        -10.3,
+        1.52,
+        -68.6
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -425,7 +656,18 @@
     "entityId": "classic-php-store",
     "descriptionSource": "projects[5]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -8.0,
+        3.9699999999999998,
+        -62.599999999999994
+      ],
+      "target": [
+        -7.3,
+        1.52,
+        -68.6
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -445,7 +687,18 @@
     "entityId": "donation-system",
     "descriptionSource": "projects[6]",
     "tapBehavior": "focus-camera",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -4.52,
+        3.9699999999999998,
+        -62.599999999999994
+      ],
+      "target": [
+        -4.3,
+        1.52,
+        -68.6
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst",
@@ -465,7 +718,18 @@
     "entityId": "asteroidea-freelance",
     "descriptionSource": "EXPERIENCE[0]",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -485,7 +749,18 @@
     "entityId": "asteroidea-internship",
     "descriptionSource": "EXPERIENCE[1]",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -505,7 +780,18 @@
     "entityId": "isi-masters-ssii",
     "descriptionSource": "EDUCATION[0]",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        7,
+        4.4,
+        -37.0
+      ],
+      "target": [
+        7,
+        2.0,
+        -48
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -525,7 +811,18 @@
     "entityId": "isi-bachelors",
     "descriptionSource": "EDUCATION[1]",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        7,
+        4.4,
+        -37.0
+      ],
+      "target": [
+        7,
+        2.0,
+        -48
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -545,7 +842,18 @@
     "entityId": "go",
     "descriptionSource": "SKILLS (item go)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -564,7 +872,18 @@
     "entityId": "python",
     "descriptionSource": "SKILLS (item python)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -583,7 +902,18 @@
     "entityId": "ts",
     "descriptionSource": "SKILLS (item ts)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -602,7 +932,18 @@
     "entityId": "html",
     "descriptionSource": "SKILLS (item html)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -621,7 +962,18 @@
     "entityId": "css",
     "descriptionSource": "SKILLS (item css)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -640,7 +992,18 @@
     "entityId": "php",
     "descriptionSource": "SKILLS (item php)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -659,7 +1022,18 @@
     "entityId": "java",
     "descriptionSource": "SKILLS (item java)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -678,7 +1052,18 @@
     "entityId": "rust",
     "descriptionSource": "SKILLS (item rust)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -697,7 +1082,18 @@
     "entityId": "c",
     "descriptionSource": "SKILLS (item c)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -716,7 +1112,18 @@
     "entityId": "react",
     "descriptionSource": "SKILLS (item react)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -735,7 +1142,18 @@
     "entityId": "next",
     "descriptionSource": "SKILLS (item next)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -754,7 +1172,18 @@
     "entityId": "django",
     "descriptionSource": "SKILLS (item django)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -773,7 +1202,18 @@
     "entityId": "drf",
     "descriptionSource": "SKILLS (item drf)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -792,7 +1232,18 @@
     "entityId": "gin",
     "descriptionSource": "SKILLS (item gin)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -811,7 +1262,18 @@
     "entityId": "nest",
     "descriptionSource": "SKILLS (item nest)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -830,7 +1292,18 @@
     "entityId": "tailwindcss",
     "descriptionSource": "SKILLS (item tailwindcss)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -849,7 +1322,18 @@
     "entityId": "zustand",
     "descriptionSource": "SKILLS (item zustand)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -868,7 +1352,18 @@
     "entityId": "sqlite",
     "descriptionSource": "SKILLS (item sqlite)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -887,7 +1382,18 @@
     "entityId": "mysql",
     "descriptionSource": "SKILLS (item mysql)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -906,7 +1412,18 @@
     "entityId": "postgres",
     "descriptionSource": "SKILLS (item postgres)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -925,7 +1442,18 @@
     "entityId": "redis",
     "descriptionSource": "SKILLS (item redis)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -944,7 +1472,18 @@
     "entityId": "nats",
     "descriptionSource": "SKILLS (item nats)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -963,7 +1502,18 @@
     "entityId": "rabbitmq",
     "descriptionSource": "SKILLS (item rabbitmq)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -982,7 +1532,18 @@
     "entityId": "git",
     "descriptionSource": "SKILLS (item git)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1001,7 +1562,18 @@
     "entityId": "github",
     "descriptionSource": "SKILLS (item github)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1020,7 +1592,18 @@
     "entityId": "gitlab",
     "descriptionSource": "SKILLS (item gitlab)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1039,7 +1622,18 @@
     "entityId": "docker",
     "descriptionSource": "SKILLS (item docker)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1058,7 +1652,18 @@
     "entityId": "dockercompose",
     "descriptionSource": "SKILLS (item dockercompose)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1077,7 +1682,18 @@
     "entityId": "githubactions",
     "descriptionSource": "SKILLS (item githubactions)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1096,7 +1712,18 @@
     "entityId": "linux",
     "descriptionSource": "SKILLS (item linux)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1115,7 +1742,18 @@
     "entityId": "vimneovim",
     "descriptionSource": "SKILLS (item vimneovim)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1134,7 +1772,18 @@
     "entityId": "vscode",
     "descriptionSource": "SKILLS (item vscode)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1153,7 +1802,18 @@
     "entityId": "zed",
     "descriptionSource": "SKILLS (item zed)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1172,7 +1832,18 @@
     "entityId": "nginx",
     "descriptionSource": "SKILLS (item nginx)",
     "tapBehavior": "filter-skill",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "highlight"
@@ -1191,7 +1862,18 @@
     "entityId": "resume",
     "descriptionSource": "resume.pdf",
     "tapBehavior": "open-panel",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6,
+        4.2,
+        -89.0
+      ],
+      "target": [
+        -6,
+        2.2,
+        -100
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -1211,7 +1893,18 @@
     "entityId": "email",
     "descriptionSource": "LINK_ITEMS (email)",
     "tapBehavior": "open-link",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        4.0,
+        -108.0
+      ],
+      "target": [
+        0,
+        2.0,
+        -118
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -1231,7 +1924,18 @@
     "entityId": "github",
     "descriptionSource": "LINK_ITEMS (github)",
     "tapBehavior": "open-link",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        4.0,
+        -108.0
+      ],
+      "target": [
+        0,
+        2.0,
+        -118
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -1251,7 +1955,18 @@
     "entityId": "linkedin",
     "descriptionSource": "LINK_ITEMS (linkedin)",
     "tapBehavior": "open-link",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        4.0,
+        -108.0
+      ],
+      "target": [
+        0,
+        2.0,
+        -118
+      ]
+    },
     "animation": "pulse",
     "feedback": [
       "particle-burst",
@@ -1271,7 +1986,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-and-bubble",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        3.0,
+        10.5
+      ],
+      "target": [
+        0,
+        2.0,
+        0
+      ]
+    },
     "animation": "squash",
     "feedback": [
       "speech-bubble",
@@ -1291,7 +2017,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-and-bubble",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        4.5,
+        -6.0
+      ],
+      "target": [
+        8,
+        2.0,
+        -16
+      ]
+    },
     "animation": "squash",
     "feedback": [
       "speech-bubble",
@@ -1311,7 +2048,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-and-bubble",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "squash",
     "feedback": [
       "speech-bubble",
@@ -1331,7 +2079,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-and-bubble",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "squash",
     "feedback": [
       "speech-bubble",
@@ -1351,7 +2110,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "discover-secret",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        3.0,
+        10.5
+      ],
+      "target": [
+        0,
+        2.0,
+        0
+      ]
+    },
     "animation": "pop",
     "feedback": [
       "sparkle",
@@ -1371,7 +2141,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "discover-secret",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6.6,
+        4.2,
+        -55.6
+      ],
+      "target": [
+        -6.4,
+        1.8,
+        -66
+      ]
+    },
     "animation": "pop",
     "feedback": [
       "sparkle",
@@ -1391,7 +2172,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        0,
+        3.0,
+        10.5
+      ],
+      "target": [
+        0,
+        2.0,
+        0
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"
@@ -1410,7 +2202,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        4.5,
+        -6.0
+      ],
+      "target": [
+        8,
+        2.0,
+        -16
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"
@@ -1429,7 +2232,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -7,
+        4.0,
+        -21.0
+      ],
+      "target": [
+        -7,
+        2.0,
+        -32
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"
@@ -1448,7 +2262,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        7,
+        4.4,
+        -37.0
+      ],
+      "target": [
+        7,
+        2.0,
+        -48
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"
@@ -1467,7 +2292,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        -6.6,
+        4.2,
+        -55.6
+      ],
+      "target": [
+        -6.4,
+        1.8,
+        -66
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"
@@ -1486,7 +2322,18 @@
     "entityId": null,
     "descriptionSource": null,
     "tapBehavior": "react-only",
-    "cameraFocus": null,
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
     "animation": "wobble",
     "feedback": [
       "particle-burst"

@@ -84,6 +84,10 @@ export default function ImmersiveShell() {
   );
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
+  const [focusShot, setFocusShot] = useState<{
+    position: [number, number, number];
+    target: [number, number, number];
+  } | null>(null);
   // Easter egg 3: tracks the last two typed keys for the "go" trigger.
   const keyBufferRef = useRef("");
 
@@ -164,6 +168,7 @@ export default function ImmersiveShell() {
   const handleSelectStation = useCallback(
     (index: number) => {
       setMenuOpen(false);
+      setFocusShot(null);
       scrollToStation(index);
     },
     [scrollToStation],
@@ -172,7 +177,10 @@ export default function ImmersiveShell() {
   const handleJumpToStation = useCallback(
     (stationId: string) => {
       const index = STATIONS.findIndex((item) => item.id === stationId);
-      if (index >= 0) scrollToStation(index);
+      if (index >= 0) {
+        setFocusShot(null);
+        scrollToStation(index);
+      }
     },
     [scrollToStation],
   );
@@ -300,6 +308,7 @@ export default function ImmersiveShell() {
     setPanel(null);
     setFocusPanel(false);
     setFocusedProject(null);
+    setFocusShot(null);
   }, [panel, focusedProject]);
 
   const openPanel = useCallback(
@@ -318,6 +327,8 @@ export default function ImmersiveShell() {
     (index: number) => {
       const actionId = projectActionId(index);
       setFocusedProject(index);
+      const entry = getInteractable(`project-${projects[index].slug}`);
+      if (entry?.cameraFocus) setFocusShot(entry.cameraFocus);
       if (panel === "projects") {
         restoreActionRef.current = actionId;
       } else {
@@ -347,26 +358,32 @@ export default function ImmersiveShell() {
       if (entry.entityType === "project" && entry.entityId) {
         const index = projects.findIndex((p) => p.slug === entry.entityId);
         if (index >= 0) handleSelectProject(index);
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       if (entry.entityType === "role" && entry.entityId) {
         openPanel("experience", entry.entityId, id);
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       if (entry.entityType === "skill") {
         openPanel("skills", undefined, "immersive-action-skills");
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       if (entry.entityType === "resume") {
         openPanel("resume", undefined, "immersive-action-resume");
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       if (entry.entityType === "contact") {
         openPanel("contact", undefined, "immersive-action-email");
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       if (entry.entityType === "education") {
         openPanel("education", undefined, "immersive-action-education");
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
         return;
       }
       const kind = PANEL_BY_STATION[entry.station];
@@ -376,8 +393,10 @@ export default function ImmersiveShell() {
           kind === "experience" ? EXPERIENCE[0].id : undefined,
           PANEL_ACTION_ID[kind],
         );
+        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
       } else {
         scrollToStation(entry.station);
+        setFocusShot(null);
       }
     },
     [handleSelectProject, openPanel, scrollToStation],
@@ -601,6 +620,7 @@ export default function ImmersiveShell() {
           reducedMotion={eligibility.reducedMotion}
           lowEnd={eligibility.lowEnd}
           focusProject={focusedProject}
+          focusShot={focusShot}
           showAllProjects={showAllProjects}
           highlightAll={false}
           onSelectProject={handleSelectProject}

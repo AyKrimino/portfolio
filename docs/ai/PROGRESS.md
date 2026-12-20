@@ -1070,3 +1070,18 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
 - A11y: `ImmersiveKeyboardMirror` (sr-only button list for all interactables).
 - UX: `ImmersiveCoachmark` one-time "Tap objects to explore".
 - Checks: lint 0 errors (11 warnings), typecheck pass, build pass; `/` 13.3 kB/144 kB, `/immersive` 964 B/108 kB.
+
+## Done — immersive slice N (content wiring)
+
+- Populated `cameraFocus` for all 77 registry entries (station camera shot per
+  station; diorama focus shot for the 7 projects).
+- Added generic `focusShot` state in `ImmersiveShell` and threaded it through
+  `ImmersiveScene`/`CameraRig`; camera now locks onto the tapped object while
+  its panel is open and releases on close or station change.
+- `handleInteract` sets `focusShot` for content entries; `handleSelectProject`
+  sets it for projects; close/station select clears it.
+- Added per-node invisible hit targets in `SkillsStation` so each of the 35
+  skill nodes is individually tappable (opens the Skills panel).
+- Station zones already open their station panel via `zone-station-*` entries.
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass;
+  `/immersive` 964 B / 108 kB; `check:interactions` passes (77 interactables).

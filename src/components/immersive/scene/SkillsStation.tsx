@@ -39,7 +39,7 @@ const HUBS: { id: string; label: string; pos: [number, number, number] }[] = [
 ];
 
 /** Build one instanced node per skill, positioned in a ring around its hub. */
-type Node = { p: [number, number, number]; s: number; tone: keyof ScenePalette };
+type Node = { p: [number, number, number]; s: number; tone: keyof ScenePalette; skillId: string };
 
 function buildNodes(): Node[] {
   const nodes: Node[] = [];
@@ -59,6 +59,7 @@ function buildNodes(): Node[] {
         ],
         s: LEVEL_SCALE[item.level] ?? 0.14,
         tone: LEVEL_TONE[item.level] ?? "paper",
+        skillId: item.id,
       });
     });
   }
@@ -157,6 +158,26 @@ export default function SkillsStation({
           <sphereGeometry args={[1, tier === "low" ? 8 : 12, tier === "low" ? 6 : 10]} />
           <meshStandardMaterial color="#ffffff" roughness={0.5} metalness={0.1} />
         </InstancedParts>
+        {/* Per-node hit targets */}
+        {NODES.map((node) => (
+          <mesh
+            key={node.skillId}
+            position={node.p}
+            onClick={(e) => {
+              e.stopPropagation();
+              onInteract?.(`skill-${node.skillId}`);
+            }}
+            onPointerOver={() => {
+              if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              if (typeof document !== "undefined") document.body.style.cursor = "";
+            }}
+          >
+            <sphereGeometry args={[node.s * 1.6, 8, 6]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+        ))}
       </group>
 
       {/* Connecting lines from each hub to its nodes (medium/high only) */}

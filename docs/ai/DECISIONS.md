@@ -746,3 +746,14 @@ Short log: decision, alternatives, why.
   last index). No claims about the user. Decorative characters only (no content
   description).
 - **Why**: user specified these rules in section 4.
+
+## D37 — Slice N content wiring
+
+- **Decision**: populate `cameraFocus` for every registry entry (station camera
+  shot for most; diorama focus shot for projects); add a generic `focusShot`
+  state in the shell that locks the camera while a panel is open and clears on
+  close/station change; add per-node hit targets in the Skills constellation so
+  each skill node is individually tappable; station zones already open their
+  station panel.
+- **Why**: slice N scope (content wiring, per-object camera focus, individual
+  skill node interaction).

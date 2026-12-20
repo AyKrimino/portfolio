@@ -38,10 +38,12 @@ type RigProps = {
   reduced: boolean;
   /** Focused diorama index on the Projects station, or null for the path. */
   focusProject: number | null;
+  /** Generic camera focus shot, or null for the path. */
+  focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
 };
 
 /** Damped scroll-driven camera along the Catmull-Rom path. */
-function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
+function CameraRig({ progressRef, reduced, focusProject, focusShot }: RigProps) {
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const position = useMemo(() => new THREE.Vector3(), []);
@@ -72,12 +74,18 @@ function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
       position.sub(target).multiplyScalar(pull).add(target);
     }
 
-    // Diorama focus shot: blend from the path camera to the diorama shot.
+    // Focus shot: blend from the path camera to the focused object shot.
+    let hasFocus = false;
     if (focusProject !== null) {
       dioramaFocus(focusProject, focusPos, focusTarget);
       lastFocus.current = focusProject;
+      hasFocus = true;
+    } else if (focusShot) {
+      focusPos.set(...focusShot.position);
+      focusTarget.set(...focusShot.target);
+      hasFocus = true;
     }
-    const focusGoal = focusProject !== null ? 1 : 0;
+    const focusGoal = hasFocus ? 1 : 0;
     if (reduced) {
       focusBlend.current = focusGoal;
     } else {
@@ -85,7 +93,7 @@ function CameraRig({ progressRef, reduced, focusProject }: RigProps) {
       focusBlend.current +=
         (focusGoal - focusBlend.current) * (1 - Math.exp(-5 * step));
     }
-    if (focusBlend.current > 0.0005 && lastFocus.current >= 0) {
+    if (focusBlend.current > 0.0005) {
       position.lerp(focusPos, focusBlend.current);
       target.lerp(focusTarget, focusBlend.current);
     }
@@ -120,19 +128,21 @@ function Redraw({
   progress,
   palette,
   focusProject,
+  focusShot,
   showAllProjects,
 }: {
   reduced: boolean;
   progress: number;
   palette: ScenePalette;
   focusProject: number | null;
+  focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
   showAllProjects: boolean;
 }) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     if (reduced) invalidate();
-  }, [reduced, progress, palette, focusProject, showAllProjects, invalidate]);
+  }, [reduced, progress, palette, focusProject, focusShot, showAllProjects, invalidate]);
 
   return null;
 }
@@ -160,6 +170,7 @@ function SceneContents({
   progressRef,
   progress,
   focusProject,
+  focusShot,
   showAllProjects,
   highlightAll,
   onSelectProject,
@@ -172,6 +183,7 @@ function SceneContents({
   progressRef: RefObject<number>;
   progress: number;
   focusProject: number | null;
+  focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
   showAllProjects: boolean;
   highlightAll: boolean;
   onSelectProject: (index: number) => void;
@@ -217,12 +229,14 @@ function SceneContents({
         progressRef={progressRef}
         reduced={reduced}
         focusProject={focusProject}
+        focusShot={focusShot}
       />
       <Redraw
         reduced={reduced}
         progress={progress}
         palette={palette}
         focusProject={focusProject}
+        focusShot={focusShot}
         showAllProjects={showAllProjects}
       />
       <ContextWatcher onContextLost={onContextLost} />
@@ -318,6 +332,8 @@ type Props = {
   lowEnd: boolean;
   /** Focused diorama on the Projects station (camera focus shot), or null. */
   focusProject: number | null;
+  /** Generic camera focus shot, or null. */
+  focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
   /** Show all projects: reveals the 3 non-featured dioramas. */
   showAllProjects: boolean;
   /** Pulse all interactive objects for 3s when true. */
@@ -341,6 +357,7 @@ export default function ImmersiveScene({
   reducedMotion,
   lowEnd,
   focusProject,
+  focusShot,
   showAllProjects,
   highlightAll,
   onSelectProject,
@@ -414,6 +431,7 @@ export default function ImmersiveScene({
           progressRef={progressRef}
           progress={progress}
           focusProject={focusProject}
+          focusShot={focusShot}
           showAllProjects={showAllProjects}
           highlightAll={highlightAll}
           onSelectProject={onSelectProject}
