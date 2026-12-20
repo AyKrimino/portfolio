@@ -272,9 +272,8 @@ export default function ImmersiveShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [panel, creditsOpen, menuOpen]);
 
-  // Slice I: scrolling or moving never opens content on its own. The dock
-  // stays collapsed until the user explicitly opens it; only the heading is
-  // available on arrival. Content opens through the tap-to-read actions.
+  // Content opens only through the tap-to-read actions; scrolling or moving
+  // never opens it on its own. Only the heading is available on arrival.
   useEffect(() => {
     setPanel(null);
     setFocusPanel(false);

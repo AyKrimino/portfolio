@@ -340,9 +340,17 @@ export default function ImmersiveScene({
   }, []);
 
   // Read theme colors from CSS variables; refresh on theme change.
+  // Defer one frame so next-themes has applied the `.dark` class to <html>
+  // before we read the scoped `.immersive` variables (otherwise the read
+  // captures the previous theme's values).
   useEffect(() => {
     if (!tier) return;
-    setPalette(readPalette(resolvedTheme === "dark"));
+    let raf = 0;
+    raf = requestAnimationFrame(() => {
+      const next = readPalette(resolvedTheme === "dark");
+      setPalette(next);
+    });
+    return () => cancelAnimationFrame(raf);
   }, [tier, resolvedTheme]);
 
   if (!tier || !palette) return null;
