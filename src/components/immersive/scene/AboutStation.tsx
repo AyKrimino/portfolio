@@ -13,6 +13,7 @@ import {
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Crate, Mug, Rock, Tree } from "./props";
 
 const STATION_INDEX = 1;
 const DESK_TOP = ISLAND_TOP + 0.8;
@@ -255,6 +256,12 @@ export default function AboutStation({
       </group>
 
       {/* Station zone hit target (workbench) */}
+      {/* Dressing */}
+      <Rock position={[-2.4, ISLAND_TOP, 1.8]} palette={palette} tier={tier} />
+      <Crate position={[2.6, ISLAND_TOP + 0.25, -1.6]} palette={palette} tier={tier} />
+      <Tree position={[-1.6, ISLAND_TOP, -2.2]} palette={palette} tier={tier} />
+      <Mug position={[1.6, DESK_TOP + 0.15, -0.3]} palette={palette} tier={tier} />
+
       <mesh
         position={[0.4, ISLAND_TOP + 1.0, -0.5]}
         onClick={(e) => {

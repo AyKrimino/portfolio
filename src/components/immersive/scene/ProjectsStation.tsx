@@ -23,6 +23,7 @@ import {
   PROJECTS_STATION,
 } from "./projects-layout";
 import type { QualityTier } from "./quality";
+import { Antenna, Crate, Rock, Tree } from "./props";
 
 const STATION_INDEX = 4;
 const Y0 = DIORAMA_FLOOR_Y;
@@ -594,6 +595,12 @@ export default function ProjectsStation({
           toneMapped={false}
         />
       </instancedMesh>
+      {/* Dressing */}
+      <Rock position={[-4.5, 0.55, 3.5]} palette={palette} tier={tier} />
+      <Crate position={[4, 0.8, -3]} palette={palette} tier={tier} />
+      <Tree position={[-5, 0.55, -2]} palette={palette} tier={tier} />
+      <Antenna position={[5, 0.55, 2]} palette={palette} tier={tier} />
+
       {/* Station zone hit target (empty floor) */}
       <mesh
         position={[0, 0.05, 0]}

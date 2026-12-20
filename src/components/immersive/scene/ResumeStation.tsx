@@ -12,6 +12,7 @@ import {
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Crate, Rock, Signpost } from "./props";
 
 const STATION_INDEX = 6;
 const SHEET_COUNT = 6;
@@ -159,6 +160,11 @@ export default function ResumeStation({
         <boxGeometry args={[2.6, 3.0, 1.8]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
+      {/* Dressing */}
+      <Rock position={[-2, ISLAND_TOP, 1.6]} palette={palette} tier={tier} />
+      <Crate position={[2, ISLAND_TOP + 0.25, -1.4]} palette={palette} tier={tier} />
+      <Signpost position={[0, ISLAND_TOP, 2.2]} palette={palette} tier={tier} />
+
       {/* Station zone hit target */}
       <mesh
         position={[0, 1.5, 0]}

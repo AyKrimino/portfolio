@@ -1092,3 +1092,11 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
   scrolling between stations works while a panel is open. Project taps still
   focus the camera until the station changes or the panel closes.
 - Station change effect now also clears focusShot.
+
+## Done — immersive slice O (prop library + dressing)
+
+- Added reusable procedural prop library in `props.tsx`.
+- Dressed all 8 stations with a small set of props (rocks, crates, trees,
+  clouds, mugs, antennas, flowers, signposts).
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass;
+  `/immersive` 964 B / 108 kB.

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import Gopher from "./Gopher";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Cloud, Crate, Flower, Rock, Tree } from "./props";
 
 const ISLAND_TOP = 0.55;
 const ARCH_Z = -1.1;
@@ -295,6 +296,13 @@ export default function HomeStation({ palette, tier, reduced, shadow, onInteract
           onClick={handleGopherClick}
         />
       </group>
+
+      {/* Dressing */}
+      <Rock position={[-2.5, ISLAND_TOP, 1.5]} palette={palette} tier={tier} />
+      <Crate position={[2.8, ISLAND_TOP + 0.25, -1.2]} palette={palette} tier={tier} />
+      <Tree position={[-1.8, ISLAND_TOP, -2.0]} palette={palette} tier={tier} />
+      <Flower position={[1.2, ISLAND_TOP, 2.0]} palette={palette} tier={tier} />
+      <Cloud position={[0, 4, -6]} palette={palette} tier={tier} />
     </group>
   );
 }

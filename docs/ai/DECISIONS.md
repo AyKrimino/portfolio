@@ -757,3 +757,10 @@ Short log: decision, alternatives, why.
   station panel.
 - **Why**: slice N scope (content wiring, per-object camera focus, individual
   skill node interaction).
+
+## D38 — Slice O prop library and dressing
+
+- **Decision**: added `src/components/immersive/scene/props.tsx` with reusable
+  procedural props (Rock, Crate, Tree, Cloud, Mug, RubberDuck, Lamp, Antenna,
+  Flower, Signpost) and a first dressing pass on all 8 stations.
+- **Why**: slice O scope (prop library + world layout first pass).

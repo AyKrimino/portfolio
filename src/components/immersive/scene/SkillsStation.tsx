@@ -13,6 +13,7 @@ import {
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Crate, Rock, Tree } from "./props";
 
 const STATION_INDEX = 5;
 
@@ -229,6 +230,11 @@ export default function SkillsStation({
           })}
         </group>
       )}
+      {/* Dressing */}
+      <Rock position={[-3, ISLAND_TOP, 3]} palette={palette} tier={tier} />
+      <Crate position={[3, ISLAND_TOP + 0.25, -3]} palette={palette} tier={tier} />
+      <Tree position={[-3, ISLAND_TOP, -3]} palette={palette} tier={tier} />
+
       {/* Station zone hit target */}
       <mesh
         position={[0, ISLAND_TOP + 1.5, 0]}

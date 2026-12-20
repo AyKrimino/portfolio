@@ -13,6 +13,7 @@ import {
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Antenna, Crate, Rock } from "./props";
 
 const STATION_INDEX = 2;
 const STATION_P = STATION_INDEX / (STATION_COUNT - 1);
@@ -239,6 +240,11 @@ export default function ExperienceStation({
           />
         </mesh>
       )}
+      {/* Dressing */}
+      <Rock position={[-2.6, ISLAND_TOP, 1.6]} palette={palette} tier={tier} />
+      <Crate position={[2.4, ISLAND_TOP + 0.25, -1.4]} palette={palette} tier={tier} />
+      <Antenna position={[0, ISLAND_TOP, 2.4]} palette={palette} tier={tier} />
+
       {/* Station zone hit target */}
       <mesh
         position={[0, 1.5, 0]}

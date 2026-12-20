@@ -12,6 +12,7 @@ import {
 } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { Flower, Rock, Tree } from "./props";
 
 const STATION_INDEX = 3;
 const DESK_TOP = ISLAND_TOP + 0.8;
@@ -218,6 +219,11 @@ export default function EducationStation({
         <boxGeometry args={[1.2, 0.6, 0.9]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
+      {/* Dressing */}
+      <Rock position={[-2.2, ISLAND_TOP, 1.6]} palette={palette} tier={tier} />
+      <Tree position={[2.4, ISLAND_TOP, -1.6]} palette={palette} tier={tier} />
+      <Flower position={[1.8, ISLAND_TOP, 1.8]} palette={palette} tier={tier} />
+
       {/* Station zone hit target */}
       <mesh
         position={[0, 1.5, -0.5]}
