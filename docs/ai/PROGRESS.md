@@ -1085,3 +1085,10 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
 - Station zones already open their station panel via `zone-station-*` entries.
 - Checks: lint 0 errors (9 warnings), typecheck pass, build pass;
   `/immersive` 964 B / 108 kB; `check:interactions` passes (77 interactables).
+
+## Fix — scrolling while a panel is open
+
+- Non-project interactables no longer lock the camera (focusShot cleared), so
+  scrolling between stations works while a panel is open. Project taps still
+  focus the camera until the station changes or the panel closes.
+- Station change effect now also clears focusShot.

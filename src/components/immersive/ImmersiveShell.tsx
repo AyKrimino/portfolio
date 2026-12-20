@@ -289,6 +289,7 @@ export default function ImmersiveShell() {
     setPanel(null);
     setFocusPanel(false);
     setFocusedProject(null);
+    setFocusShot(null);
     if (PANEL_BY_STATION[station] === "experience") {
       setExpandedRole(EXPERIENCE[0].id);
     }
@@ -363,27 +364,27 @@ export default function ImmersiveShell() {
       }
       if (entry.entityType === "role" && entry.entityId) {
         openPanel("experience", entry.entityId, id);
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
         return;
       }
       if (entry.entityType === "skill") {
         openPanel("skills", undefined, "immersive-action-skills");
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
         return;
       }
       if (entry.entityType === "resume") {
         openPanel("resume", undefined, "immersive-action-resume");
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
         return;
       }
       if (entry.entityType === "contact") {
         openPanel("contact", undefined, "immersive-action-email");
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
         return;
       }
       if (entry.entityType === "education") {
         openPanel("education", undefined, "immersive-action-education");
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
         return;
       }
       const kind = PANEL_BY_STATION[entry.station];
@@ -393,7 +394,7 @@ export default function ImmersiveShell() {
           kind === "experience" ? EXPERIENCE[0].id : undefined,
           PANEL_ACTION_ID[kind],
         );
-        if (entry.cameraFocus) setFocusShot(entry.cameraFocus);
+        setFocusShot(null);
       } else {
         scrollToStation(entry.station);
         setFocusShot(null);
