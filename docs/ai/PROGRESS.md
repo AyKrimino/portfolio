@@ -1199,3 +1199,20 @@ feat/immersive-v4`). Never push `main`.
 - Checks: typecheck, lint (0 errors), build pass; `/` 13.3 kB / 144 kB and
   `/immersive` 963 B / 108 kB unchanged; dev server renders Home station with
   no console errors.
+
+## Done — immersive v4 motion system slice (D42)
+
+- Gesture change: orbit rotation now uses Ctrl+left-drag instead of right/alt-drag.
+  Removed right-button/alt handling; left button with Ctrl held rotates azimuth+polar.
+- Motion tokens: new `src/components/immersive/scene/motion.ts` (MOTION durations,
+  EASE curves, SPRING params, dampFactor, springStep, springStep3, popInScale,
+  idlePhase). Documented in DESIGN_SYSTEM.md v4 motion section.
+- Camera: damping upgraded to critically damped spring (omega 10, zeta 1) with
+  velocity state for target/distance/azimuth/polar; shortest-path azimuth.
+- UI: StationPanel entry transitions now use `--ease-spring` (spring overshoot)
+  at 280 ms; added `--ease-spring` CSS variable.
+- Entrance pop-in: `StationIsland` animates scale 0→1 with overshoot on mount
+  (reduced-motion: instant, scale 1).
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass; `/` 13.3 kB /
+  144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged); dev server
+  renders `/immersive` (200) with no console errors.

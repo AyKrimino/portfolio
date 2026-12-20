@@ -153,6 +153,34 @@ variables). Base CSS has a global `prefers-reduced-motion: reduce` rule that
 sets animation/transition durations to 0.01 ms and `scroll-behavior: auto`.
 Later slices add JS reduced-motion checks (`useReducedMotion`).
 
+### v4 motion tokens (immersive, D42)
+
+3D motion uses frame-rate-independent damping or critically damped springs
+(see `src/components/immersive/scene/motion.ts`). No per-frame increments;
+reuse vectors. Pause when hidden/offscreen; respect `prefers-reduced-motion`.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `MOTION.instant` | 0.09 s | color/opacity hovers |
+| `MOTION.fast` | 0.15 s | buttons, chips, focus |
+| `MOTION.base` | 0.24 s | panels, nav background, tilt response |
+| `MOTION.slow` | 0.42 s | section reveals |
+| `MOTION.scene` | 0.80 s | camera/theme transitions in 3D |
+| `MOTION.flyTo` | 1.20 s | fly-to station/object |
+| `EASE.standard` | cubic-bezier(0.22, 0.61, 0.24, 1) | hovers, toggles |
+| `EASE.out` | cubic-bezier(0.16, 1, 0.3, 1) | entrances, reveals |
+| `EASE.in` | cubic-bezier(0.4, 0, 1, 1) | exits |
+| `EASE.spring` | cubic-bezier(0.34, 1.56, 0.64, 1) | overshoot pop-ins |
+| `SPRING.camera` | omega 10, zeta 1 | camera pan/zoom (critically damped) |
+| `SPRING.ui` | omega 12, zeta 0.9 | dock/sheet transitions |
+| `SPRING.object` | omega 18, zeta 0.85 | hover/press micro-interactions |
+| `SPRING.idle` | omega 2, zeta 0.6 | idle bob/sway |
+
+Entrance pop-ins scale 0 → 1 with ~0.12 overshoot (`popInScale`).
+Idle loops use per-object phase offsets (`idlePhase`) so they read as alive.
+Wind sway applies to trees/clouds (when present). Reduced motion: instant
+moves, no inertia, no swoops, no idle loops.
+
 ## 7. Component patterns
 
 Implemented in slice 1:

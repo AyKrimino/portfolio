@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
+import { popInScale } from "./motion";
 
 export type Vec3 = [number, number, number];
 
@@ -75,7 +77,7 @@ type IslandProps = {
   detail?: boolean;
 };
 
-/** Floating station island: cylinder body, rim torus and optional inner ring. */
+/** Floating station island: cylinder body, rim torus and optional inner ring. Pops in on mount. */
 export function StationIsland({
   palette,
   tier,
@@ -85,9 +87,28 @@ export function StationIsland({
 }: IslandProps) {
   const radial = tier === "low" ? 24 : 40;
   const ringSegments = tier === "low" ? 40 : 64;
+  const groupRef = useRef<THREE.Group>(null);
+  const startRef = useRef<number | null>(null);
+  const reducedRef = useRef(
+    typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useFrame((state) => {
+    const g = groupRef.current;
+    if (!g) return;
+    if (reducedRef.current) {
+      g.scale.setScalar(1);
+      return;
+    }
+    if (startRef.current === null) startRef.current = state.clock.elapsedTime;
+    const t = Math.min(1, (state.clock.elapsedTime - startRef.current) / 0.5);
+    const s = popInScale(t);
+    g.scale.setScalar(s);
+  });
 
   return (
-    <group>
+    <group ref={groupRef}>
       <mesh receiveShadow={shadow}>
         <cylinderGeometry args={[radius, radius * 0.7, 1.1, radial, 1]} />
         <meshStandardMaterial
