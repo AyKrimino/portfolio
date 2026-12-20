@@ -7,6 +7,7 @@ import Gopher from "./Gopher";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
 import { Cloud, Crate, Flower, Rock, Tree } from "./props";
+import ToyCrate from "./ToyCrate";
 
 const ISLAND_TOP = 0.55;
 const ARCH_Z = -1.1;
@@ -274,6 +275,22 @@ export default function HomeStation({ palette, tier, reduced, shadow, onInteract
         <boxGeometry args={[7, 2, 7]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
+
+      {/* Hidden gopher secret */}
+      <group position={[-2.8, ISLAND_TOP + 0.02, -1.8]} scale={0.4} onClick={(e) => { e.stopPropagation(); onInteract?.("secret-gopher-hidden-1"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Gopher reducedMotion={reduced} />
+      </group>
+
+      {/* Golden gopher secret */}
+      <group position={[2.6, ISLAND_TOP + 0.02, -1.6]} scale={0.45} onClick={(e) => { e.stopPropagation(); onInteract?.("secret-golden-gopher"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <mesh>
+          <sphereGeometry args={[0.3, 12, 10]} />
+          <meshStandardMaterial color="#fbbf24" roughness={0.4} metalness={0.6} />
+        </mesh>
+      </group>
+
+      {/* Toy crate */}
+      <ToyCrate position={[0, ISLAND_TOP + 0.25, 2.2]} />
 
       {/* Gopher mascot */}
       <group

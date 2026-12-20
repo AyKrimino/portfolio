@@ -771,3 +771,10 @@ Short log: decision, alternatives, why.
   and Skills stations; decoration taps now show a short speech bubble from a
   30-line pool (no repeats back to back).
 - **Why**: slice P scope (characters, speech bubbles).
+
+## D40 — Slice Q secrets and toys
+
+- **Decision**: added hidden gopher and golden gopher secrets on the Home
+  station, a kickable ToyCrate, a discoveries counter in the HUD, and a
+  discovery message on secret find.
+- **Why**: slice Q scope (secrets, discoveries, toys).

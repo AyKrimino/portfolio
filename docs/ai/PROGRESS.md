@@ -1107,3 +1107,10 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
 - Wired Tux to Experience station and Ferris to Skills station.
 - Decoration taps now show a speech bubble from `speech-pool.ts`.
 - Checks: lint 0 errors (9 warnings), typecheck pass, build pass.
+
+## Done — immersive slice Q (secrets, discoveries, toys)
+
+- Added hidden gopher and golden gopher secrets on Home station.
+- Added kickable ToyCrate with basic physics.
+- Added discoveries counter and discovery message.
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass.
