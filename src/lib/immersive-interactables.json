@@ -2407,5 +2407,81 @@
     "station": 5,
     "label": "Decoration 5",
     "keyboardOrder": 78
+  },
+  {
+    "id": "skill-planet-languages",
+    "entityType": "skill",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "Languages planet",
+    "keyboardOrder": 79
+  },
+  {
+    "id": "skill-planet-frameworks",
+    "entityType": "skill",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "Frameworks planet",
+    "keyboardOrder": 80
+  },
+  {
+    "id": "skill-planet-databases",
+    "entityType": "skill",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "Databases planet",
+    "keyboardOrder": 81
+  },
+  {
+    "id": "skill-planet-tools",
+    "entityType": "skill",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "open-panel",
+    "cameraFocus": null,
+    "animation": "pulse",
+    "feedback": [
+      "highlight"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "Tools planet",
+    "keyboardOrder": 82
   }
 ]

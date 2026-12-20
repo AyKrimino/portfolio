@@ -1222,3 +1222,17 @@ feat/immersive-v4`). Never push `main`.
 - Reverted camera damping from critically damped spring (velocity state) back to
   frame-rate-independent exponential damping (rate 10) to avoid drag lag/coasting.
   Spring helpers remain in motion.ts for other uses. No overshoot; proven feel.
+
+## Done — immersive v4 skills solar system slice (D41)
+
+- Replaced empty-balls skills station with solar system: 4 planets (Languages,
+  Frameworks & Libraries, Databases & Message Brokers, Tools) with distinct
+  colors and rings; orbiting skill tokens (0.45 planes) carrying existing
+  logos via TextureLoader (withBasePath), billboarding, equal token size, data
+  order (neutral, no level-based sizing/coloring).
+- Planets and tokens tappable (planet -> opens Skills panel; token -> opens
+  Skills panel). Registered 4 planet interactables (skill-planet-*).
+- Removed level-based sizing/coloring; tokens uniform. Mascots and dressing kept.
+- Checks: lint 0 errors (11 warnings), typecheck pass, build pass;
+  `/` 13.3 kB / 144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged);
+  check:interactions passes (83 interactables, 34 skills).
