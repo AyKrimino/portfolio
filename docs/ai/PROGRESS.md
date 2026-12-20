@@ -990,3 +990,11 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   commit (this file); slice D commits: Projects station + panel (code) and
   its docs/screenshots commit (this file), both pushed to
   `origin/feat/immersive-mode`.
+
+## Immersive mode v2 (branch `feat/immersive-v2`)
+
+- Branch created from `feat/immersive-mode` @ `cc0bed4` and pushed.
+- Phase 0 (audit + plan) complete: `docs/ai/IMMERSIVE_V2_PLAN.md` written.
+  Audit screenshots: `docs/ai/screenshots/v2-audit/`.
+  Awaiting user approval before Slice H.
+- Normal mode untouched. `/` bundle unchanged.

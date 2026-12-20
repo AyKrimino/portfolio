@@ -1,8 +1,9 @@
 # Plan
 
-Branches: `redesign/3d-ui` (normal-mode restyle; base `main` @ `a1c8bfa`) and
-`feat/immersive-mode` (current; immersive 3D mode, from `redesign/3d-ui` @
-`3a7359b`). Never commit, push or merge to `main`.
+Branches: `redesign/3d-ui` (normal-mode restyle; base `main` @ `a1c8bfa`),
+`feat/immersive-mode` (v1 immersive mode, slices A–G accepted), and
+`feat/immersive-v2` (current; immersive mode v2, from `feat/immersive-mode`).
+Never commit, push or merge to `main`.
 Status: `[x]` done, `[~]` in progress, `[ ]` todo, `[paused]` paused.
 History: slice 1 `870fc1d`, slice 2 `72ee4cd`.
 

@@ -19,8 +19,10 @@ status, the exact next step and how to verify. Resume from that file alone.
 
 - `redesign/3d-ui` — normal-mode restyle, paused after slice 2 (hero + 3D scene,
   accepted). Always push commits on this branch: `git push origin redesign/3d-ui`.
-- `feat/immersive-mode` — **current branch**, opt-in 3D mode on `/immersive`.
-  Always push commits on this branch too: `git push origin feat/immersive-mode`.
+- `feat/immersive-v2` — **current branch**, v2 of the immersive mode (from
+  `feat/immersive-mode`). All v2 work happens here. Push every commit:
+  `git push origin feat/immersive-v2`. Never touch `main`.
+- `feat/immersive-mode` — v1 of the immersive mode (accepted, slices A–G).
 - Push after every commit (user rule, D17 / D24), on both working branches.
 - Never commit to, push to, force-push or merge into `main` or another branch.
 

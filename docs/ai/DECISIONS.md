@@ -644,3 +644,20 @@ Short log: decision, alternatives, why.
   payload 0 B.
 - **Chrome**: no new visible strings (D21 unchanged).
 - **Why**: closes the immersive slice list (A-G). All gates pass.
+
+## D32 — Immersive mode v2 branch and Phase 0
+
+- **Decision**: create `feat/immersive-v2` from `feat/immersive-mode` @ `cc0bed4`.
+  All v2 work happens on this branch. Push every commit to
+  `origin/feat/immersive-v2`. Never touch `main`. v1 (`feat/immersive-mode`)
+  stays available for comparison.
+- **Phase 0**: audit + plan only, no feature code. Findings and plan in
+  `docs/ai/IMMERSIVE_V2_PLAN.md`. Audit screenshots in
+  `docs/ai/screenshots/v2-audit/`.
+- **New allowed dependency**: `zustand` (small, for interaction state) if needed.
+  No other dependency without approval. No physics engine. No CDN.
+- **Microcopy**: only the short UI strings listed in `IMMERSIVE_V2_PLAN.md` §7.
+  None make claims about the user.
+- **QA**: untestable items (375/768, reduced motion, no-WebGL, keyboard-only)
+  go into `docs/ai/QA_CHECKLIST.md` as concrete manual steps.
+- **Status**: awaiting user approval before Slice H.
