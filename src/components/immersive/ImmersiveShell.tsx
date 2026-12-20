@@ -84,14 +84,6 @@ export default function ImmersiveShell() {
   );
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
-  const [highlightAll, setHighlightAll] = useState(false);
-  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleShowInteractables = useCallback(() => {
-    setHighlightAll(true);
-    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
-    highlightTimerRef.current = setTimeout(() => setHighlightAll(false), 3000);
-  }, []);
   // Easter egg 3: tracks the last two typed keys for the "go" trigger.
   const keyBufferRef = useRef("");
 
@@ -610,7 +602,7 @@ export default function ImmersiveShell() {
           lowEnd={eligibility.lowEnd}
           focusProject={focusedProject}
           showAllProjects={showAllProjects}
-          highlightAll={highlightAll}
+          highlightAll={false}
           onSelectProject={handleSelectProject}
           onInteract={handleInteract}
           onContextLost={handleContextLost}
@@ -682,13 +674,6 @@ export default function ImmersiveShell() {
       <StationActions actions={actions} />
       <ImmersiveKeyboardMirror onInteract={handleInteract} />
       <ImmersiveCoachmark />
-      <button
-        type="button"
-        onClick={handleShowInteractables}
-        className="fixed right-3 bottom-[calc(7.75rem+env(safe-area-inset-bottom))] z-30 inline-flex h-11 items-center justify-center rounded-[4px] border border-border bg-background/85 px-3 text-sm font-medium text-foreground backdrop-blur-md transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent cursor-pointer sm:right-6 sm:bottom-44 lg:bottom-28"
-      >
-        Show interactive objects
-      </button>
 
       {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />
