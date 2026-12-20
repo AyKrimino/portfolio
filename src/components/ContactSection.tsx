@@ -1,6 +1,9 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 
-const LINK_ITEMS = [
+export const CONTACT_INTRO =
+  "Let's connect. Whether you have a question, a project idea, or just want to say hi — my inbox is always open.";
+
+export const LINK_ITEMS = [
   {
     id: "gmail",
     url: "mailto:ayoub.krimi14@gmail.com",
@@ -31,14 +34,14 @@ const ContactSection = () => {
   return (
     <section
       id="contact-section"
-      className="min-h-screen px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-20 flex flex-col justify-center"
+      className="min-h-screen w-full max-w-3xl mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
       <h2 className="text-3xl font-bold text-center mb-4 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
         Contact
       </h2>
 
       <p className="text-center text-muted-foreground mb-10 max-w-md mx-auto">
-        Let&apos;s connect. Whether you have a question, a project idea, or just want to say hi — my inbox is always open.
+        {CONTACT_INTRO}
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto w-full">

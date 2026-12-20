@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "./ui/sheet";
 import { Menu } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import ModeToggle from "./ModeToggle";
 
 const NAV_ITEMS = [
   { id: "hero-section", label: "Home" },
@@ -36,6 +37,7 @@ export default function StickyNav() {
     });
 
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -45,43 +47,51 @@ export default function StickyNav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <nav
           className={`
-            flex items-center justify-between
-            backdrop-blur-xl
-            rounded-b-2xl border-b px-6 py-2
-            transition-all duration-300
+            flex h-[52px] md:h-14 items-center justify-between
+            border-b transition-colors duration-[var(--duration-base)] ease-standard
             ${scrolled
-              ? "bg-background/80 shadow-lg border-border/50"
-              : "bg-background/20 border-transparent"
+              ? "bg-background/85 border-border backdrop-blur-md"
+              : "bg-transparent border-transparent"
             }
           `}
         >
           <div className="hidden md:flex flex-1" />
 
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden md:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
+              <li key={item.id} className="h-14">
                 <a
                   href={`#${item.id}`}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors ${active === item.id
+                  className={`relative flex h-full items-center px-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard lg:px-3 ${
+                    active === item.id
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                    }`}
+                  }`}
                   aria-current={active === item.id ? "true" : undefined}
                 >
                   {item.label}
                   {active === item.id && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-0.5 bg-primary rounded-full" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-2 bottom-0 h-0.5 bg-signal"
+                    />
                   )}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="hidden md:flex flex-1 justify-end">
+          <div className="hidden md:flex flex-1 items-center justify-end gap-1">
+            <span className="lg:hidden">
+              <ModeToggle mode="normal" compact />
+            </span>
+            <span className="hidden lg:inline-flex">
+              <ModeToggle mode="normal" />
+            </span>
             <ThemeToggle />
           </div>
 
@@ -89,32 +99,49 @@ export default function StickyNav() {
             <Sheet>
               <SheetTrigger asChild>
                 <button
+                  type="button"
                   aria-label="Open navigation"
-                  className="p-2 rounded-md hover:bg-muted transition-colors cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent cursor-pointer"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64">
-                <div className="flex flex-col gap-1 mt-12">
+              <SheetContent
+                side="left"
+                className="w-64 border-r border-border bg-background"
+              >
+                <div className="mt-12 flex flex-col gap-1">
                   {NAV_ITEMS.map((item) => (
                     <SheetClose key={item.id} asChild>
                       <a
                         href={`#${item.id}`}
-                        className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${active === item.id
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                          }`}
+                        className={`relative flex items-center rounded-[4px] px-3 py-2.5 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard ${
+                          active === item.id
+                            ? "bg-accent text-foreground"
+                            : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                        }`}
                         aria-current={active === item.id ? "true" : undefined}
                       >
+                        {active === item.id && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-2 left-0 w-0.5 bg-signal"
+                          />
+                        )}
                         {item.label}
                       </a>
                     </SheetClose>
                   ))}
+                  <div className="mt-4 border-t border-border pt-4">
+                    <ModeToggle mode="normal" />
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
-            <ThemeToggle />
+            <div className="flex items-center gap-1">
+              <ModeToggle mode="normal" compact />
+              <ThemeToggle />
+            </div>
           </div>
         </nav>
       </div>
