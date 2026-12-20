@@ -69,13 +69,16 @@ function OpenWorldCamera({
   const desiredTarget = useRef(new THREE.Vector3(...HOME_TARGET));
   const distance = useRef(22);
   const desiredDistance = useRef(22);
+  const azimuth = useRef(0);
+  const desiredAzimuth = useRef(0);
+  const polar = useRef(0.8);
   const velocity = useRef(new THREE.Vector2());
   const dragging = useRef(false);
   const dragStart = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const moved = useRef(false);
   const lastStation = useRef(-1);
   const flyProgress = useRef(1);
-  const flyFrom = useRef({ pos: new THREE.Vector3(), tgt: new THREE.Vector3(), dist: 22 });
+  const flyFrom = useRef({ pos: new THREE.Vector3(), tgt: new THREE.Vector3(), dist: 22, az: 0 });
   const flyToRef = useRef(flyTo);
   const prevFlyTo = useRef(flyTo);
 
@@ -88,10 +91,15 @@ function OpenWorldCamera({
       flyFrom.current.pos.copy(camera.position);
       flyFrom.current.tgt.copy(target.current);
       flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
       desiredTarget.current.set(...flyTo.target);
       desiredDistance.current = Math.hypot(
         flyTo.position[0] - flyTo.target[0],
         flyTo.position[1] - flyTo.target[1],
+        flyTo.position[2] - flyTo.target[2],
+      );
+      desiredAzimuth.current = Math.atan2(
+        flyTo.position[0] - flyTo.target[0],
         flyTo.position[2] - flyTo.target[2],
       );
       flyProgress.current = 0;
@@ -109,65 +117,95 @@ function OpenWorldCamera({
       flyFrom.current.pos.copy(camera.position);
       flyFrom.current.tgt.copy(target.current);
       flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
       desiredTarget.current.copy(ft);
       desiredDistance.current = fp.distanceTo(ft);
+      desiredAzimuth.current = Math.atan2(fp.x - ft.x, fp.z - ft.z);
       flyProgress.current = 0;
     } else if (focusShot) {
       flyFrom.current.pos.copy(camera.position);
       flyFrom.current.tgt.copy(target.current);
       flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
       desiredTarget.current.set(...focusShot.target);
       const fp = new THREE.Vector3(...focusShot.position);
       desiredDistance.current = fp.distanceTo(desiredTarget.current);
+      desiredAzimuth.current = Math.atan2(fp.x - desiredTarget.current.x, fp.z - desiredTarget.current.z);
       flyProgress.current = 0;
     }
   }, [focusProject, focusShot, camera]);
 
-  // Pointer handlers for pan.
+  // Pointer handlers: left drag pans; right/alt drag rotates (360).
   useEffect(() => {
     const canvas = gl.domElement;
+    const rotating = { current: false };
+    const startAz = { current: 0 };
+    const startX = { current: 0 };
     const onDown = (e: PointerEvent) => {
-      // Only pan on primary button / touch.
-      if (e.button !== 0 && e.pointerType !== "touch") return;
+      if (e.pointerType !== "touch" && e.button !== 0 && e.button !== 2) return;
       dragging.current = true;
       moved.current = false;
-      dragStart.current = { x: e.clientX, y: e.clientY, tx: desiredTarget.current.x, ty: desiredTarget.current.z };
-      velocity.current.set(0, 0);
+      rotating.current = e.button === 2 || e.altKey;
+      if (rotating.current) {
+        startAz.current = desiredAzimuth.current;
+        startX.current = e.clientX;
+        velocity.current.set(0, 0);
+      } else {
+        dragStart.current = { x: e.clientX, y: e.clientY, tx: desiredTarget.current.x, ty: desiredTarget.current.z };
+        velocity.current.set(0, 0);
+      }
       canvas.setPointerCapture?.(e.pointerId);
-      canvas.style.cursor = "grabbing";
+      canvas.style.cursor = rotating.current ? "ew-resize" : "grabbing";
+      if (e.button === 2) e.preventDefault();
     };
     const onMove = (e: PointerEvent) => {
       if (!dragging.current) return;
       const dx = e.clientX - dragStart.current.x;
       const dy = e.clientY - dragStart.current.y;
-      if (Math.hypot(dx, dy) > 6) moved.current = true;
-      // Convert pixels to world units.
-      const fov = (camera as THREE.PerspectiveCamera).fov * (Math.PI / 180);
-      const scale = (2 * Math.tan(fov / 2) * distance.current) / Math.max(1, size.height);
-      const panX = -dx * scale;
-      const panZ = dy * scale;
-      desiredTarget.current.x = dragStart.current.tx + panX;
-      desiredTarget.current.z = dragStart.current.ty + panZ;
-      // velocity for momentum
-      velocity.current.set(panX - (desiredTarget.current.x - dragStart.current.tx - panX + panX), 0);
+      if (!rotating.current) {
+        if (Math.hypot(dx, dy) > 6) moved.current = true;
+        // Convert pixels to world units.
+        const fov = (camera as THREE.PerspectiveCamera).fov * (Math.PI / 180);
+        const scale = (2 * Math.tan(fov / 2) * distance.current) / Math.max(1, size.height);
+        // camera basis on ground
+        const rightX = Math.cos(azimuth.current);
+        const rightZ = -Math.sin(azimuth.current);
+        const fwdX = -Math.sin(azimuth.current);
+        const fwdZ = -Math.cos(azimuth.current);
+        // vertical reversed (natural): drag down moves view down
+        const panX = -dx * scale * rightX + dy * scale * fwdX;
+        const panZ = -dx * scale * rightZ + dy * scale * fwdZ;
+        const prevX = desiredTarget.current.x;
+        const prevZ = desiredTarget.current.z;
+        desiredTarget.current.x = dragStart.current.tx + panX;
+        desiredTarget.current.z = dragStart.current.ty + panZ;
+        velocity.current.x = (desiredTarget.current.x - prevX) * 4;
+        velocity.current.y = (desiredTarget.current.z - prevZ) * 4;
+      } else {
+        moved.current = true;
+        const rdx = e.clientX - startX.current;
+        desiredAzimuth.current = startAz.current - rdx * 0.005;
+      }
     };
     const onUp = (e: PointerEvent) => {
       if (!dragging.current) return;
       dragging.current = false;
       canvas.releasePointerCapture?.(e.pointerId);
       canvas.style.cursor = "grab";
-      // momentum: keep velocity approximated by last delta; decay in frame loop
     };
+    const onContext = (e: MouseEvent) => e.preventDefault();
     canvas.addEventListener("pointerdown", onDown);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerup", onUp);
     canvas.addEventListener("pointercancel", onUp);
+    canvas.addEventListener("contextmenu", onContext);
     canvas.style.cursor = "grab";
     return () => {
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onUp);
+      canvas.removeEventListener("contextmenu", onContext);
     };
   }, [gl, camera, size]);
 
@@ -188,26 +226,42 @@ function OpenWorldCamera({
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const step = 4;
+      const rightX = Math.cos(azimuth.current);
+      const rightZ = -Math.sin(azimuth.current);
+      const fwdX = -Math.sin(azimuth.current);
+      const fwdZ = -Math.cos(azimuth.current);
       switch (e.key) {
         case "ArrowLeft":
         case "a":
         case "A":
-          desiredTarget.current.x -= step;
+          desiredTarget.current.x -= step * rightX;
+          desiredTarget.current.z -= step * rightZ;
           break;
         case "ArrowRight":
         case "d":
         case "D":
-          desiredTarget.current.x += step;
+          desiredTarget.current.x += step * rightX;
+          desiredTarget.current.z += step * rightZ;
           break;
         case "ArrowUp":
         case "w":
         case "W":
-          desiredTarget.current.z -= step;
+          desiredTarget.current.x += step * fwdX;
+          desiredTarget.current.z += step * fwdZ;
           break;
         case "ArrowDown":
         case "s":
         case "S":
-          desiredTarget.current.z += step;
+          desiredTarget.current.x -= step * fwdX;
+          desiredTarget.current.z -= step * fwdZ;
+          break;
+        case "q":
+        case "Q":
+          desiredAzimuth.current += 0.15;
+          break;
+        case "e":
+        case "E":
+          desiredAzimuth.current -= 0.15;
           break;
         case "+":
         case "=":
@@ -224,6 +278,7 @@ function OpenWorldCamera({
             FIT_ALL_CAMERA.position[1] - FIT_ALL_CAMERA.target[1],
             FIT_ALL_CAMERA.position[2] - FIT_ALL_CAMERA.target[2],
           );
+          desiredAzimuth.current = 0;
           break;
         default:
           return;
@@ -248,17 +303,20 @@ function OpenWorldCamera({
       const dist = THREE.MathUtils.lerp(flyFrom.current.dist, desiredDistance.current, e) + arc * 6;
       target.current.lerpVectors(flyFrom.current.tgt, desiredTarget.current, e);
       distance.current = dist;
+      azimuth.current = THREE.MathUtils.lerp(flyFrom.current.az, desiredAzimuth.current, e);
     } else {
-      // Damped pan/zoom.
+      // Damped pan/zoom/rotation.
       if (reduced) {
         target.current.copy(desiredTarget.current);
         distance.current = desiredDistance.current;
+        azimuth.current = desiredAzimuth.current;
       } else {
         const damp = 1 - Math.exp(-8 * step);
         target.current.x += (desiredTarget.current.x - target.current.x) * damp;
         target.current.y += (desiredTarget.current.y - target.current.y) * damp;
         target.current.z += (desiredTarget.current.z - target.current.z) * damp;
         distance.current += (desiredDistance.current - distance.current) * damp;
+        azimuth.current += (desiredAzimuth.current - azimuth.current) * damp;
         // Momentum decay on release
         if (!dragging.current) {
           desiredTarget.current.x += velocity.current.x * step;
@@ -280,10 +338,12 @@ function OpenWorldCamera({
       desiredTarget.current.z *= 1 - pull * 0.05;
     }
 
-    // Camera position from target + distance (angled view).
-    const camX = target.current.x;
-    const camY = target.current.y + distance.current * 0.7;
-    const camZ = target.current.z + distance.current * 0.7;
+    // Camera position from target + distance + azimuth (360 orbit).
+    const sinP = Math.sin(polar.current);
+    const cosP = Math.cos(polar.current);
+    const camX = target.current.x + distance.current * Math.sin(azimuth.current) * sinP;
+    const camY = target.current.y + distance.current * cosP;
+    const camZ = target.current.z + distance.current * Math.cos(azimuth.current) * sinP;
     camera.position.set(camX, camY, camZ);
     camera.lookAt(target.current);
 
