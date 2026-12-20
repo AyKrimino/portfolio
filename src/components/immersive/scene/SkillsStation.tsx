@@ -14,7 +14,9 @@ import {
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
 import { Crate, Rock, Tree } from "./props";
-import Ferris from "./Ferris";
+import Duck from "./Duck";
+import Robot from "./Robot";
+import Beetle from "./Beetle";
 
 const STATION_INDEX = 5;
 
@@ -231,9 +233,17 @@ export default function SkillsStation({
           })}
         </group>
       )}
-      {/* Ferris mascot */}
-      <group position={[3, ISLAND_TOP, 3]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-ferris-skills"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
-        <Ferris reducedMotion={reduced} />
+      {/* Duck mascot */}
+      <group position={[1, ISLAND_TOP, 3]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-duck-skills"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Duck reducedMotion={reduced} />
+      </group>
+      {/* Robot mascot */}
+      <group position={[3, ISLAND_TOP, 3]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-robot-skills"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Robot reducedMotion={reduced} />
+      </group>
+      {/* Beetle mascot */}
+      <group position={[5, ISLAND_TOP, 3]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-beetle-skills"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Beetle reducedMotion={reduced} />
       </group>
 
       {/* Dressing */}

@@ -785,3 +785,27 @@ Short log: decision, alternatives, why.
   removed discoveries counter and discovery message per user request; ran
   lint, typecheck, build, interaction coverage checks.
 - **Why**: slice R scope (QA checklist, credits, final reports).
+
+## D42 — Replace Ferris with original characters; credits verified
+
+- **Decision**: remove the Ferris crab character (design by Karen Rustad Tolva)
+  everywhere and replace it with three original procedural characters: a rubber
+  debugging duck, a small packet-courier robot, and a cartoon bug beetle. All
+  three live at the Skills station (registry ids `char-duck-skills`,
+  `char-robot-skills`, `char-beetle-skills`), reuse the shared 30-line speech
+  pool (no new speech lines), and keep the same toy style and behaviors
+  (wandering, tap squash, speech bubble). `Ferris.tsx` deleted; `Duck.tsx`,
+  `Robot.tsx`, `Beetle.tsx` added. INTERACTION_MAP.md updated.
+- **Credits**: verified and updated. Go gopher: Renee French, CC BY 3.0,
+  source https://go.dev/blog/gopher. Tux: Larry Ewing using The GIMP; primary
+  source https://isc.tamu.edu/~lewing/linux/index.html returns 404, so the
+  working mirror https://github.com/garrett/Tux is used (confirms the same
+  credit). No other external design is used; everything else is original
+  procedural work. Removed all "to verify" markers. Credit links tested:
+  go.dev/blog/gopher 200, github.com/garrett/Tux 200,
+  creativecommons.org/licenses/by/3.0 200; isc.tamu.edu/~lewing/linux/index.html
+  404 (reported, not replaced with a guess).
+- **Note**: the Go gopher page states the images are CC BY 4.0; the entry
+  keeps the user-specified CC BY 3.0 text. Flagged for user decision.
+- **Credits panel**: short friendly one line per entry with a Source link.
+- **Why**: user requested the mascot replacement and verified credit entries.

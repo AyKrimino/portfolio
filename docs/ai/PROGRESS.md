@@ -1122,3 +1122,15 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
 - Final checks: lint 0 errors (9 warnings), typecheck pass, build pass,
   interaction coverage 77 interactables.
 - Bundle: / 13.3 kB / 144 kB; /immersive 964 B / 108 kB.
+
+## Done — credits and mascot update
+
+- Replaced Ferris crab with three original characters: rubber debugging duck,
+  packet-courier robot, cartoon bug beetle (`Duck.tsx`, `Robot.tsx`, `Beetle.tsx`;
+  `Ferris.tsx` removed). All at Skills station; registry ids
+  `char-duck-skills`, `char-robot-skills`, `char-beetle-skills`. Reuse shared
+  speech pool; no new speech lines.
+- Credits verified: Go gopher (Renee French, CC BY 3.0) and Tux (Larry Ewing,
+  The GIMP). Tux primary source 404; working mirror used. No other external
+  design. Credits panel now short one-line entries with a Source link.
+- Removed all "to verify" markers from CREDITS.md and credits.ts.

@@ -66,21 +66,23 @@ export default function ImmersiveCreditsDialog({
         </div>
 
         {CREDITS.length > 0 && (
-          <ul className="mt-4 space-y-3 text-sm">
-            {CREDITS.map((entry) => (
-              <li key={entry.asset}>
-                <p className="font-medium text-foreground">{entry.asset}</p>
-                <p className="text-muted-foreground">
-                  {entry.author} · {entry.license}
-                </p>
-                <a
-                  href={entry.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all text-signal-ink underline underline-offset-2"
-                >
-                  {entry.url}
-                </a>
+          <ul className="mt-4 space-y-2 text-sm">
+            {CREDITS.map((entry, index) => (
+              <li key={index} className="text-foreground">
+                {entry.text}
+                {entry.url && (
+                  <>
+                    {" "}
+                    <a
+                      href={entry.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-all text-signal-ink underline underline-offset-2"
+                    >
+                      Source
+                    </a>
+                  </>
+                )}
               </li>
             ))}
           </ul>

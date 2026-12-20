@@ -71,13 +71,12 @@ If these are downloaded, convert to WebP where useful, self-host under
 `public/gophers/`, add basePath-aware paths, and move the rows into the
 register above with attribution in the in-app Credits panel.
 
-## Planned v3 mascots (not yet built, licenses to verify)
+## Planned v3 mascots (not yet built, licenses verified)
 
 | Asset | Type | Planned use | Author / source | URL | License | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| Go gopher design | Design reference | Gopher component colors and shape | Renee French | https://go.dev/blog/gopher | CC BY 3.0 (to verify) | Procedural 3D stand-in; design credit only |
-| Tux (Linux penguin) | Design reference | Tux character, procedural | Larry Ewing | https://isc.tamu.edu/~lewing/linux/ | Credit requested (to verify) | Procedural 3D stand-in; design credit only |
-| Ferris the crab | Design reference | Ferris cameo, procedural | Karen Rustad Tolva | https://rustacean.net/ | CC0 (to verify) | Procedural 3D stand-in; design credit only |
+| Go gopher design | Design reference | Gopher component colors and shape | Renee French | https://go.dev/blog/gopher | CC BY 3.0 | Procedural 3D stand-in; design credit only |
+| Tux (Linux penguin) | Design reference | Tux character, procedural | Larry Ewing | https://github.com/garrett/Tux | Credit requested (attribution) | Procedural 3D stand-in; design credit only |
 
 These are design references for procedural geometry, not downloaded files.
 Licenses are marked "to verify" because online verification was not performed
@@ -88,6 +87,7 @@ trademark issues.
 
 | Asset | Type | Where used | Author / source | URL | License | Attribution required | Date added | Modifications |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Go gopher (procedural) | 3D mesh | Home station | Renee French (original character) | https://go.dev/blog/gopher | CC BY 3.0 (to verify) | yes | 2026-12 | Procedural stand-in |
-| Tux (procedural) | 3D mesh | Experience station | Larry Ewing (original character) | https://isc.tamu.edu/~lewing/linux/ | to verify | yes | 2026-12 | Procedural stand-in |
-| Ferris (procedural) | 3D mesh | Skills station | Karen Rustad Tolva (original character) | https://rustacean.net/ | CC0 (to verify) | no | 2026-12 | Procedural stand-in |
+| Go gopher (procedural) | 3D mesh | Home station | Renee French (original character) | https://go.dev/blog/gopher | CC BY 3.0 | yes | 2026-12 | Procedural stand-in; original rendering of that design |
+| Tux (procedural) | 3D mesh | Experience station | Larry Ewing (original character) | https://github.com/garrett/Tux | Credit requested (attribution) | yes | 2026-12 | Procedural stand-in; original rendering of that character |
+
+No other external design is used. Everything else (props, the duck, robot, beetle, world) is original procedural work and needs no credit.

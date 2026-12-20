@@ -2074,7 +2074,7 @@
     "keyboardOrder": 67
   },
   {
-    "id": "char-ferris-skills",
+    "id": "char-duck-skills",
     "entityType": "decoration",
     "entityId": null,
     "descriptionSource": null,
@@ -2101,8 +2101,70 @@
       "size": "medium"
     },
     "station": 5,
-    "label": "char-ferris-skills",
+    "label": "char-duck-skills",
     "keyboardOrder": 68
+  },
+  {
+    "id": "char-robot-skills",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "char-robot-skills",
+    "keyboardOrder": 69
+  },
+  {
+    "id": "char-beetle-skills",
+    "entityType": "decoration",
+    "entityId": null,
+    "descriptionSource": null,
+    "tapBehavior": "react-and-bubble",
+    "cameraFocus": {
+      "position": [
+        8,
+        5.5,
+        -72.0
+      ],
+      "target": [
+        8,
+        3.0,
+        -84
+      ]
+    },
+    "animation": "squash",
+    "feedback": [
+      "speech-bubble",
+      "particle-burst"
+    ],
+    "hitProxy": {
+      "shape": "sphere",
+      "size": "medium"
+    },
+    "station": 5,
+    "label": "char-beetle-skills",
+    "keyboardOrder": 70
   },
   {
     "id": "secret-gopher-hidden-1",
@@ -2133,7 +2195,7 @@
     },
     "station": 0,
     "label": "Hidden gopher",
-    "keyboardOrder": 69
+    "keyboardOrder": 71
   },
   {
     "id": "secret-golden-gopher",
@@ -2164,7 +2226,7 @@
     },
     "station": 4,
     "label": "Golden gopher",
-    "keyboardOrder": 70
+    "keyboardOrder": 72
   },
   {
     "id": "prop-deco-0",
@@ -2194,7 +2256,7 @@
     },
     "station": 0,
     "label": "Decoration 0",
-    "keyboardOrder": 71
+    "keyboardOrder": 73
   },
   {
     "id": "prop-deco-1",
@@ -2224,7 +2286,7 @@
     },
     "station": 1,
     "label": "Decoration 1",
-    "keyboardOrder": 72
+    "keyboardOrder": 74
   },
   {
     "id": "prop-deco-2",
@@ -2254,7 +2316,7 @@
     },
     "station": 2,
     "label": "Decoration 2",
-    "keyboardOrder": 73
+    "keyboardOrder": 75
   },
   {
     "id": "prop-deco-3",
@@ -2284,7 +2346,7 @@
     },
     "station": 3,
     "label": "Decoration 3",
-    "keyboardOrder": 74
+    "keyboardOrder": 76
   },
   {
     "id": "prop-deco-4",
@@ -2314,7 +2376,7 @@
     },
     "station": 4,
     "label": "Decoration 4",
-    "keyboardOrder": 75
+    "keyboardOrder": 77
   },
   {
     "id": "prop-deco-5",
@@ -2344,6 +2406,6 @@
     },
     "station": 5,
     "label": "Decoration 5",
-    "keyboardOrder": 76
+    "keyboardOrder": 78
   }
 ]

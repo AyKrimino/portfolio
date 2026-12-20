@@ -105,7 +105,9 @@ Examples: `skill-go`, `skill-python`, `skill-react`, `skill-postgres`, etc.
 | `char-gopher-home` | decoration | null | null | react-and-bubble | 0 |
 | `char-gopher-about` | decoration | null | null | react-and-bubble | 1 |
 | `char-tux-experience` | decoration | null | null | react-and-bubble | 2 |
-| `char-ferris-skills` | decoration | null | null | react-and-bubble | 5 |
+| `char-duck-skills` | decoration | null | null | react-and-bubble | 5 |
+| `char-robot-skills` | decoration | null | null | react-and-bubble | 5 |
+| `char-beetle-skills` | decoration | null | null | react-and-bubble | 5 |
 | (more per station) | decoration | null | null | react-and-bubble | varies |
 
 ### Secrets (decoration, no content entity)
@@ -147,7 +149,7 @@ Every interactable has a corresponding entry in a visually hidden DOM list
 3. Station 2 (Experience): rack 1, rack 2, Tux, zone.
 4. Station 3 (Education): desk, books, zone.
 5. Station 4 (Projects): dioramas 0-6, zone.
-6. Station 5 (Skills): skill nodes 0-34, zone.
+6. Station 5 (Skills): skill nodes 0-34, duck, robot, beetle, zone.
 7. Station 6 (Resume): lectern, zone.
 8. Station 7 (Contact): email, github, linkedin beacons, zone.
 
