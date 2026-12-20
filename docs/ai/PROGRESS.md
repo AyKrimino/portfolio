@@ -998,3 +998,18 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   Audit screenshots: `docs/ai/screenshots/v2-audit/`.
   Awaiting user approval before Slice H.
 - Normal mode untouched. `/` bundle unchanged.
+
+## Done — immersive slice H (art direction tokens + Gopher component)
+
+- Added scoped Toy Diorama Daylight tokens under `.immersive` (light) and
+  `.dark .immersive` (night), including Go-blue family, warm accent, fog,
+  ground, and grid lines. Normal-mode tokens unchanged.
+- `ImmersiveShell` root now carries the `immersive` class so the tokens apply
+  only on `/immersive`.
+- `readPalette` now reads CSS variables from the `.immersive` root, so the
+  3D scene uses the new palette.
+- Added `src/components/immersive/scene/Gopher.tsx`: procedural Go gopher with
+  sampled colors, idle breathing, blink, squash on click, and pose props
+  (`idle`, `wave`, `jump`, `walk`, `sit`) plus accessory props.
+- Checks: lint pass (0 errors, 9 warnings), typecheck pass, build pass.
+  `/` bundle 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB.

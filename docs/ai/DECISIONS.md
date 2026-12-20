@@ -672,3 +672,12 @@ Short log: decision, alternatives, why.
   keep the procedural gopher and drop the PNGs.
 - **Status**: preview replaced; downloads recorded as planned in
   `docs/ai/CREDITS.md`. No runtime assets added yet.
+
+## D34 — Slice H tokens and Gopher component
+
+- **Decision**: implement Toy Diorama Daylight tokens scoped to `.immersive`
+  (light) and `.dark .immersive` (night), and add a procedural `Gopher`
+  component with idle breathing, blink, squash, and pose props.
+- **Scope**: no normal-mode changes; `/` bundle unchanged.
+- **Status**: slice H code complete; checks pass. Awaiting user review before
+  slice I.

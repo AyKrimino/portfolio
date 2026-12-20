@@ -44,7 +44,9 @@ export type ScenePalette = {
 
 /** Read the scene palette from the CSS custom properties of the active theme. */
 export function readPalette(isDark: boolean): ScenePalette {
-  const styles = getComputedStyle(document.documentElement);
+  const root =
+    document.querySelector<HTMLElement>(".immersive") ?? document.documentElement;
+  const styles = getComputedStyle(root);
   const read = (name: string) => styles.getPropertyValue(name);
   const sky = resolveCssColor(read("--background"), isDark ? "#0b0d0c" : "#f7f5ef");
   const signal = resolveCssColor(read("--signal"), isDark ? "#f0b45e" : "#d18f3f");

@@ -496,7 +496,7 @@ export default function ImmersiveShell() {
   }
 
   return (
-    <div className="relative isolate min-h-screen text-foreground">
+    <div className="immersive relative isolate min-h-screen text-foreground">
       <a
         href="#immersive-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[4px] focus:border focus:border-border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
