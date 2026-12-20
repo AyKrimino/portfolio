@@ -1134,3 +1134,23 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
   The GIMP). Tux primary source 404; working mirror used. No other external
   design. Credits panel now short one-line entries with a Source link.
 - Removed all "to verify" markers from CREDITS.md and credits.ts.
+
+## Immersive mode v4 — Phase 0 (audit + plan, awaiting approval)
+
+Branch `feat/immersive-v4` from `main` (merged v3). Plan: `IMMERSIVE_V4_PLAN.md`.
+
+- Phase 0 done: audit of current immersive mode + v4 plan written.
+- Audit findings:
+  - Scroll nav feels like a guided rail ride; no free pan/zoom/explore.
+  - Skills area: coloured spheres with no 3D labels ("empty balls"); level-based
+    sizing implies ranking (forbidden by new rule).
+  - Animation: light idle motion; camera uses damped progress not springs; no
+    secondary motion, wind sway, entrance pop-ins.
+  - Edges: flat fog horizon, no curvature, no cloud layers, no stars/planets,
+    empty space around the path.
+- Updated: `AGENTS.md`, `PLAN.md`, `DECISIONS.md`, `README.md`.
+- Housekeeping: no `bun.lock` present; `README.md` rewritten.
+- Next: await user approval of `IMMERSIVE_V4_PLAN.md` before slice S.
+
+Branch rule: push every commit on `feat/immersive-v4` (`git push origin
+feat/immersive-v4`). Never push `main`.

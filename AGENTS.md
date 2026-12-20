@@ -13,6 +13,7 @@ status, the exact next step and how to verify. Resume from that file alone.
 - [docs/ai/DECISIONS.md](docs/ai/DECISIONS.md) — decision log
 - [docs/ai/IMMERSIVE_PLAN.md](docs/ai/IMMERSIVE_PLAN.md) — immersive `/immersive` mode v1/v2: world, stations, camera, HUD, a11y, perf, slices A–G
 - [docs/ai/IMMERSIVE_V3_PLAN.md](docs/ai/IMMERSIVE_V3_PLAN.md) — immersive v3 plan: touchable world, characters, props, interaction registry
+- [docs/ai/IMMERSIVE_V4_PLAN.md](docs/ai/IMMERSIVE_V4_PLAN.md) — immersive v4 plan: open-world drag navigation, skills solar system, motion, curved earth and space
 - [docs/ai/INTERACTION_MAP.md](docs/ai/INTERACTION_MAP.md) — interaction registry spec for v3
 - [docs/ai/QA_CHECKLIST.md](docs/ai/QA_CHECKLIST.md) — manual QA steps for v3
 - [docs/ai/MODEL_MANIFEST.md](docs/ai/MODEL_MANIFEST.md) — wanted GLB models + procedural stand-ins
@@ -24,11 +25,13 @@ status, the exact next step and how to verify. Resume from that file alone.
   accepted). Always push commits on this branch: `git push origin redesign/3d-ui`.
 - `feat/immersive-v2` — v2 of the immersive mode (from `feat/immersive-mode`).
   Accepted. Push: `git push origin feat/immersive-v2`. Never touch `main`.
-- `feat/immersive-v3` — **current branch**, v3 of the immersive mode (from
-  `feat/immersive-v2`). All v3 work happens here. Push every commit:
-  `git push origin feat/immersive-v3`. Never touch `main`.
-  Plan: `docs/ai/IMMERSIVE_V3_PLAN.md`. Interaction map:
-  `docs/ai/INTERACTION_MAP.md`.
+- `feat/immersive-v3` — v3 of the immersive mode (from `feat/immersive-v2`).
+  Accepted (merged into `main`). Plan: `docs/ai/IMMERSIVE_V3_PLAN.md`.
+- `feat/immersive-v4` — **current branch**, v4 of the immersive mode (from
+  `main`). Open-world drag navigation, skills solar system, motion system,
+  curved earth and space look. Push every commit:
+  `git push origin feat/immersive-v4`. Never touch `main`.
+  Plan: `docs/ai/IMMERSIVE_V4_PLAN.md`.
 - `feat/immersive-mode` — v1 of the immersive mode (accepted, slices A–G).
 - Push after every commit (user rule, D17 / D24), on both working branches.
 - Never commit to, push to, force-push or merge into `main` or another branch.

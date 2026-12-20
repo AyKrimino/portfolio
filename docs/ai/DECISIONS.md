@@ -809,3 +809,124 @@ Short log: decision, alternatives, why.
   keeps the user-specified CC BY 3.0 text. Flagged for user decision.
 - **Credits panel**: short friendly one line per entry with a Source link.
 - **Why**: user requested the mascot replacement and verified credit entries.
+
+## D39 — Immersive v4 branch and Phase 0
+
+- **Decision**: create `feat/immersive-v4` from `main` (which contains the merged
+  immersive mode v3, credits and mascot update). All v4 work happens on this
+  branch. Push every commit to `origin/feat/immersive-v4`. Never touch `main`.
+- **Phase 0**: audit + plan only, no feature code. Findings and plan in
+  `docs/ai/IMMERSIVE_V4_PLAN.md`. Audit screenshot in
+  `docs/ai/screenshots/v4-audit/`.
+- **New allowed dependency**: none at Phase 0. Any new dependency needs approval
+  first (no physics engine, no CDN, no GSAP). `zustand` already approved if
+  needed.
+- **Microcopy**: only the short UI strings listed in `IMMERSIVE_V4_PLAN.md` §8
+  (Skip intro, Fit all/Home, Guided tour). No new speech lines; reuse the shared
+  30-line pool. No invented facts, including no invented skill levels or ratings.
+- **QA**: untestable items go into `docs/ai/QA_CHECKLIST.md` as concrete manual
+  steps.
+- **Status**: awaiting user approval before slice S.
+
+## D40 — v4 navigation model (open world, drag to move)
+
+- **Decision**: replace the scroll-driven camera rail with open-world drag
+  navigation. Canvas fills viewport (`100dvh`, safe-area, `overflow: hidden`,
+  `overscroll-behavior: none`, `touch-action: none` on canvas). Drag empty space
+  pans with momentum + frame-rate-independent damping. Zoom via wheel, pinch, +/-
+  keys (min/max, eased). Optional constrained rotation (polar angle 30..80 deg)
+  on desktop only. Soft elastic bounds; world edge handled visually.
+- **Semantic zoom**: zoomed out = whole archipelago with big landmarks; zoom in =
+  labels/details/props; closer = object interaction. LOD per zoom level.
+- **Tap object/station**: smooth fly-to (ease with slight arc: pull out then in)
+  + open description in dock. Double-tap/double-click zooms to object.
+- **Orientation aids**: minimap (tap to fly), fit-all/home button, compass-style
+  hint toward off-screen stations, cursor states (grab, grabbing, pointer).
+- **Guided tour**: optional button auto-flies through stations in order
+  (replaces scroll tour).
+- **Keyboard**: arrows/WASD pan, +/- zoom, Home fit all, Tab walks interactables
+  in station order. Reduced motion: no inertia, no swoops, short crossfades or
+  instant moves.
+- **Gesture arbitration**: drag empty = pan; drag draggable object = move it;
+  active tool owns drag; tap = short and nearly still. Page never zooms or
+  pull-to-refresh on mobile.
+- **Why**: user asked for an infinite-canvas feel in 3D, like Excalidraw.
+
+## D41 — v4 skills redesign (solar system, recommended)
+
+- **Decision**: replace the sphere constellation with a solar system. 4 planets
+  (one per category) at overview; zoom/tap a planet reveals its skills as
+  orbiting tokens carrying the existing logo from `public/` (same SVG/PNG, no
+  redraw). Name labels only on hover/focus/close zoom. Rasterize logos into a
+  texture atlas; render all tokens of a category (or all skills) with an
+  `InstancedMesh` (one or few draw calls). Billboard/camera-facing where it helps.
+- **Neutral**: no proficiency, no size-by-level, no ordering that implies
+  ranking. Equal token size; alphabetical or data order.
+- **Tap token**: highlight + small animation + name in dock. Tap planet: category
+  description from existing content; if no description, name + category only.
+- **Alternatives considered**: graph/constellation (cluttered on mobile, implies
+  hierarchy) and tech tree panel (accessible but less immersive). Recommendation:
+  solar system for 3D, tech tree panel as the a11y/keyboard mirror (DOM outline
+  already lists every skill by name).
+- **Why**: user sees empty-looking balls today; solar system gives clear
+  hierarchy, neutrality, and performance via instancing.
+
+## D42 — v4 motion system
+
+- **Decision**: define motion tokens in `DESIGN_SYSTEM.md`: easing curves, durations
+  (fast ~120 ms, base ~240 ms, slow ~480 ms), spring parameters. All camera, UI
+  and object motion uses frame-rate-independent damping or springs (no per-frame
+  increments). Camera: critically damped pan/zoom, momentum, eased fly-to with
+  slight arc, subtle parallax on desktop. Objects: staggered entrance pop-ins
+  (scale with overshoot), hover/press micro-interactions (squash/stretch,
+  anticipation, follow-through), idle loops with phase offsets (bob, rotating
+  rings, antennas, flags), wind sway for trees/clouds. Characters: secondary
+  motion, look-at, blinking, reactions. UI: spring transitions for dock/sheet.
+  Technical: no per-frame allocations, reuse vectors/quaternions, useFrame
+  budgets, pause when hidden/offscreen, respect prefers-reduced-motion.
+- **Why**: user asked for higher animation quality and a documented motion system.
+
+## D43 — v4 curved world and space look
+
+- **Decision**: curved horizon via a shared "curved world" bend applied through
+  `onBeforeCompile` (or custom shader) to ground, islands, clouds and props,
+  driven by one uniform, with atmospheric haze, fresnel rim glow at the limb, and
+  a gradient sky deepening to space with altitude/distance.
+- **Raycast strategy**: keep the interactive play area flat. Curvature starts
+  beyond an interaction radius (e.g. 60 units), so all stations, hit proxies and
+  interaction live on flat geometry; raycasts use unbent geometry with no
+  compensation. Only far geometry (ground beyond radius, clouds, sky) is bent.
+  Document and test taps near the curve.
+- **World edge**: ground rolls off the horizon and dissolves into cloud + space
+  instead of a hard edge.
+- **Clouds**: many more, layered depths with parallax (low puffy around islands,
+  high streaky, sea-of-clouds floor). Instanced billboards or low-poly puffs,
+  slow drift, soft fake shadows, limited overdraw (depthWrite false, capped
+  layers). Scale count by tier.
+- **Space**: twinkling starfield (instanced points/shader, tiered counts),
+  nebula gradient, distant planets (ringed, banded, cratered, glowing) and moons
+  with slow orbits, asteroid belts, occasional comet/shooting star, satellites
+  and a space station relaying amber "signal" pulses to ground stations, aurora at
+  horizon. Far layers move less than near ones when panning (parallax).
+- **Theme**: day/night tied to theme toggle (night = more stars/glow, day = more
+  clouds/warm light). Original designs only; strong contrast between interactive
+  content and decoration; decoration tappable only for light reaction.
+- **Characters**: astronaut gopher on floating pad, gopher with rocket, Tux in
+  space suit, duck/robot/beetle as space explorers, little UFO. Add a few new
+  secret discoveries.
+- **Why**: user asked for curved earth, clouds, planets, stars and a space look.
+
+## D44 — v4 performance budgets
+
+- **Decision**: `/` unchanged; `/immersive` first-load JS +~10 kB max; lazy 3D
+  chunks under ~400 kB gzip total (report actuals, justify overage). Per tier,
+  report draw calls and triangles at three camera positions (overview, station,
+  closeup): ~200 draw calls or less high, ~120 or less medium, ~60 or less low.
+  Star, cloud and character counts scale by tier. Dynamic resolution scaling
+  (lower DPR when frame time high, recover when low). Frustum culling, LOD by
+  zoom, instancing, shared geometries/materials, dispose on unmount, pause when
+  hidden. Keep WebGL-unavailable, reduced-motion and low-end fallbacks. Mobile
+  target 60 fps on mid-range phone; clear notice if it cannot keep up + easy
+  switch to normal mode. Credits stay accurate; skills logos are existing assets
+  used as-is.
+- **Why**: user specified these budgets and fallbacks.

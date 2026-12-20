@@ -1,70 +1,67 @@
 # Personal Portfolio – Ayoub Krimi
 
-This is my personal portfolio website built with **Next.js**, **React.js**, and **Tailwind CSS**.  
-It showcases my work, skills, and background as a backend and full-stack developer.
+Portfolio of Ayoub Krimi, a backend developer (Go, distributed systems).
+Live: <https://aykrimino.github.io/portfolio> · Repo: <https://github.com/AyKrimino/portfolio>
 
-## Overview
+## Modes
 
-The site is structured as a single-page layout with smooth scrolling and distinct sections:
-- **Home** – brief introduction and focus areas.
-- **About** – short background and what I work on.
-- **Projects** – selected personal and academic projects.
-- **Resume** – link to my CV and professional experience.
-- **Contact** – ways to reach me.
-
-Each section takes a full viewport height for a clean and focused presentation.  
-A sticky navigation bar highlights the active section as the user scrolls.
+- **Normal mode** (`/`): the classic portfolio. One page with sections
+  (Home, About, Experience, Education, Projects, Skills, Resume, Contact).
+  Intersection-Observer nav, smooth scroll, static export.
+- **3D mode** (`/immersive`): an open-world 3D version of the same content.
+  Toggle between modes with the `Normal | 3D` switch in the nav, or the
+  `Explore in 3D` button on the hero. All copy and data are shared; only the
+  presentation changes.
 
 ## Stack
 
-- **Next.js (App Router)**
-- **React.js**
-- **TypeScript**
-- **Tailwind CSS**
-- **Shadcn UI Components**
-- **Lucide Icons**
+- Next.js 15 (App Router), React 19, TypeScript (strict).
+- Tailwind CSS v4 (`@tailwindcss/postcss`, no `tailwind.config`).
+- shadcn/ui (New York) + Radix, `lucide-react`, `next-themes`.
+- 3D: `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`
+  (immersive route only; lazy-loaded, never on `/`).
+- `react-pdf` for the resume viewer. Fira Code via `next/font/google`.
+- Package manager: npm (`package-lock.json`).
 
-## Features
-
-- Responsive design for all screen sizes
-- Intersection Observer–based active navigation tracking
-- Smooth scrolling between sections
-- Simple deployment setup for GitHub Pages
-- Minimal and fast static site (no backend)
-
-## Local Development
+## Commands
 
 ```bash
-# install dependencies
+npm install        # install from lockfile
+npm run dev        # dev server on http://localhost:3000
+npm run build      # static export to out/
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm run check:interactions  # content coverage check
+```
+
+## Development
+
+```bash
 npm install
-
-# run locally
 npm run dev
+```
 
+Open [http://localhost:3000](http://localhost:3000).
 
-Then open [http://localhost:3000](http://localhost:3000).
-
-## Build and Export
+## Build
 
 ```bash
-# build for production
 npm run build
-
-# export static files
-npm run export
 ```
 
-Static files are generated inside the `out/` directory.
-You can serve them locally using:
-
-```bash
-npx serve out
-```
+Static files are generated in `out/`. Serve locally with `npx serve out`.
 
 ## Deployment
 
-This site is designed to be hosted on **GitHub Pages**.
-The workflow can be automated using a simple GitHub Action, but manual export + push to the `gh-pages` branch works as well.
+Deployed to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`
+only. Do not edit the workflow.
+
+## Notes
+
+- Static export with `basePath` `/portfolio` in production. Public asset URLs
+  must be basePath-aware.
+- Content is frozen: copy, links, data files and routes do not change between
+  modes.
 
 ---
 
