@@ -122,12 +122,26 @@ toy diorama), keeps strong contrast, supports both themes via the day/night
 variant, and reuses the Go-blue family already present in the gopher SVGs.
 
 ### Gopher preview (recommended look, before wiring)
-![Gopher preview](docs/ai/screenshots/v2-audit/gopher-preview.jpg)
+![Gopher preview](docs/ai/screenshots/v2-audit/gopher-preview.png)
 
-Three views: front, three-quarter, side. Colors sampled from `public/standing.svg`
-and the other gopher SVGs.
+Source image: `BLUE_GOPHER.png` from
+`ashleymcnamara/gophers` (GitHub), saved locally as the preview. Colors still
+sampled from `public/standing.svg` and the other gopher SVGs in this repo.
 
 ## 2. Gopher design spec (build as one reusable `Gopher` component)
+
+Gopher images should come from `ashleymcnamara/gophers` (GitHub) where a 2D
+image is enough (guide sprites, NPC billboards, bubbles). Selected files:
+`BLUE_GOPHER.png` (base guide), `GOPHER_LAPTOP.png` (About),
+`TEACHING_GOPHER.png` (Education master's), plus others that fit the data.
+These are PNGs with transparent backgrounds and should be self-hosted under
+`public/gophers/` (basePath-aware, WebP where size matters). The Go gopher
+3D mascot itself stays procedural (see `MODEL_MANIFEST.md`) so it can animate;
+use the PNGs as reference and, if needed, as billboard sprites for NPC variants.
+
+License note: `ashleymcnamara/gophers` is CC BY-NC-SA 4.0 (non-commercial,
+share-alike, attribution). This portfolio is treated as non-commercial. If
+commercial use is later needed, keep the procedural gopher and drop the PNGs.
 
 Colors (sampled from `public/standing.svg` and related gopher SVGs):
 - Body: `#96D6FF` (light cyan-blue)

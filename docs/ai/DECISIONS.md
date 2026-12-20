@@ -661,3 +661,14 @@ Short log: decision, alternatives, why.
 - **QA**: untestable items (375/768, reduced motion, no-WebGL, keyboard-only)
   go into `docs/ai/QA_CHECKLIST.md` as concrete manual steps.
 - **Status**: awaiting user approval before Slice H.
+
+## D33 — Gopher images from ashleymcnamara/gophers
+
+- **Decision**: use images from `ashleymcnamara/gophers` for gopher artwork in
+  v2 (preview and planned guide/NPC sprites), instead of the generated gopher
+  preview. The 3D mascot stays procedural.
+- **License**: CC BY-NC-SA 4.0 (non-commercial, share-alike, attribution).
+  Portfolio is treated as non-commercial. If commercial use is needed later,
+  keep the procedural gopher and drop the PNGs.
+- **Status**: preview replaced; downloads recorded as planned in
+  `docs/ai/CREDITS.md`. No runtime assets added yet.

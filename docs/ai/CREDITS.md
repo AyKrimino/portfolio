@@ -55,3 +55,18 @@ and appear in immersive DOM panels, never as textures:
 The 3D mode Credits panel lists every register entry above whose
 "Attribution required" column is "yes" (and may list all entries for
 transparency). Entries are added only when assets are added.
+
+## Planned external assets (not yet downloaded)
+
+These are approved for use in v2 if the non-commercial license is acceptable.
+They are not downloaded yet and are not in the register above.
+
+| Asset | Type | Planned use | Author / source | URL | License | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `BLUE_GOPHER.png` | PNG | Base guide sprite / reference | Ashley McNamara (gophers) | https://github.com/ashleymcnamara/gophers | CC BY-NC-SA 4.0 | Non-commercial, share-alike, attribution |
+| `GOPHER_LAPTOP.png` | PNG | About station NPC | Ashley McNamara (gophers) | https://github.com/ashleymcnamara/gophers | CC BY-NC-SA 4.0 | Non-commercial, share-alike, attribution |
+| `TEACHING_GOPHER.png` | PNG | Education NPC | Ashley McNamara (gophers) | https://github.com/ashleymcnamara/gophers | CC BY-NC-SA 4.0 | Non-commercial, share-alike, attribution |
+
+If these are downloaded, convert to WebP where useful, self-host under
+`public/gophers/`, add basePath-aware paths, and move the rows into the
+register above with attribution in the in-app Credits panel.
