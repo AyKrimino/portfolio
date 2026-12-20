@@ -1,11 +1,10 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { Billboard } from "@react-three/drei";
+import { Html } from "@react-three/drei";
 import { SKILLS } from "@/data/skills";
-import { stationApproach } from "./approach";
 import {
   ISLAND_TOP,
   StationIsland,
@@ -29,6 +28,11 @@ const PLANET_POSITIONS: [number, number, number][] = [
   [2.6, ISLAND_TOP + 1.6, 1.6],
 ];
 
+const ORBIT_RADIUS = 1.5;
+const TOKEN_SIZE = 0.42;
+const CELL = 96;
+const ATLAS_COLS = 8;
+
 type Props = {
   palette: ScenePalette;
   tier: QualityTier;
@@ -46,72 +50,216 @@ export default function SkillsStation({
   shadow,
   onInteract,
 }: Props) {
-  const [textures, setTextures] = useState<Record<string, THREE.Texture>>({});
+  const [activePlanet, setActivePlanet] = useState<string | null>(null);
   const activePlanetRef = useRef<string | null>(null);
-  const planetRefs = useRef<(THREE.Group | null)[]>([]);
-  const planetScaleRefs = useRef<number[]>(SKILLS.map(() => 1));
-  const activeUntilRef = useRef(0);
-  const tokenGroupRefs = useRef<(THREE.Group | null)[]>([]);
-
-  // Load logo textures (neutral; one texture per unique logo file).
   useEffect(() => {
-    const loader = new THREE.TextureLoader();
-    const unique = new Set<string>();
-    SKILLS.forEach((cat) =>
-      cat.items.forEach((item) => item.logos.forEach((l) => unique.add(l))),
-    );
-    const map: Record<string, THREE.Texture> = {};
-    let pending = unique.size;
+    activePlanetRef.current = activePlanet;
+  }, [activePlanet]);
+  const activeUntilRef = useRef(0);
+  const planetRefs = useRef<(THREE.Group | null)[]>([]);
+  const tokenMeshRefs = useRef<(THREE.InstancedMesh | null)[]>([]);
+  const tokenBaseAngles = useRef<number[][]>(SKILLS.map((c) => c.items.map((_, ti) => (ti / Math.max(1, c.items.length)) * Math.PI * 2)));
+  const zoomedInRef = useRef(false);
+
+  // Texture atlas: rasterize unique first-logos into a grid.
+  const [atlas, setAtlas] = useState<THREE.CanvasTexture | null>(null);
+  const [cellUv, setCellUv] = useState<Record<string, [number, number, number, number]>>({});
+
+  useEffect(() => {
+    // Collect unique first logos in data order.
+    const logos: string[] = [];
+    const seen = new Set<string>();
+    SKILLS.forEach((cat) => {
+      cat.items.forEach((item) => {
+        const logo = item.logos[0];
+        if (logo && !seen.has(logo)) {
+          seen.add(logo);
+          logos.push(logo);
+        }
+      });
+    });
+    const cols = ATLAS_COLS;
+    const rows = Math.ceil(logos.length / cols);
+    const width = cols * CELL;
+    const height = Math.max(1, rows) * CELL;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    const map: Record<string, [number, number, number, number]> = {};
+    let pending = logos.length;
     if (pending === 0) {
-      setTextures(map);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      setAtlas(tex);
+      setCellUv(map);
       return;
     }
-    unique.forEach((logo) => {
-      loader.load(
-        withBasePath(`/${logo}`),
-        (tex) => {
+    logos.forEach((logo, i) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const x = col * CELL;
+        const y = row * CELL;
+        // contain-fit into cell with padding
+        const pad = 8;
+        const avail = CELL - pad * 2;
+        const iw = img.naturalWidth || CELL;
+        const ih = img.naturalHeight || CELL;
+        const scale = Math.min(avail / iw, avail / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = x + (CELL - dw) / 2;
+        const dy = y + (CELL - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        map[logo] = [x / width, y / height, CELL / width, CELL / height];
+        pending--;
+        if (pending === 0) {
+          const tex = new THREE.CanvasTexture(canvas);
           tex.colorSpace = THREE.SRGBColorSpace;
-          map[logo] = tex;
-          pending--;
-          if (pending === 0) setTextures({ ...map });
-        },
-        undefined,
-        () => {
-          pending--;
-          if (pending === 0) setTextures({ ...map });
-        },
-      );
+          tex.generateMipmaps = false;
+          tex.minFilter = THREE.LinearFilter;
+          setAtlas(tex);
+          setCellUv(map);
+        }
+      };
+      img.onerror = () => {
+        pending--;
+        if (pending === 0) {
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.generateMipmaps = false;
+          tex.minFilter = THREE.LinearFilter;
+          setAtlas(tex);
+          setCellUv(map);
+        }
+      };
+      img.src = withBasePath(`/${logo}`);
     });
   }, []);
+
+  // Store cell index per item for instance attribute.
+  // Instanced mesh setup: set instance count and attribute.
+  useEffect(() => {
+    SKILLS.forEach((cat, pi) => {
+      const mesh = tokenMeshRefs.current[pi];
+      if (!mesh || !atlas) return;
+      const n = cat.items.length;
+      // build aAtlas attribute
+      const arr = new Float32Array(n * 4);
+      cat.items.forEach((item, ti) => {
+        const logo = item.logos[0];
+        const uv = cellUv[logo];
+        if (uv) {
+          arr[ti * 4 + 0] = uv[0];
+          arr[ti * 4 + 1] = uv[1];
+          arr[ti * 4 + 2] = uv[2];
+          arr[ti * 4 + 3] = uv[3];
+        } else {
+          arr[ti * 4 + 0] = 0;
+          arr[ti * 4 + 1] = 0;
+          arr[ti * 4 + 2] = 1;
+          arr[ti * 4 + 3] = 1;
+        }
+      });
+      const attr = new THREE.InstancedBufferAttribute(arr, 4);
+      mesh.geometry.setAttribute("aAtlas", attr);
+    });
+  }, [atlas, cellUv]);
+
+  // Custom shader material for billboarding + atlas sampling.
+  const tokenMaterial = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      uniforms: { map: { value: atlas } },
+      vertexShader: `
+        attribute vec4 aAtlas;
+        varying vec2 vUv;
+        void main() {
+          // instance matrix translation = token center
+          vec4 center = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          vec4 mvCenter = modelViewMatrix * center;
+          // billboard: offset in view space
+          mvCenter.xy += position.xy;
+          gl_Position = projectionMatrix * mvCenter;
+          vUv = uv * aAtlas.zw + aAtlas.xy;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D map;
+        varying vec2 vUv;
+        void main() {
+          vec4 c = texture2D(map, vUv);
+          if (c.a < 0.02) discard;
+          gl_FragColor = c;
+        }
+      `,
+      transparent: true,
+      depthWrite: true,
+      toneMapped: false,
+    });
+  }, [atlas]);
+
+  // Update uniform when atlas ready.
+  useEffect(() => {
+    if (atlas) tokenMaterial.uniforms.map.value = atlas;
+  }, [atlas, tokenMaterial]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     const now = performance.now() / 1000;
     if (now > activeUntilRef.current && activePlanetRef.current !== null) {
-      activePlanetRef.current = null;
+      setActivePlanet(null);
     }
-    if (reduced) return;
-    // Orbit token groups: active planet orbits faster.
+    // Semantic zoom: tokens visible when camera is close to station or a planet is active.
+    const cam = state.camera.position;
+    const dx = cam.x - 32;
+    const dy = cam.y - 1.2;
+    const dz = cam.z + 52;
+    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    zoomedInRef.current = dist < 22;
+
+    // Planet scale pulse + bob; token orbit.
     SKILLS.forEach((cat, pi) => {
-      const g = tokenGroupRefs.current[pi];
-      if (!g) return;
-      const speed = activePlanetRef.current === cat.id ? 1.2 : 0.35;
-      g.rotation.y = t * speed;
-      // Scale tokens: active planet's tokens grow.
-      const targetScale = activePlanetRef.current === cat.id ? 1.25 : activePlanetRef.current ? 0.7 : 1;
-      g.scale.setScalar(
-        g.scale.x + (targetScale - g.scale.x) * 0.08,
-      );
-    });
-    // Planet scale pulse + bob.
-    planetRefs.current.forEach((g, i) => {
-      if (!g) return;
-      const cat = SKILLS[i];
-      const isActive = activePlanetRef.current === cat.id;
-      const targetScale = isActive ? 1.3 : 1;
-      const s = g.scale.x + (targetScale - g.scale.x) * 0.12;
-      g.scale.setScalar(s);
-      g.position.y = PLANET_POSITIONS[i][1] + Math.sin(t * 0.8 + i * 1.2) * 0.08;
+      const g = planetRefs.current[pi];
+      if (g) {
+        const isActive = activePlanetRef.current === cat.id;
+        const targetScale = isActive ? 1.3 : 1;
+        const s = g.scale.x + (targetScale - g.scale.x) * (reduced ? 1 : 0.12);
+        if (reduced) g.scale.setScalar(targetScale);
+        else g.scale.setScalar(s);
+        g.position.y = PLANET_POSITIONS[pi][1] + (reduced ? 0 : Math.sin(t * 0.8 + pi * 1.2) * 0.08);
+      }
+
+      // Token mesh visibility + positions.
+      const mesh = tokenMeshRefs.current[pi];
+      if (mesh) {
+                  const show = zoomedInRef.current || activePlanetRef.current === cat.id;
+        mesh.visible = show;
+        if (show) {
+          const speed = activePlanetRef.current === cat.id ? 1.2 : 0.35;
+          const groupRot = reduced ? 0 : t * speed;
+          const targetScale = activePlanetRef.current === cat.id ? 1.25 : activePlanetRef.current ? 0.7 : 1;
+          const dummy = new THREE.Object3D();
+          cat.items.forEach((item, ti) => {
+            const angle = tokenBaseAngles.current[pi][ti] + groupRot;
+            const x = Math.cos(angle) * ORBIT_RADIUS;
+            const z = Math.sin(angle) * ORBIT_RADIUS;
+            dummy.position.set(x, 0, z);
+            dummy.rotation.set(0, 0, 0);
+            const sc = TOKEN_SIZE * (reduced ? 1 : targetScale);
+            dummy.scale.setScalar(sc);
+            dummy.updateMatrix();
+            mesh.setMatrixAt(ti, dummy.matrix);
+          });
+          mesh.instanceMatrix.needsUpdate = true;
+        }
+      }
     });
   });
 
@@ -126,7 +274,6 @@ export default function SkillsStation({
         const pos = PLANET_POSITIONS[pi];
         const color = PLANET_COLORS[pi];
         const tokens = cat.items;
-        const orbitRadius = 1.5;
         return (
           <group
             key={cat.id}
@@ -139,7 +286,7 @@ export default function SkillsStation({
             <mesh
               onClick={(e) => {
                 e.stopPropagation();
-                activePlanetRef.current = cat.id;
+                setActivePlanet(cat.id);
                 activeUntilRef.current = performance.now() / 1000 + 2.5;
                 onInteract?.(`skill-planet-${cat.id}`);
               }}
@@ -180,45 +327,66 @@ export default function SkillsStation({
               />
             </mesh>
 
-            {/* Orbiting skill tokens (equal size, data order) */}
-            <group
-              ref={(g) => {
-                tokenGroupRefs.current[pi] = g;
+            {/* Station-like label */}
+            <Html
+              position={[0, 1.05, 0]}
+              center
+              distanceFactor={12}
+              style={{ pointerEvents: "none" }}
+            >
+              <div
+                style={{
+                  background: "color-mix(in oklch, var(--card) 85%, transparent)",
+                  border: "1px solid color-mix(in oklch, var(--border) 60%, transparent)",
+                  borderRadius: "4px",
+                  padding: "2px 8px",
+                  fontSize: "11px",
+                  fontWeight: 600,
+                  color: "var(--foreground)",
+                  whiteSpace: "nowrap",
+                  backdropFilter: "blur(4px)",
+                }}
+              >
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: "6px",
+                    height: "6px",
+                    borderRadius: "9999px",
+                    background: color,
+                    marginRight: "6px",
+                    verticalAlign: "middle",
+                  }}
+                />
+                {cat.label}
+              </div>
+            </Html>
+
+            {/* Orbiting skill tokens via texture atlas + InstancedMesh */}
+            <instancedMesh
+              ref={(m) => {
+                tokenMeshRefs.current[pi] = m;
+              }}
+              args={[undefined, undefined, tokens.length]}
+              onClick={(e) => {
+                e.stopPropagation();
+                const idx = e.instanceId;
+                if (idx === undefined || idx === null) return;
+                const item = tokens[idx];
+                if (item) onInteract?.(`skill-${item.id}`);
+              }}
+              onPointerOver={(e) => {
+                if (e.instanceId !== undefined && e.instanceId !== null) {
+                  if (typeof document !== "undefined") document.body.style.cursor = "pointer";
+                }
+              }}
+              onPointerOut={() => {
+                if (typeof document !== "undefined") document.body.style.cursor = "";
               }}
             >
-              {tokens.map((item, ti) => {
-                const angle = (ti / tokens.length) * Math.PI * 2;
-                const x = Math.cos(angle) * orbitRadius;
-                const z = Math.sin(angle) * orbitRadius;
-                const logo = item.logos[0];
-                const tex = textures[logo];
-                return (
-                  <group key={item.id} position={[x, 0, z]}>
-                    <Billboard>
-                      <mesh
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onInteract?.(`skill-${item.id}`);
-                        }}
-                        onPointerOver={() => {
-                          if (typeof document !== "undefined") document.body.style.cursor = "pointer";
-                        }}
-                        onPointerOut={() => {
-                          if (typeof document !== "undefined") document.body.style.cursor = "";
-                        }}
-                      >
-                        <planeGeometry args={[0.45, 0.45]} />
-                        {tex ? (
-                          <meshBasicMaterial map={tex} transparent toneMapped={false} />
-                        ) : (
-                          <meshBasicMaterial color={palette.paper} transparent opacity={0.6} />
-                        )}
-                      </mesh>
-                    </Billboard>
-                  </group>
-                );
-              })}
-            </group>
+              <planeGeometry args={[1, 1]} />
+              <primitive object={tokenMaterial} attach="material" />
+            </instancedMesh>
           </group>
         );
       })}

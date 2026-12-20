@@ -1237,6 +1237,27 @@ feat/immersive-v4`). Never push `main`.
   `/` 13.3 kB / 144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged);
   check:interactions passes (83 interactables, 34 skills).
 
+## Done — skills solar system upgrade (labels, semantic zoom, texture atlas + InstancedMesh)
+
+- Station-like labels: each planet now carries a drei `Html` pill with a planet
+  color dot and the category label (Databases & Message Brokers, Frameworks &
+  Libraries, Languages, Tools), so all four categories are named at overview.
+- Semantic zoom: orbiting skill tokens are hidden at overview and appear when
+  the camera is within 22 units of the station centre or a planet is tapped
+  (active). Token InstancedMesh `.visible` toggled in useFrame.
+- Texture atlas: unique first logos (34 skills, 8 columns, 96 px cells) are
+  rasterized at runtime into a CanvasTexture (SRGB, no mipmaps). Per-instance
+  `aAtlas` vec4 holds each token's UV offset/scale.
+- Rendering: one shared ShaderMaterial + one InstancedMesh per planet (4 meshes
+  total) instead of one mesh per token; view-space billboarding in the vertex
+  shader using the renderer-provided `instanceMatrix`; fragment samples the atlas
+  and discards low-alpha pixels. InstancedMesh `onClick` maps `instanceId` to
+  the skill item.
+- Checks: lint 0 errors (9 warnings, pre-existing img), typecheck pass, build
+  pass; check:interactions passes (83 interactables, 34 skills); `/` 13.3 kB /
+  144 kB (unchanged); `/immersive` 963 B / 108 kB (unchanged); dev server
+  renders `/immersive` with no console errors; tokens visible on zoom-in.
+
 ## Done — skills planet tap opens category + animation
 
 - Planet click now flies camera to the planet (cameraFocus per planet) and opens

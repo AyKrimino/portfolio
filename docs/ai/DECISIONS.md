@@ -930,3 +930,18 @@ Short log: decision, alternatives, why.
   switch to normal mode. Credits stay accurate; skills logos are existing assets
   used as-is.
 - **Why**: user specified these budgets and fallbacks.
+
+## D45 — Skills solar system: runtime texture atlas + InstancedMesh + semantic zoom
+
+- **Decision**: upgrade the D41 solar system with (1) per-planet drei `Html`
+  labels, (2) semantic zoom hiding tokens at overview, (3) a runtime-built
+  texture atlas (8 columns, 96 px cells, CanvasTexture) sampled by a single
+  shared ShaderMaterial on one InstancedMesh per planet. Per-instance `aAtlas`
+  (vec4 UV offset/scale) selects the logo cell; `instanceMatrix` is provided by
+  the renderer (do not redeclare it in the shader, or the program fails to
+  link). View-space billboarding is done in the vertex shader. Interaction is
+  retained via InstancedMesh `onClick` with `instanceId`.
+- **Why**: fewer draw calls (4 meshes vs 34 planes), readable categories at
+  overview, clean zoom-in reveal; no new dependencies or CDN fetches.
+- **Alternatives**: per-logo InstancedMesh groups (still ~32 draw calls) or
+  standard Material with per-instance UV (not supported without custom shader).
