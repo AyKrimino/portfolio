@@ -14,6 +14,7 @@ import {
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
 import { Antenna, Crate, Rock } from "./props";
+import Tux from "./Tux";
 
 const STATION_INDEX = 2;
 const STATION_P = STATION_INDEX / (STATION_COUNT - 1);
@@ -240,6 +241,11 @@ export default function ExperienceStation({
           />
         </mesh>
       )}
+      {/* Tux mascot */}
+      <group position={[2.0, ISLAND_TOP, 1.6]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-tux-experience"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Tux reducedMotion={reduced} />
+      </group>
+
       {/* Dressing */}
       <Rock position={[-2.6, ISLAND_TOP, 1.6]} palette={palette} tier={tier} />
       <Crate position={[2.4, ISLAND_TOP + 0.25, -1.4]} palette={palette} tier={tier} />

@@ -9,6 +9,7 @@ import ImmersiveCreditsDialog from "./ImmersiveCreditsDialog";
 import ImmersiveCoachmark from "./ImmersiveCoachmark";
 import ImmersiveKeyboardMirror from "./ImmersiveKeyboardMirror";
 import { getInteractable } from "@/lib/immersive-interactables";
+import { randomSpeechLine } from "@/lib/speech-pool";
 import ImmersiveHud from "./ImmersiveHud";
 import ImmersiveLoadingScreen from "./ImmersiveLoadingScreen";
 import ImmersiveNotice from "./ImmersiveNotice";
@@ -78,6 +79,7 @@ export default function ImmersiveShell() {
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const [panel, setPanel] = useState<PanelKind | null>(null);
+  const [speech, setSpeech] = useState<string | null>(null);
   const [focusPanel, setFocusPanel] = useState(false);
   const [expandedRole, setExpandedRole] = useState<string | null>(
     EXPERIENCE[0].id,
@@ -349,6 +351,10 @@ export default function ImmersiveShell() {
         window.dispatchEvent(
           new CustomEvent("immersive:react", { detail: { id } }),
         );
+        if (entry.entityType === "decoration") {
+          setSpeech(randomSpeechLine());
+          window.setTimeout(() => setSpeech(null), 3000);
+        }
         if (entry.entityType === "secret") {
           window.dispatchEvent(
             new CustomEvent("immersive:discover", { detail: { id } }),
@@ -695,6 +701,11 @@ export default function ImmersiveShell() {
       <StationActions actions={actions} />
       <ImmersiveKeyboardMirror onInteract={handleInteract} />
       <ImmersiveCoachmark />
+      {speech && (
+        <div className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-[4px] border border-border bg-background/90 px-4 py-2 text-sm text-foreground backdrop-blur-md">
+          {speech}
+        </div>
+      )}
 
       {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
       <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />

@@ -14,6 +14,7 @@ import {
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
 import { Crate, Rock, Tree } from "./props";
+import Ferris from "./Ferris";
 
 const STATION_INDEX = 5;
 
@@ -230,6 +231,11 @@ export default function SkillsStation({
           })}
         </group>
       )}
+      {/* Ferris mascot */}
+      <group position={[3, ISLAND_TOP, 3]} onClick={(e) => { e.stopPropagation(); onInteract?.("char-ferris-skills"); }} onPointerOver={() => { if (typeof document !== "undefined") document.body.style.cursor = "pointer"; }} onPointerOut={() => { if (typeof document !== "undefined") document.body.style.cursor = ""; }}>
+        <Ferris reducedMotion={reduced} />
+      </group>
+
       {/* Dressing */}
       <Rock position={[-3, ISLAND_TOP, 3]} palette={palette} tier={tier} />
       <Crate position={[3, ISLAND_TOP + 0.25, -3]} palette={palette} tier={tier} />

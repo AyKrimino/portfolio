@@ -764,3 +764,10 @@ Short log: decision, alternatives, why.
   procedural props (Rock, Crate, Tree, Cloud, Mug, RubberDuck, Lamp, Antenna,
   Flower, Signpost) and a first dressing pass on all 8 stations.
 - **Why**: slice O scope (prop library + world layout first pass).
+
+## D39 — Slice P characters and speech
+
+- **Decision**: added procedural Tux and Ferris characters, wired to Experience
+  and Skills stations; decoration taps now show a short speech bubble from a
+  30-line pool (no repeats back to back).
+- **Why**: slice P scope (characters, speech bubbles).

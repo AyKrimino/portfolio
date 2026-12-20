@@ -1100,3 +1100,10 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
   clouds, mugs, antennas, flowers, signposts).
 - Checks: lint 0 errors (9 warnings), typecheck pass, build pass;
   `/immersive` 964 B / 108 kB.
+
+## Done — immersive slice P (characters, speech)
+
+- Added `Tux.tsx` and `Ferris.tsx` procedural characters.
+- Wired Tux to Experience station and Ferris to Skills station.
+- Decoration taps now show a speech bubble from `speech-pool.ts`.
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass.
