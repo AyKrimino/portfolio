@@ -1187,3 +1187,15 @@ Branch `feat/immersive-v4` from `main` (merged v3). Plan: `IMMERSIVE_V4_PLAN.md`
 
 Branch rule: push every commit on `feat/immersive-v4` (`git push origin
 feat/immersive-v4`). Never push `main`.
+
+## Immersive mode v4 — free navigation refinement
+
+- Free orbit: right/alt-drag now rotates both azimuth and polar (vertical look
+  up/down), polar clamped 0.2–1.45 rad; PageUp/PageDown tilt; Home resets polar.
+- Pan basis now locked to the camera's actual azimuth at drag start, so panning
+  follows the current view instead of a stale/animated orientation.
+- Fly-to shots set polar from shot geometry; reduced-motion and damped branches
+  animate polar.
+- Checks: typecheck, lint (0 errors), build pass; `/` 13.3 kB / 144 kB and
+  `/immersive` 963 B / 108 kB unchanged; dev server renders Home station with
+  no console errors.
