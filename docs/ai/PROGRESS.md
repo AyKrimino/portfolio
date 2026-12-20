@@ -1135,6 +1135,39 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
   design. Credits panel now short one-line entries with a Source link.
 - Removed all "to verify" markers from CREDITS.md and credits.ts.
 
+## Done — immersive v4 slice S (navigation core)
+
+Branch `feat/immersive-v4`. Replaced scroll-driven camera with open-world
+drag navigation.
+
+- Removed the tall scroll spacer and scroll listener; canvas fills viewport
+  with `touch-action: none`.
+- New `OpenWorldCamera` controller: drag empty space to pan with momentum +
+  frame-rate-independent damping; wheel/pinch/+- keys zoom (min/max); soft
+  elastic bounds (~110 units); critically damped fly-to (arc ease) on station
+  or object selection; cursor states (grab/grabbing); keyboard arrows/WASD pan,
+  +/- zoom, Home fit-all.
+- Archipelago re-layout: station centers per D40 (Home 0,0; About 28,-12;
+  Experience -24,-26; Education 14,-40; Projects -30,-58; Skills 32,-52;
+  Resume -8,-78; Contact 12,-92); station groups updated.
+- `path.ts`: `STATION_CENTERS` new layout, `STATION_CAMERA` fly-to shots,
+  `FIT_ALL_CAMERA`, `nearestStationIndex`, `stationToProgress`; scroll
+  `sampleCamera` kept as no-op shim.
+- Station tracking derived from camera position (nearest station); `progressRef`
+  updated from it; panels open only on explicit fly-to (no auto-close on drag).
+- HUD: `Fit all` button added; minimap tap-to-fly retained.
+- Deep links and station selection now fly to the station.
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 12 warnings (pre-existing `<img>` + 3 removed) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2; `/` 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB |
+| Dev server | `/immersive` renders (Home station, Fit all button); no console errors |
+| Screenshot | `docs/ai/screenshots/v4-sliceS-1440.png` |
+
 ## Immersive mode v4 — Phase 0 (audit + plan, awaiting approval)
 
 Branch `feat/immersive-v4` from `main` (merged v3). Plan: `IMMERSIVE_V4_PLAN.md`.

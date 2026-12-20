@@ -24,6 +24,7 @@ import SkillsPanel from "./panels/SkillsPanel";
 import ImmersiveScene from "./scene/ImmersiveScene";
 import StationActions, { type StationAction } from "./StationActions";
 import { STATIONS, STATION_COUNT } from "./stations";
+import { STATION_CAMERA, FIT_ALL_CAMERA as FIT_ALL } from "./scene/path";
 import { useEligibility } from "./useEligibility";
 
 type PanelKind = "about" | "experience" | "education" | "projects" | "skills" | "resume" | "contact";
@@ -90,6 +91,10 @@ export default function ImmersiveShell() {
     position: [number, number, number];
     target: [number, number, number];
   } | null>(null);
+  const [flyTo, setFlyTo] = useState<{
+    position: [number, number, number];
+    target: [number, number, number];
+  } | null>(null);
   // Easter egg 3: tracks the last two typed keys for the "go" trigger.
   const keyBufferRef = useRef("");
 
@@ -113,67 +118,53 @@ export default function ImmersiveShell() {
     };
   }, []);
 
-  // Native scroll drives progress (0..1) and the current station.
-  useEffect(() => {
-    let raf = 0;
-
-    const read = () => {
-      raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const next =
-        max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progressRef.current = next;
-      setProgress(next);
-      const index = Math.min(
-        STATION_COUNT - 1,
-        Math.max(0, Math.round(next * (STATION_COUNT - 1))),
-      );
-      if (index !== stationRef.current) {
-        stationRef.current = index;
-        setStation(index);
-      }
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(read);
-    };
-
-    read();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
+  const handleStationChange = useCallback((index: number) => {
+    const clamped = Math.min(STATION_COUNT - 1, Math.max(0, index));
+    if (clamped === stationRef.current) {
+      setProgress(clamped / (STATION_COUNT - 1));
+      return;
+    }
+    stationRef.current = clamped;
+    setStation(clamped);
+    setProgress(clamped / (STATION_COUNT - 1));
   }, []);
 
-  const scrollToStation = useCallback(
-    (index: number, smooth = true) => {
+  const flyToStation = useCallback(
+    (index: number) => {
       const clamped = Math.min(STATION_COUNT - 1, Math.max(0, index));
-      const max = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight,
-      );
-      const top = (clamped / (STATION_COUNT - 1)) * max;
-      const behavior: ScrollBehavior =
-        smooth && !eligibility.reducedMotion ? "smooth" : "auto";
-      const nextProgress = clamped / (STATION_COUNT - 1);
-      stationRef.current = clamped;
-      progressRef.current = nextProgress;
-      setStation(clamped);
-      setProgress(nextProgress);
-      window.scrollTo({ top, behavior });
+      setFocusShot(null);
+      const cam = STATION_CAMERA[clamped];
+      setFlyTo({ position: cam.position, target: cam.target });
+      handleStationChange(clamped);
+      // Open the station panel on arrival (desktop), same as v3.
+      if (typeof window !== "undefined" && window.innerWidth >= 640) {
+        const kind = PANEL_BY_STATION[clamped];
+        if (kind) {
+          setExpandedRole(
+            kind === "experience" ? EXPERIENCE[0].id : expandedRole,
+          );
+          setFocusPanel(true);
+          setPanel(kind);
+        } else {
+          setPanel(null);
+        }
+      }
     },
-    [eligibility.reducedMotion],
+    [handleStationChange, expandedRole],
   );
+
+  const fitAll = useCallback(() => {
+    setFocusShot(null);
+    setFlyTo({ position: FIT_ALL.position, target: FIT_ALL.target });
+  }, []);
 
   const handleSelectStation = useCallback(
     (index: number) => {
       setMenuOpen(false);
       setFocusShot(null);
-      scrollToStation(index);
+      flyToStation(index);
     },
-    [scrollToStation],
+    [flyToStation],
   );
 
   const handleJumpToStation = useCallback(
@@ -181,70 +172,11 @@ export default function ImmersiveShell() {
       const index = STATIONS.findIndex((item) => item.id === stationId);
       if (index >= 0) {
         setFocusShot(null);
-        scrollToStation(index);
+        flyToStation(index);
       }
     },
-    [scrollToStation],
+    [flyToStation],
   );
-
-  // Keyboard stepping: arrows, PageUp/PageDown, Home/End, Space (Shift+Space
-  // back) when focus is on the page body or the content outline. Tab is never
-  // trapped; typing in inputs is never intercepted.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey)
-        return;
-      if (creditsOpen) return;
-
-      const target = event.target as HTMLElement | null;
-      if (target) {
-        const tag = target.tagName;
-        if (
-          tag === "INPUT" ||
-          tag === "TEXTAREA" ||
-          tag === "SELECT" ||
-          target.isContentEditable
-        )
-          return;
-      }
-
-      const active = document.activeElement;
-      const onBody =
-        active === document.body ||
-        active === document.documentElement ||
-        (active instanceof HTMLElement && active.id === "immersive-content");
-      if (!onBody) return;
-
-      const current = stationRef.current;
-      switch (event.key) {
-        case "ArrowDown":
-        case "ArrowRight":
-        case "PageDown":
-          scrollToStation(current + 1);
-          break;
-        case "ArrowUp":
-        case "ArrowLeft":
-        case "PageUp":
-          scrollToStation(current - 1);
-          break;
-        case "Home":
-          scrollToStation(0);
-          break;
-        case "End":
-          scrollToStation(STATION_COUNT - 1);
-          break;
-        case " ":
-          scrollToStation(current + (event.shiftKey ? -1 : 1));
-          break;
-        default:
-          return;
-      }
-      event.preventDefault();
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [creditsOpen, scrollToStation]);
 
   // Escape closes the mobile station menu.
   useEffect(() => {
@@ -284,18 +216,6 @@ export default function ImmersiveShell() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [panel, creditsOpen, menuOpen]);
-
-  // Content opens only through the tap-to-read actions; scrolling or moving
-  // never opens it on its own. Only the heading is available on arrival.
-  useEffect(() => {
-    setPanel(null);
-    setFocusPanel(false);
-    setFocusedProject(null);
-    setFocusShot(null);
-    if (PANEL_BY_STATION[station] === "experience") {
-      setExpandedRole(EXPERIENCE[0].id);
-    }
-  }, [station]);
 
   const closePanel = useCallback(() => {
     if (panel) {
@@ -402,11 +322,11 @@ export default function ImmersiveShell() {
         );
         setFocusShot(null);
       } else {
-        scrollToStation(entry.station);
+        flyToStation(entry.station);
         setFocusShot(null);
       }
     },
-    [handleSelectProject, openPanel, scrollToStation],
+    [handleSelectProject, openPanel, flyToStation],
   );
 
   const toggleShowAllProjects = useCallback(() => {
@@ -475,7 +395,7 @@ export default function ImmersiveShell() {
         if (index >= 0) {
           cancelAnimationFrame(raf);
           raf = requestAnimationFrame(() => {
-            scrollToStation(4, false);
+            flyToStation(4);
             handleSelectProject(index);
           });
         }
@@ -484,7 +404,7 @@ export default function ImmersiveShell() {
       const index = STATIONS.findIndex((item) => item.id === id);
       if (index > 0) {
         cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => scrollToStation(index, false));
+        raf = requestAnimationFrame(() => flyToStation(index));
       }
       // Opening the dock for the linked station is an explicit user action
       // (deep link), so open it on arrival.
@@ -492,7 +412,7 @@ export default function ImmersiveShell() {
       if (kind) {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => {
-          scrollToStation(index, false);
+          flyToStation(index);
           openPanel(kind, kind === "experience" ? EXPERIENCE[0].id : undefined, PANEL_ACTION_ID[kind]);
         });
       }
@@ -506,7 +426,7 @@ export default function ImmersiveShell() {
       window.removeEventListener("load", applyHash);
       window.removeEventListener("hashchange", applyHash);
     };
-  }, [booted, scrollToStation, openPanel, handleSelectProject]);
+  }, [booted, flyToStation, openPanel, handleSelectProject]);
 
   const closeCredits = useCallback(() => setCreditsOpen(false), []);
   const handleContextLost = useCallback(() => setContextLost(true), []);
@@ -628,6 +548,8 @@ export default function ImmersiveShell() {
           lowEnd={eligibility.lowEnd}
           focusProject={focusedProject}
           focusShot={focusShot}
+          flyTo={flyTo}
+          onStationChange={handleStationChange}
           showAllProjects={showAllProjects}
           highlightAll={false}
           onSelectProject={handleSelectProject}
@@ -659,6 +581,7 @@ export default function ImmersiveShell() {
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((open) => !open)}
         onSelectStation={handleSelectStation}
+        onFitAll={fitAll}
         onOpenCredits={() => setCreditsOpen(true)}
       />
 
@@ -707,9 +630,6 @@ export default function ImmersiveShell() {
         </div>
       )}
 
-
-      {/* Tall native scroll track: 11 stops on mobile, 10 from md up. */}
-      <div aria-hidden="true" className="h-[1100svh] md:h-[1000svh]" />
 
       {showNotice && (
         <ImmersiveNotice

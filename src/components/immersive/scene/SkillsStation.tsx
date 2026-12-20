@@ -127,7 +127,7 @@ export default function SkillsStation({
   });
 
   return (
-    <group position={[8, 1.2, -84]}>
+    <group position={[32, 1.2, -52]}>
       <StationIsland palette={palette} tier={tier} shadow={shadow} />
 
       <InstancedParts parts={HUB_PARTS} palette={palette} castShadow={shadow} receiveShadow={shadow}>

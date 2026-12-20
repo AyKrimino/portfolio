@@ -6,7 +6,7 @@ import { ISLAND_TOP } from "./instancing";
  * 0 POSIFY, 1 SysAct, 2 AyatAlHaqq, 3 Classroom LMS (featured, front arc),
  * 4 ResumeGen, 5 ClassicPhp Store, 6 Donation System (back row).
  */
-export const PROJECTS_STATION: [number, number, number] = [-8, 0, -66];
+export const PROJECTS_STATION: [number, number, number] = [-30, 0, -58];
 
 /** Top surface of the diorama pads (local y). */
 export const DIORAMA_FLOOR_Y = ISLAND_TOP + 0.12;

@@ -172,7 +172,7 @@ export default function ExperienceStation({
   });
 
   return (
-    <group position={[-7, -0.2, -32]}>
+    <group position={[-24, -0.2, -26]}>
       <StationIsland palette={palette} tier={tier} radius={5} shadow={shadow} />
 
       <InstancedParts
