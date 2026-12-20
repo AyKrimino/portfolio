@@ -38,6 +38,7 @@ export default function SkillsPanel({
       title="Skills"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#skills-section"
     >
       <div className="space-y-4">
         {SKILLS.map((category) => (

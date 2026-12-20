@@ -18,6 +18,7 @@ export default function ContactPanel({
       title="Contact"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#contact-section"
     >
       <p className="text-sm text-muted-foreground">{CONTACT_INTRO}</p>
 

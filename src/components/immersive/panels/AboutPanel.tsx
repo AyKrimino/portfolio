@@ -17,6 +17,7 @@ export default function AboutPanel({ onClose, focusOnMount }: Props) {
       title="About"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#about-section"
     >
       <div className="space-y-4">
         {ABOUT_PARAGRAPHS.map((item) => (

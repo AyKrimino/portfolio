@@ -3,9 +3,8 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import ModelOrFallback from "../ModelOrFallback";
 import { stationApproach } from "./approach";
-import { GopherStandin } from "./HomeStation";
+import Gopher from "./Gopher";
 import {
   ISLAND_TOP,
   InstancedParts,
@@ -136,8 +135,6 @@ export default function AboutStation({
   const screenRef = useRef<THREE.MeshStandardMaterial>(null);
   const lampGlowRef = useRef<THREE.MeshBasicMaterial>(null);
   const poolRef = useRef<THREE.MeshBasicMaterial>(null);
-  const gopherRef = useRef<THREE.Group>(null);
-
   useFrame((state) => {
     const p = progressRef.current ?? 0;
     const a = stationApproach(p, STATION_INDEX, 0.12);
@@ -154,10 +151,6 @@ export default function AboutStation({
     }
     if (poolRef.current) {
       poolRef.current.opacity = 0.02 + a * 0.13;
-    }
-    if (gopherRef.current && !reduced) {
-      gopherRef.current.position.y =
-        ISLAND_TOP + 0.02 + Math.sin(t * 1.6) * 0.03;
     }
   });
 
@@ -241,15 +234,11 @@ export default function AboutStation({
 
       {/* Small gopher copy */}
       <group
-        ref={gopherRef}
         position={[-1.55, ISLAND_TOP + 0.02, 0.55]}
         rotation={[0, 0.35, 0]}
         scale={0.45}
       >
-        <ModelOrFallback
-          id="gopher"
-          fallback={<GopherStandin palette={palette} castShadow={shadow} />}
-        />
+        <Gopher reducedMotion={reduced} />
       </group>
     </group>
   );

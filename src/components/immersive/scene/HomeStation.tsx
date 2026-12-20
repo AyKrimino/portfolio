@@ -3,67 +3,9 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import ModelOrFallback from "../ModelOrFallback";
 import Gopher from "./Gopher";
-import { InstancedParts, type Part } from "./instancing";
 import type { ScenePalette } from "./palette";
 import type { QualityTier } from "./quality";
-
-/** Gopher stand-in, sphere parts (one instanced draw call). */
-const GOPHER_SPHERES: Part[] = [
-  { p: [0, 1.16, 0.03], s: [0.38, 0.36, 0.36], tone: "warm" }, // head
-  { p: [-0.27, 1.48, 0], s: [0.11, 0.11, 0.11], tone: "warm" }, // ear left
-  { p: [0.27, 1.48, 0], s: [0.11, 0.11, 0.11], tone: "warm" }, // ear right
-  { p: [-0.145, 1.2, 0.32], s: [0.095, 0.1, 0.07], tone: "paper" }, // eye left
-  { p: [0.145, 1.2, 0.32], s: [0.095, 0.1, 0.07], tone: "paper" }, // eye right
-  { p: [-0.14, 1.2, 0.38], s: [0.045, 0.048, 0.03], tone: "ink" }, // pupil left
-  { p: [0.14, 1.2, 0.38], s: [0.045, 0.048, 0.03], tone: "ink" }, // pupil right
-  { p: [0, 1.09, 0.385], s: [0.058, 0.045, 0.045], tone: "ink" }, // nose
-  { p: [0, 0.58, 0.33], s: [0.3, 0.34, 0.16], tone: "paper" }, // belly
-  { p: [-0.19, 0.05, 0.16], s: [0.15, 0.07, 0.22], tone: "warm" }, // foot left
-  { p: [0.19, 0.05, 0.16], s: [0.15, 0.07, 0.22], tone: "warm" }, // foot right
-  { p: [-0.47, 0.8, 0.1], s: [0.1, 0.1, 0.1], tone: "warm" }, // hand left
-  { p: [0.47, 0.8, 0.1], s: [0.1, 0.1, 0.1], tone: "warm" }, // hand right
-];
-
-/** Gopher stand-in, capsule parts: body + two arms. */
-const GOPHER_CAPSULES: Part[] = [
-  { p: [0, 0.62, 0], s: [0.4, 0.34, 0.36], tone: "warm" }, // body
-  { p: [-0.5, 0.74, 0.1], s: [0.085, 0.15, 0.085], r: [0, 0, -0.6], tone: "warm" },
-  { p: [0.5, 0.74, 0.1], s: [0.085, 0.15, 0.085], r: [0, 0, 0.6], tone: "warm" },
-];
-
-/** Gopher stand-in, box parts: two front teeth. */
-const GOPHER_TEETH: Part[] = [
-  { p: [-0.05, 0.96, 0.335], s: [0.075, 0.11, 0.04], tone: "paper" },
-  { p: [0.05, 0.96, 0.335], s: [0.075, 0.11, 0.04], tone: "paper" },
-];
-
-/** Procedural Go gopher stand-in (used until a GLB is provided). */
-export function GopherStandin({
-  palette,
-  castShadow,
-}: {
-  palette: ScenePalette;
-  castShadow: boolean;
-}) {
-  return (
-    <group>
-      <InstancedParts parts={GOPHER_SPHERES} palette={palette} castShadow={castShadow}>
-        <sphereGeometry args={[1, 14, 10]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.72} metalness={0.02} />
-      </InstancedParts>
-      <InstancedParts parts={GOPHER_CAPSULES} palette={palette} castShadow={castShadow}>
-        <capsuleGeometry args={[1, 1.1, 6, 12]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.72} metalness={0.02} />
-      </InstancedParts>
-      <InstancedParts parts={GOPHER_TEETH} palette={palette} castShadow={castShadow}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.6} metalness={0} />
-      </InstancedParts>
-    </group>
-  );
-}
 
 const ISLAND_TOP = 0.55;
 const ARCH_Z = -1.1;
@@ -327,14 +269,9 @@ export default function HomeStation({ palette, tier, reduced, shadow }: HomeProp
             document.body.style.cursor = "";
         }}
       >
-        <ModelOrFallback
-          id="gopher"
-          fallback={
-            <Gopher
-              reducedMotion={reduced}
-              onClick={handleGopherClick}
-            />
-          }
+        <Gopher
+          reducedMotion={reduced}
+          onClick={handleGopherClick}
         />
       </group>
     </group>

@@ -17,6 +17,7 @@ export default function EducationPanel({ onClose, focusOnMount }: Props) {
       title="Education"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#education-section"
     >
       <div className="space-y-4">
         {EDUCATION.map((edu) => {

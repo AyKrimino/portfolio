@@ -57,6 +57,7 @@ export default function ProjectPanel({
       title="Projects"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#projects-section"
     >
       <div ref={bodyRef} className="space-y-3">
         {displayed.map((project) => {

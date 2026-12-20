@@ -1021,3 +1021,19 @@ npm run dev                     # dev server on :3000 (bind 0.0.0.0 for preview)
   instanced gopher stand-in.
 - Verified the toy-diorama palette and gopher on `/immersive` in the browser
   (light mode, no console errors).
+
+## Done — immersive slice I (content display system)
+
+- Removed the old popup-on-scroll auto-open: station changes now leave the
+  dock collapsed; content opens only through tap-to-read actions.
+- `StationPanel` is now a non-modal dock (`role="complementary"`) with peek /
+  half / full snap states, Collapse / Read more controls, and an
+  "Open this section in normal mode" link.
+- Added deep-link aliases (`#home`, `#about`, ... and `#projects/<slug>`),
+  which open the matching dock on arrival.
+- Added a polite `aria-live` station announcement.
+- Removed the procedural `GopherStandin` and switched About to the `Gopher`
+  component.
+- Verified `/immersive` in the browser (dock opens via deep link, no console
+  errors); lint/typecheck/build pass; `/` 13.3 kB / 144 kB; `/immersive`
+  962 B / 108 kB.

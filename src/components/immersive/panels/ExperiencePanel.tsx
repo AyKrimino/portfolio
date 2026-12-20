@@ -48,6 +48,7 @@ export default function ExperiencePanel({
       title="Experience"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#experience-section"
     >
       <div className="space-y-3">
         {EXPERIENCE.map((exp) => {

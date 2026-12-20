@@ -23,6 +23,7 @@ export default function ResumePanel({
       title="Resume"
       onClose={onClose}
       focusOnMount={focusOnMount}
+      normalHref="/#resume-section"
     >
       <PDFViewer file="resume.pdf" downloadFileName="Ayoub_Krimi_Resume.pdf" />
       <div className="mt-4 flex justify-center">

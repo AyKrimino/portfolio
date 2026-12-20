@@ -272,14 +272,11 @@ export default function ImmersiveShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [panel, creditsOpen, menuOpen]);
 
-  // Each station with content panels shows its panel when it becomes active
-  // from 640 px up. On phones the scene stays visible first; the station's
-  // action button opens the bottom sheet on demand.
+  // Slice I: scrolling or moving never opens content on its own. The dock
+  // stays collapsed until the user explicitly opens it; only the heading is
+  // available on arrival. Content opens through the tap-to-read actions.
   useEffect(() => {
-    const narrow =
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 639px)").matches;
-    setPanel(narrow ? null : (PANEL_BY_STATION[station] ?? null));
+    setPanel(null);
     setFocusPanel(false);
     setFocusedProject(null);
     if (PANEL_BY_STATION[station] === "experience") {
@@ -372,13 +369,48 @@ export default function ImmersiveShell() {
     if (!booted) return;
     let raf = 0;
 
+    const ALIASES: Record<string, string> = {
+      home: "hero-section",
+      about: "about-section",
+      experience: "experience-section",
+      education: "education-section",
+      projects: "projects-section",
+      skills: "skills-section",
+      resume: "resume-section",
+      contact: "contact-section",
+    };
+
     const applyHash = () => {
-      const id = window.location.hash.slice(1);
-      if (!id) return;
+      const raw = window.location.hash.slice(1);
+      if (!raw) return;
+      const id = ALIASES[raw] ?? raw;
+      // Deep link to a single project: projects/<slug>
+      if (id.startsWith("projects/")) {
+        const slug = id.slice("projects/".length);
+        const index = projects.findIndex((item) => item.slug === slug);
+        if (index >= 0) {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            scrollToStation(4, false);
+            handleSelectProject(index);
+          });
+        }
+        return;
+      }
       const index = STATIONS.findIndex((item) => item.id === id);
       if (index > 0) {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => scrollToStation(index, false));
+      }
+      // Opening the dock for the linked station is an explicit user action
+      // (deep link), so open it on arrival.
+      const kind = PANEL_BY_STATION[index];
+      if (kind) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          scrollToStation(index, false);
+          openPanel(kind, kind === "experience" ? EXPERIENCE[0].id : undefined, PANEL_ACTION_ID[kind]);
+        });
       }
     };
 
@@ -390,7 +422,7 @@ export default function ImmersiveShell() {
       window.removeEventListener("load", applyHash);
       window.removeEventListener("hashchange", applyHash);
     };
-  }, [booted, scrollToStation]);
+  }, [booted, scrollToStation, openPanel, handleSelectProject]);
 
   const closeCredits = useCallback(() => setCreditsOpen(false), []);
   const handleContextLost = useCallback(() => setContextLost(true), []);
@@ -529,6 +561,10 @@ export default function ImmersiveShell() {
           />
         </div>
       )}
+
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {STATIONS[station].label}
+      </span>
 
       <ImmersiveHud
         station={station}
