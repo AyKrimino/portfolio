@@ -9,7 +9,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
-import { withBasePath } from "@/lib/base-path";
 
 // Shared with immersive mode (outline + ContactPanel). Kept unchanged.
 export const CONTACT_INTRO =
@@ -210,19 +209,6 @@ const ContactSection = () => {
           );
         })}
       </div>
-
-      {/* Portfolio demo preview */}
-      <figure className="mx-auto mt-10 w-full max-w-sm">
-        <div className="overflow-hidden rounded-[6px] border border-border bg-card/60 p-1.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={withBasePath("/demo.gif")}
-            alt="Portfolio demo"
-            loading="lazy"
-            className="h-auto w-full rounded-[2px] object-contain"
-          />
-        </div>
-      </figure>
 
       {/* Sign-off terminal node */}
       <div

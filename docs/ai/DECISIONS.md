@@ -1094,3 +1094,11 @@ Short log: decision, alternatives, why.
   links, and the channel link uses a stretched overlay under the copy button.
 - Shared `CONTACT_INTRO` / `LINK_ITEMS` exports untouched; immersive mode
   unchanged. No new dependencies.
+
+## D55 — Remove the gopher demo banner from normal Contact (2026-12-21)
+
+- User request: remove the animated gopher demo banner (`demo.gif` figure)
+  at the bottom of the normal-mode Contact section.
+- The `<figure>` and its `withBasePath` import are removed from
+  `ContactSection.tsx`; the sign-off terminal node stays. `public/demo.gif`
+  and the immersive ContactPanel that still uses it are untouched.
