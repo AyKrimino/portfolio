@@ -1042,3 +1042,22 @@ Short log: decision, alternatives, why.
 - No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
   typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
   108 kB.
+
+## D52 — Normal-mode Resume section redesign (2026-12-21)
+
+- Redesigned normal-mode Resume section with the same visual language as the
+  other redesigned sections (signal-bar heading, intro text, framed viewer).
+  Replaced the separate "Download PDF" button with an integrated toolbar
+  inside the PDF viewer.
+- PDF viewer (react-pdf, already a dependency) toolbar now includes:
+  previous/next page, current page / total pages, zoom out, zoom level,
+  zoom in, fit-to-width, download (existing PDF), and open in new tab.
+  Added accessible labels, keyboard shortcuts (arrows, +/-, 0), loading and
+  error fallbacks, and responsive sizing. No nested scrolling at default zoom.
+- Immersive mode and unrelated sections left untouched; only
+  `src/components/PDFViewer.tsx` and `src/components/ResumeSection.tsx`
+  changed. The existing PDF (`public/resume.pdf`) and its download name
+  (`Ayoub_Krimi_Resume.pdf`) are unchanged.
+- No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 12.9 kB / 143 kB; `/immersive` 959 B /
+  108 kB. No horizontal overflow at 375/768/1440 px.
