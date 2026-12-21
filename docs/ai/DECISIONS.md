@@ -992,3 +992,19 @@ Short log: decision, alternatives, why.
 - POSIFY case-study link/badge and internship wording are removed from
   normal-mode Projects and Education; normal-mode POSIFY description is
   neutralized. Data and immersive mode are untouched.
+
+## D49 — Normal-mode Phase 4: Projects section (2026-12-21)
+
+- Redesigned normal-mode Projects section with a distinctive bento layout:
+  three flagship projects (GoTron marked In Development, kriminoDB,
+  SysAct with 15+ GitHub stars highlighted) get prominent cards; six
+  beyond-stack projects (Django/DRF, NestJS, Spring Boot, PHP, Java Swing,
+  Android) get a compact grid with per-card expandable descriptions
+  (Show more / Show less, grid-rows transition, aria-expanded/aria-controls).
+- GoTron clearly marked In Development; UDP networking stated as planned,
+  not implemented. SysAct highlighted as a practical tool solving a real
+  i3wm problem. All nine repository links verified (HTTP 200).
+- Shared `src/data/projects.ts` and immersive mode left untouched: normal
+  mode uses a new `src/data/projects-showcase.ts` data file. No new
+  dependencies. Lint 0 errors, typecheck and build pass; `/` 13.4 kB /
+  144 kB; `/immersive` 958 B / 108 kB.

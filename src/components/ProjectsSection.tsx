@@ -1,142 +1,246 @@
 "use client";
 
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
-import { projects } from "@/data/projects";
-import { CASE_STUDIES } from "@/data/case-studies";
-import Link from "next/link";
 import { useState } from "react";
-import { Button } from "./ui/button";
-import { Github, ExternalLink, Star, Lock, ArrowUpRight } from "lucide-react";
+import type { ComponentType } from "react";
+import {
+  Github,
+  Star,
+  Gamepad2,
+  Database,
+  Terminal,
+  Code2,
+  ChevronDown,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
+import {
+  FLAGSHIP_PROJECTS,
+  BEYOND_PROJECTS,
+  type ShowcaseProject,
+} from "@/data/projects-showcase";
+
+const FLAGSHIP_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  gotron: Gamepad2,
+  kriminodb: Database,
+  sysact: Terminal,
+};
+
+const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
+  const Icon = FLAGSHIP_ICONS[project.slug] ?? Code2;
+
+  return (
+    <article className="group relative overflow-hidden rounded-[6px] border border-border bg-card p-5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 sm:p-6">
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-signal/60 to-signal/10 opacity-0 transition-opacity duration-[var(--duration-base)] ease-standard group-hover:opacity-100" />
+
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-heading text-foreground">
+              {project.shortTitle}
+            </h3>
+            {project.title !== project.shortTitle && (
+              <p className="text-micro text-muted-foreground">
+                {project.title}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+          {project.inDevelopment && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-signal/10 px-2.5 py-0.5 text-xs font-medium text-signal-ink">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-signal"
+              />
+              In Development
+            </span>
+          )}
+          {project.practical && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground/80">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              Solves a real problem
+            </span>
+          )}
+          {project.starsLabel && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground/80">
+              <Star className="h-3 w-3 fill-current text-signal-ink" aria-hidden="true" />
+              {project.starsLabel}
+            </span>
+          )}
+          {project.date && !project.inDevelopment && (
+            <span className="text-xs text-muted-foreground">{project.date}</span>
+          )}
+        </div>
+      </div>
+
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {project.techStack.map((tech) => (
+          <span
+            key={tech}
+            className="rounded-full border border-border bg-transparent px-2.5 py-1 text-xs text-foreground/80"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+        >
+          <Github className="h-4 w-4" aria-hidden="true" />
+          Source
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+        {project.liveDemo && (
+          <a
+            href={project.liveDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+          >
+            Live Demo
+          </a>
+        )}
+      </div>
+    </article>
+  );
+};
+
+const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <article className="group relative overflow-hidden rounded-[6px] border border-border bg-card/60 p-4 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/30">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-sm font-semibold text-foreground">
+          {project.shortTitle}
+        </h3>
+        {project.inDevelopment && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-signal/10 px-2 py-0.5 text-[10px] font-medium text-signal-ink">
+            In dev
+          </span>
+        )}
+      </div>
+
+      <div className="mt-2 flex flex-wrap gap-1">
+        {project.techStack.map((tech) => (
+          <span
+            key={tech}
+            className="rounded-full bg-secondary px-2 py-0.5 text-[10px] text-secondary-foreground/80"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div
+        id={`beyond-${project.slug}`}
+        className={`grid transition-[grid-template-rows] duration-[var(--duration-slow)] ease-out ${
+          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            {project.description}
+          </p>
+          {project.starsLabel && (
+            <p className="mt-2 inline-flex items-center gap-1 text-xs text-signal-ink">
+              <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+              {project.starsLabel}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-controls={`beyond-${project.slug}`}
+          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+        >
+          {expanded ? "Show less" : "Show more"}
+          <ChevronDown
+            className={`h-3 w-3 transition-transform duration-[var(--duration-base)] ease-standard ${
+              expanded ? "rotate-180" : ""
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+        >
+          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+          Source
+        </a>
+      </div>
+    </article>
+  );
+};
 
 const ProjectsSection = () => {
-  const [showAll, setShowAll] = useState(false);
-
-  const featuredProjects = projects.filter((project) => project.isFeatured);
-  const displayedProjects = showAll ? projects : featuredProjects;
-
   return (
     <section
       id="projects-section"
       className="min-h-screen w-full max-w-3xl mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
-      <h2 className="text-3xl font-bold text-center mb-12 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
-        Projects
-      </h2>
+      <div className="flex items-center gap-3 mb-10">
+        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
+        <h2 className="text-display-lg text-foreground">Projects</h2>
+      </div>
 
+      <p className="mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        A selection of my strongest engineering work — backend and systems
+        projects first, plus experiments across different stacks and
+        environments.
+      </p>
+
+      {/* Flagship projects */}
       <div className="space-y-6">
-        {displayedProjects.map((project) => {
-          const caseStudy =
-            project.slug === "posify" ? undefined : CASE_STUDIES[project.slug];
-          const description =
-            project.slug === "posify"
-              ? "An integrated parking management platform (POS + Backoffice) built for Asteroidea, with event-driven microservices in Go and hardware integrations for printers, barriers, and cameras."
-              : project.description;
+        <FlagshipCard project={FLAGSHIP_PROJECTS[0]} />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <FlagshipCard project={FLAGSHIP_PROJECTS[1]} />
+          <FlagshipCard project={FLAGSHIP_PROJECTS[2]} />
+        </div>
+      </div>
 
-          return (
-            <Card
-              key={project.slug}
-              className="group relative overflow-hidden border-border/60 hover:border-border transition-colors duration-300"
-            >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/60 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      {/* Beyond my core stack */}
+      <div className="mt-12">
+        <div className="mb-5 flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="h-4 w-1 rounded-full bg-signal/60"
+          />
+          <h3 className="text-heading text-foreground">
+            Beyond my core stack
+          </h3>
+        </div>
+        <p className="mb-5 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          Compact experiments exploring different technologies and development
+          environments.
+        </p>
 
-              <CardHeader>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <CardTitle className="text-lg sm:text-xl">
-                      {project.shortTitle || project.title}
-                    </CardTitle>
-                    {project.isFeatured && (
-                      <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-full">
-                        <Star className="h-3 w-3 fill-current" />
-                        Featured
-                      </span>
-                    )}
-                    {caseStudy && (
-                      <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                        Deep Dive
-                      </span>
-                    )}
-                    {project.isClosedSource && (
-                      <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-full">
-                        <Lock className="h-3 w-3" />
-                        Closed Source
-                      </span>
-                    )}
-                  </div>
-                  {project.date && (
-                    <span className="shrink-0 text-xs text-muted-foreground mt-1">
-                      {project.date}
-                    </span>
-                  )}
-                </div>
-              </CardHeader>
-
-              <CardContent className="pt-0">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {project.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs px-2.5 py-1 rounded-full bg-secondary text-secondary-foreground/80"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 mt-4">
-                  {project.links.github && (
-                    <Link
-                      href={project.links.github.trim()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <Github className="h-4 w-4" />
-                      Source
-                    </Link>
-                  )}
-                  {project.links.liveDemo && (
-                    <Link
-                      href={project.links.liveDemo.trim()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Live Demo
-                    </Link>
-                  )}
-
-                  {caseStudy && (
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="group/cs inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline sm:ml-auto"
-                    >
-                      View Case Study
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/cs:translate-x-0.5 group-hover/cs:-translate-y-0.5" />
-                    </Link>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
-
-        <div className="flex justify-center pt-2">
-          <Button
-            variant="outline"
-            className="group"
-            onClick={() => setShowAll(!showAll)}
-          >
-            {showAll ? "Show Less" : "Show All Projects"}
-            <span className="inline-block transition-transform duration-200 group-hover:translate-y-0.5">
-              {showAll ? "▲" : "▼"}
-            </span>
-          </Button>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {BEYOND_PROJECTS.map((project) => (
+            <BeyondCard key={project.slug} project={project} />
+          ))}
         </div>
       </div>
     </section>

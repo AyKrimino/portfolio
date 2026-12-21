@@ -1309,3 +1309,19 @@ feat/immersive-v4`). Never push `main`.
 - Checks: lint 0 errors (8 warnings), typecheck pass, build pass.
   `/` 15.5 kB / 146 kB; `/immersive` 963 B / 108 kB;
   `/projects/[slug]` 8.74 kB / 139 kB.
+
+## Done — normal-mode Phase 4 (Projects section, 2026-12-21)
+
+Files: `src/components/ProjectsSection.tsx` (full redesign), new
+`src/data/projects-showcase.ts` (9 projects: 3 flagship + 6 beyond).
+`src/data/projects.ts` and immersive mode untouched.
+
+- Flagship (bento): GoTron (In Development, UDP planned not implemented),
+  kriminoDB, SysAct (15+ stars, solves a real i3wm problem). Each: title,
+  concise description, tech tags, GitHub link.
+- Beyond my core stack (compact 1/2/3-col grid): Django/DRF, NestJS,
+  Spring Boot, PHP, Java Swing, Android. Per-card expandable description
+  (Show more / Show less). All six have working GitHub links.
+- Checks: lint 0 errors (7 warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB.
+- All 9 repository links verified (HTTP 200).
