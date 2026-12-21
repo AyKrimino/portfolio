@@ -1,0 +1,339 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "education": "Formation",
+    "resume": "CV",
+    "contact": "Contact",
+    "openNavigation": "Ouvrir la navigation",
+    "close": "Fermer",
+    "changeLanguage": "Changer de langue",
+    "toggleTheme": "Basculer le mode sombre",
+    "normalMode": "Normal",
+    "mode3d": "3D"
+  },
+  "mode": {
+    "continue3d": "Continuer en mode 3D",
+    "notNow": "Pas maintenant"
+  },
+  "hero": {
+    "status": "Ouvert aux opportunités en ingénierie backend",
+    "roleLine1": "Ingénieur logiciel",
+    "roleLine2": "— Backend & Systèmes",
+    "roleFull": "Ingénieur logiciel — Backend & Systèmes",
+    "command": "./build --production",
+    "intro": "Je construis des systèmes backend, j'explore les architectures distribuées et j'aime comprendre comment le logiciel fonctionne sous le capot.",
+    "focusBadge": "Ingénierie backend en production",
+    "viewProjects": "Voir les projets",
+    "contactMe": "Me contacter",
+    "explore3d": "Explorer en 3D",
+    "panelTitle": "system.status",
+    "online": "en ligne",
+    "roleLabel": "rôle",
+    "focusLabel": "focus",
+    "availabilityLabel": "disponibilité",
+    "scroll": "Défiler"
+  },
+  "about": {
+    "heading": "À propos",
+    "intro": "Je suis un ingénieur logiciel curieux, passionné par le développement backend, les réseaux et la programmation système.",
+    "mindsetTitle": "État d'esprit d'ingénieur",
+    "mindset": "J'aime comprendre le fonctionnement interne des choses, relever des défis techniques et construire des logiciels qui résolvent de vrais problèmes.",
+    "perspectiveTitle": "Perspective professionnelle",
+    "perspective": "Mon expérience chez Asteroidea, combinée à mes projets personnels, m'a permis de développer un état d'esprit d'ingénieur pratique et concret.",
+    "interestsLabel": "Centres d'intérêt",
+    "interests": {
+      "backend": "Ingénierie backend",
+      "distributed": "Systèmes distribués",
+      "networking": "Réseaux",
+      "gamedev": "Développement de jeux 2D",
+      "linux": "Linux & programmation système"
+    }
+  },
+  "experience": {
+    "heading": "Expérience",
+    "current": "Actuel",
+    "role": "Ingénieur logiciel",
+    "period": "Janvier 2026 – Aujourd'hui",
+    "location": "Mégrine, Ben Arous, Tunisie · Sur site",
+    "description": "Conception et maintenance d'une plateforme de gestion de stationnement en production combinant terminaux de point de vente (POS), services backend et backoffice d'administration.",
+    "achievementLabel": "Réalisation en production",
+    "achievementTitle": "Plus de 80 terminaux POS en production",
+    "inProduction": "En production",
+    "planned": "Prévu : aéroport international du Caire",
+    "plannedNote": "Le déploiement à l'aéroport international du Caire est prévu, mais pas encore en ligne.",
+    "contributionsLabel": "Contributions",
+    "contributions": [
+      "Développement de services backend en Go et d'API REST.",
+      "Conception de schémas PostgreSQL et des opérations de base de données.",
+      "Construction de microservices et de communication événementielle avec NATS.",
+      "Mise en place de la communication en temps réel via Server-Sent Events (SSE)."
+    ],
+    "moreContributions": [
+      "Développement des interfaces POS et Backoffice avec React et Tailwind CSS.",
+      "Construction d'un microservice d'intégration des imprimantes de reçus Epson via des commandes hexadécimales bas niveau.",
+      "Travail sur l'authentification, l'autorisation, la concurrence et les performances.",
+      "Gestion des services conteneurisés avec Docker et des flux de déploiement."
+    ],
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "technologiesLabel": "Technologies"
+  },
+  "projects": {
+    "heading": "Projets",
+    "intro": "Une sélection de mes meilleurs travaux d'ingénierie — d'abord des projets backend et systèmes, ainsi que des expérimentations sur différentes stacks et environnements.",
+    "beyondHeading": "Au-delà de ma stack principale",
+    "beyondIntro": "Des expérimentations compactes explorant différentes technologies et environnements de développement.",
+    "inDevelopment": "En développement",
+    "inDevShort": "En dev",
+    "solvesRealProblem": "Résout un vrai problème",
+    "source": "Code source",
+    "liveDemo": "Démo en ligne",
+    "viewCaseStudy": "Voir l'étude de cas",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "items": {
+      "gotron": {
+        "title": "GoTron — Jeu multijoueur",
+        "description": "Un projet de jeu multijoueur combinant ingénierie serveur en Go et développement de jeux 2D avec Love2D et Lua. Il propose des parties multijoueurs concurrentes et une gestion de l'état du jeu côté serveur, avec rendu 2D. Les requêtes HTTP servent actuellement aux tests réseau ; la mise en réseau UDP est prévue mais pas encore implémentée.",
+        "date": "En développement"
+      },
+      "kriminodb": {
+        "title": "kriminoDB — Magasin clé-valeur distribué",
+        "description": "Un magasin clé-valeur distribué en mémoire écrit en Go, avec opérations TCP pour les clients et communication entre nœuds basée sur gossip. Il implémente un cluster multi-nœuds avec découverte automatique des pairs, réplication par gossip, détection de pannes avec retrait automatique des pairs, valeurs versionnées pour résoudre les conflits et gestion mémoire par TTL pour dédupliquer les messages."
+      },
+      "sysact": {
+        "title": "SysAct — Utilitaire système Linux",
+        "description": "Une application TUI Linux qui simplifie les actions système courantes comme la déconnexion, la veille, le redémarrage et l'extinction. Elle propose des raccourcis clavier configurables, des boîtes de confirmation avec compte à rebours, une localisation en anglais, français, espagnol et arabe, des thèmes configurables et des journaux rotatifs structurés, distribuée comme paquet Debian. Un outil pratique conçu pour résoudre un vrai problème avec ma configuration i3wm — pas un projet tutoriel de plus.",
+        "date": "Mai 2025",
+        "starsLabel": "Plus de 15 étoiles GitHub (16 au maximum)"
+      },
+      "educational-platform-managment": {
+        "title": "Educational Platform Management",
+        "description": "Un système de gestion de l'apprentissage full-stack inspiré de Google Classroom, permettant l'interaction entre enseignants et étudiants."
+      },
+      "resume-generator": {
+        "title": "Resume Generator",
+        "description": "Un créateur de CV permettant de créer, prévisualiser et télécharger des CV aux formats HTML, Markdown ou PDF."
+      },
+      "wallpaper-api": {
+        "title": "Wallpaper API",
+        "description": "Une API REST pour gérer les fonds d'écran et thèmes afin de faire tourner automatiquement l'arrière-plan du bureau, avec communication HTTP/JSON et stockage persistant."
+      },
+      "classic-php-store": {
+        "title": "Classic PHP Store",
+        "description": "Un site e-commerce classique construit en PHP procédural et MySQL : authentification, gestion des produits, panier, commandes, paiements et livraison."
+      },
+      "donation-system": {
+        "title": "Donation System",
+        "description": "Un système de gestion des dons avec une architecture structurée (models, DAO, services) et une interface graphique de bureau."
+      },
+      "notemd": {
+        "title": "NoteMD",
+        "description": "Une application Android éducative de notes Markdown avec authentification, stockage local SQLite, écriture et prévisualisation Markdown."
+      }
+    }
+  },
+  "skills": {
+    "heading": "Compétences et technologies",
+    "intro": "Technologies et domaines que j'ai utilisés ou explorés, regroupés par champ.",
+    "categories": {
+      "backend": "Backend",
+      "databases": "Bases de données",
+      "systems-networking": "Systèmes et réseaux",
+      "tools-infrastructure": "Outils et infrastructure",
+      "frontend": "Frontend",
+      "game-low-level": "Développement de jeux et programmation bas niveau"
+    },
+    "items": {
+      "go": "Go",
+      "django": "Django",
+      "drf": "Django REST Framework",
+      "nestjs": "NestJS",
+      "spring-boot": "Spring Boot",
+      "php": "PHP",
+      "postgresql": "PostgreSQL",
+      "mysql": "MySQL",
+      "sqlite": "SQLite",
+      "linux": "Linux",
+      "tcp": "TCP",
+      "http": "HTTP",
+      "distributed-systems": "Systèmes distribués",
+      "concurrency": "Concurrence",
+      "networking": "Réseaux",
+      "docker": "Docker",
+      "docker-compose": "Docker Compose",
+      "nginx": "Nginx",
+      "git": "Git",
+      "nats": "NATS",
+      "redis": "Redis",
+      "react": "React",
+      "nextjs": "Next.js",
+      "typescript": "TypeScript",
+      "tailwind-css": "Tailwind CSS",
+      "c": "C",
+      "lua": "Lua",
+      "love2d": "Love2D",
+      "sdl2": "SDL2",
+      "sdl3": "SDL3"
+    }
+  },
+  "education": {
+    "heading": "Formation",
+    "inProgress": "En cours",
+    "topicsLabel": "Thèmes",
+    "items": {
+      "isi-masters-ssii": {
+        "degree": "Master professionnel",
+        "fieldOfStudy": "Systèmes d'information et sécurité des infrastructures",
+        "institution": "Institut Supérieur d'Informatique (ISI), Ariana",
+        "location": "Ariana, Tunisie",
+        "period": "Sep 2026 – Juin 2028",
+        "description": "Un master professionnel axé sur la sécurisation des systèmes d'information, des réseaux et des infrastructures. Il approfondit la cybersécurité, la conception de systèmes sécurisés, la sécurité des réseaux et infrastructures et la gestion des risques pour les environnements IT réels.",
+        "topics": {
+          "Cybersecurity": "Cybersécurité",
+          "Network Security": "Sécurité des réseaux",
+          "Information Security": "Sécurité de l'information",
+          "Systems Security": "Sécurité des systèmes",
+          "Risk Management": "Gestion des risques",
+          "Security Architecture": "Architecture de sécurité"
+        }
+      },
+      "isi-bachelors": {
+        "degree": "Licence",
+        "fieldOfStudy": "Informatique",
+        "institution": "Institut Supérieur d'Informatique (ISI), Ariana",
+        "location": "Ariana, Tunisie",
+        "period": "Sep 2023 – Juin 2026",
+        "description": "Une base large et pratique en informatique : architecture des ordinateurs, systèmes d'exploitation, algorithmes et structures de données, bases de données, réseaux, développement web full-stack et introduction à l'intelligence artificielle et au machine learning. Ce parcours académique a forgé ma compréhension du logiciel, des concepts système bas niveau au développement d'applications modernes.",
+        "topics": {
+          "Computer Science": "Informatique",
+          "Go": "Go",
+          "Linux": "Linux",
+          "Distributed Systems": "Systèmes distribués",
+          "Microservices": "Microservices",
+          "REST APIs": "API REST",
+          "PostgreSQL": "PostgreSQL"
+        }
+      }
+    }
+  },
+  "resume": {
+    "heading": "CV",
+    "description": "Mon CV au format PDF. Prévisualisez-le ici, zoomez pour lire, ou téléchargez-le et ouvrez-le dans un nouvel onglet.",
+    "file": "resume.pdf",
+    "downloadFileName": "Ayoub_Krimi_Resume.pdf"
+  },
+  "pdfViewer": {
+    "regionLabel": "Visionneuse PDF",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "zoomOut": "Zoom arrière",
+    "zoomIn": "Zoom avant",
+    "fitToWidth": "Ajuster à la largeur",
+    "downloadPdf": "Télécharger le PDF",
+    "openInNewTab": "Ouvrir dans un nouvel onglet",
+    "loadFailed": "Échec du chargement de l'aperçu PDF.",
+    "downloadInstead": "Télécharger à la place"
+  },
+  "contact": {
+    "heading": "Contact",
+    "lead": "Vous souhaitez collaborer ou discuter d'une opportunité en ingénierie logicielle ? N'hésitez pas à me contacter. Je suis toujours ouvert aux échanges techniques enrichissants et aux nouveaux défis.",
+    "emailLabel": "E-mail",
+    "sendEmail": "Envoyer un e-mail",
+    "copyEmailLabel": "adresse e-mail",
+    "otherChannels": "Autres canaux",
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
+    "channels": {
+      "phone": {
+        "label": "Téléphone",
+        "copyLabel": "numéro de téléphone"
+      },
+      "telegram": {
+        "label": "Telegram"
+      },
+      "github": {
+        "label": "GitHub"
+      },
+      "linkedin": {
+        "label": "LinkedIn"
+      }
+    }
+  },
+  "copy": {
+    "copy": "Copier {label}",
+    "copied": "{label} copié",
+    "error": "Impossible de copier {label}",
+    "statusCopied": "Copié dans le presse-papiers",
+    "statusError": "Impossible de copier dans le presse-papiers"
+  },
+  "caseStudy": {
+    "backToProjects": "Retour aux projets",
+    "closedSource": "Source fermée",
+    "overview": "Aperçu",
+    "whatIDid": "Ce que j'ai fait",
+    "architecture": "Architecture",
+    "challenges": "Défis et solutions",
+    "activeDevelopmentTitle": "Un développement actif et régulier",
+    "activeDevelopmentBody": "Asteroidea utilise GitLab en interne plutôt que GitHub. Ce graphique d'activité est donc le vrai relevé quotidien du stage et de la mission freelance — commits, merge requests et revues sur POSIFY — et non un profil GitHub qui semble calme pendant cette période.",
+    "activityAlt": "Activité de contribution GitLab pendant le stage et la mission freelance POSIFY",
+    "demo": "Démo",
+    "videoUnsupported": "Votre navigateur ne prend pas en charge la vidéo intégrée.",
+    "screenshots": "Captures d'écran",
+    "reportPresentations": "Rapport et présentations",
+    "downloadDoc": "Télécharger {label}",
+    "getInTouch": "Me contacter",
+    "posify": {
+      "title": "POSIFY – Plateforme de gestion de stationnement",
+      "confidentialNote": "POSIFY est un système de production à code source fermé, développé pour Asteroidea sous NDA actif. Le code source n'est pas public, mais cette étude de cas couvre l'architecture, mes contributions et des captures d'écran de l'interface.",
+      "tagline": "Une plateforme intégrée de gestion de stationnement — point de vente (POS), backoffice et matériel réel, reliés par des microservices événementiels.",
+      "role": "Stagiaire développeur full-stack → Développeur logiciel freelance",
+      "period": "Jan 2026 – Aujourd'hui",
+      "overview": [
+        "POSIFY est la solution de gestion de stationnement d'Asteroidea : une application Point de Vente (POS) exécutée sur les terminaux de parking, associée à une plateforme Backoffice pour l'administration, la supervision et la configuration.",
+        "J'ai rejoint l'équipe comme stagiaire de fin d'études (PFE) pour construire les services backend essentiels et les parcours frontend, puis j'ai poursuivi en freelance après l'obtention de mon diplôme, en aidant à faire passer la plateforme des tests internes aux démos clients et au déploiement."
+      ],
+      "highlights": [
+        "Conception et implémentation d'API REST et de services backend en Go (Gin), couvrant la logique métier et la modélisation des données PostgreSQL pour le POS et le Backoffice.",
+        "Création d'interfaces React/TypeScript pour les parcours opérationnels quotidiens et les écrans d'administration et de configuration.",
+        "Construction de microservices événementiels avec NATS pour synchroniser en temps réel le POS, le Backoffice et les systèmes externes.",
+        "Développement d'un microservice dédié à l'intégration des imprimantes de reçus EPSON, ainsi que des intégrations matérielles pour le PMS, le moteur tarifaire, la barrière et les caméras via HTTP, Server-Sent Events et NATS.",
+        "Mise en place de l'authentification, du contrôle d'accès basé sur les rôles (RBAC) et des tableaux de bord d'administration.",
+        "Conteneurisation de tous les services avec Docker/Docker Compose et publication des images vers un registre Nexus privé dans le cadre du pipeline de déploiement.",
+        "En freelance, livraison continue de fonctionnalités, de refactorisations et d'optimisations de performance, et préparation de la plateforme aux démos clients et au déploiement."
+      ],
+      "architecture": [
+        "Le backend est découpé en microservices Go (Gin), chacun responsable d'une partie du domaine — impression, tarification, contrôle d'accès — et communiquant de manière asynchrone via NATS plutôt que par des appels point à point rigides, afin d'ajouter du matériel ou des services sans retravailler l'existant.",
+        "PostgreSQL sert de référence pour les données POS/Backoffice, tandis que les événements temps réel (ouverture d'une barrière, impression d'un ticket) transitent par NATS et Server-Sent Events pour tenir à jour l'interface POS et les tableaux de bord Backoffice.",
+        "Le tout fonctionne en conteneurs Docker Compose en local et en préproduction, avec des images publiées vers un registre Nexus privé avant validation dans l'environnement de test de l'entreprise et déploiement."
+      ],
+      "challenges": [
+        {
+          "title": "Parler à du vrai matériel",
+          "description": "Les terminaux de parking ne sont pas que du logiciel — le POS devait piloter de manière fiable une imprimante de reçus EPSON, un PMS, un moteur tarifaire, une barrière physique et un système de caméras, chacun avec ses particularités de protocole. J'ai créé un microservice d'impression dédié et intégré le reste via un mélange de HTTP, SSE et NATS selon les besoins de chaque appareil."
+        },
+        {
+          "title": "Garder deux applications et le matériel synchronisés",
+          "description": "Les terminaux POS, le Backoffice et le matériel physique doivent partager une vue cohérente de l'état en temps réel. L'architecture événementielle NATS a imposé de définir dès le départ des contrats d'événements clairs pour que les services évoluent indépendamment sans se désynchroniser à leur insu."
+        },
+        {
+          "title": "Du projet de stage à la production",
+          "description": "Le plus dur en freelance n'a pas été d'écrire de nouvelles fonctionnalités, mais le travail moins visible : refactorisation, optimisation des performances et validation approfondie dans des environnements proches de la production pour que la plateforme tienne lors des démos et déploiements clients."
+        }
+      ],
+      "screenshotAlts": [
+        "Tableau de bord POSIFY Backoffice",
+        "Interface du terminal POSIFY POS",
+        "Écran de configuration POSIFY"
+      ],
+      "documentLabels": {
+        "report": "Rapport PFE",
+        "presentation0": "ISI Ariana — Présentation de soutenance",
+        "presentation1": "Asteroidea — Présentation interne"
+      }
+    }
+  }
+}

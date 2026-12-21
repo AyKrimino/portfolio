@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { withBasePath } from "@/lib/base-path";
+import { useI18n } from "@/i18n/I18nProvider";
 
 pdfjs.GlobalWorkerOptions.workerSrc = withBasePath("/pdf.worker.min.mjs");
 
@@ -30,6 +31,7 @@ interface PDFViewerProps {
 }
 
 const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) => {
+  const { t } = useI18n();
   const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1);
@@ -121,9 +123,9 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           onClick={() => goToPage(-1)}
           disabled={pageNumber <= 1 || !numPages}
           className={iconButton}
-          aria-label="Previous page"
+          aria-label={t("pdfViewer.previousPage")}
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
         </button>
         <span
           className="min-w-[4.5rem] text-center text-xs tabular-nums text-muted-foreground"
@@ -136,9 +138,9 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           onClick={() => goToPage(1)}
           disabled={!numPages || pageNumber >= (numPages ?? 1)}
           className={iconButton}
-          aria-label="Next page"
+          aria-label={t("pdfViewer.nextPage")}
         >
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
         </button>
       </div>
 
@@ -148,7 +150,7 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           onClick={() => zoom(-SCALE_STEP)}
           disabled={scale <= MIN_SCALE}
           className={iconButton}
-          aria-label="Zoom out"
+          aria-label={t("pdfViewer.zoomOut")}
         >
           <ZoomOut className="h-4 w-4" />
         </button>
@@ -160,7 +162,7 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           onClick={() => zoom(SCALE_STEP)}
           disabled={scale >= MAX_SCALE}
           className={iconButton}
-          aria-label="Zoom in"
+          aria-label={t("pdfViewer.zoomIn")}
         >
           <ZoomIn className="h-4 w-4" />
         </button>
@@ -168,8 +170,8 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           type="button"
           onClick={fitToWidth}
           className={iconButton}
-          aria-label="Fit to width"
-          title="Fit to width"
+          aria-label={t("pdfViewer.fitToWidth")}
+          title={t("pdfViewer.fitToWidth")}
         >
           <Scan className="h-4 w-4" />
         </button>
@@ -180,8 +182,8 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           href={pdfUrl}
           download={downloadFileName}
           className={iconButton}
-          aria-label="Download PDF"
-          title="Download PDF"
+          aria-label={t("pdfViewer.downloadPdf")}
+          title={t("pdfViewer.downloadPdf")}
         >
           <Download className="h-4 w-4" />
         </a>
@@ -190,8 +192,8 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           target="_blank"
           rel="noopener noreferrer"
           className={iconButton}
-          aria-label="Open in new tab"
-          title="Open in new tab"
+          aria-label={t("pdfViewer.openInNewTab")}
+          title={t("pdfViewer.openInNewTab")}
         >
           <ExternalLink className="h-4 w-4" />
         </a>
@@ -204,7 +206,7 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
       ref={containerRef}
       tabIndex={0}
       role="region"
-      aria-label="Resume PDF viewer"
+      aria-label={t("pdfViewer.regionLabel")}
       onKeyDown={handleKeyDown}
       className="rounded-[6px] border border-border bg-card/60 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
@@ -223,12 +225,12 @@ const PDFViewer = ({ file, downloadFileName, maxWidth = 780 }: PDFViewerProps) =
           }
           error={
             <div className="flex flex-col items-center justify-center py-20 gap-3 text-muted-foreground">
-              <p className="text-sm">Failed to load PDF preview.</p>
+              <p className="text-sm">{t("pdfViewer.loadFailed")}</p>
               {downloadFileName && (
                 <a href={pdfUrl} download={downloadFileName}>
                   <Button size="sm">
                     <Download className="h-4 w-4" />
-                    Download instead
+                    {t("pdfViewer.downloadInstead")}
                   </Button>
                 </a>
               )}

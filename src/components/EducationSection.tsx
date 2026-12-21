@@ -1,7 +1,13 @@
+"use client";
+
 import { GraduationCap, MapPin } from "lucide-react";
-import { EDUCATION_SHOWCASE } from "@/data/education-showcase";
+import { useI18n } from "@/i18n/I18nProvider";
+import { useEducationShowcase } from "@/i18n/content";
 
 const EducationSection = () => {
+  const { t } = useI18n();
+  const education = useEducationShowcase();
+
   return (
     <section
       id="education-section"
@@ -9,23 +15,23 @@ const EducationSection = () => {
     >
       <div className="flex items-center gap-3 mb-10">
         <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
-        <h2 className="text-display-lg text-foreground">Education</h2>
+        <h2 className="text-display-lg text-foreground">{t("education.heading")}</h2>
       </div>
 
       <div className="relative">
         <div
-          className="absolute left-[15px] top-2 bottom-2 w-px bg-border sm:left-[19px]"
+          className="absolute start-[15px] top-2 bottom-2 w-px bg-border sm:start-[19px]"
           aria-hidden="true"
         />
 
         <div className="space-y-8">
-          {EDUCATION_SHOWCASE.map((edu) => {
+          {education.map((edu) => {
             const isInProgress = edu.status === "in-progress";
 
             return (
-              <article key={edu.id} className="relative pl-10 sm:pl-14">
+              <article key={edu.id} className="relative ps-10 sm:ps-14">
                 <span
-                  className={`absolute left-0 top-1.5 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-background ${
+                  className={`absolute start-0 top-1.5 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-background ${
                     isInProgress ? "border-green-500" : "border-border"
                   }`}
                   aria-hidden="true"
@@ -54,7 +60,7 @@ const EducationSection = () => {
                             aria-hidden="true"
                             className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"
                           />
-                          In Progress
+                          {t("education.inProgress")}
                         </span>
                       )}
                     </div>
@@ -80,7 +86,7 @@ const EducationSection = () => {
                   {edu.topics.length > 0 && (
                     <div className="mt-4">
                       <h4 className="text-micro uppercase tracking-[0.18em] text-muted-foreground mb-2">
-                        Topics
+                        {t("education.topicsLabel")}
                       </h4>
                       <ul className="flex flex-wrap gap-1.5">
                         {edu.topics.map((topic) => {
@@ -89,6 +95,7 @@ const EducationSection = () => {
                             <li key={topic.name}>
                               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-foreground/90">
                                 {topic.logo ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
                                   <img
                                     src={topic.logo}
                                     alt=""

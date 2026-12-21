@@ -8,6 +8,7 @@ import {
   is3dCardDismissed,
   setStoredMode,
 } from "@/lib/immersive-storage";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Dismissible, non-blocking first-visit card. Shown once on `/` until the
@@ -16,6 +17,7 @@ import {
  */
 export default function ModeReturnCard() {
   const [visible, setVisible] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (is3dCardDismissed()) return;
@@ -31,7 +33,7 @@ export default function ModeReturnCard() {
   };
 
   return (
-    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 flex max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-[4px] border border-border bg-card p-3 text-card-foreground sm:flex-row sm:items-center sm:gap-2">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-[max(1rem,env(safe-area-inset-left))] rtl:start-[max(1rem,env(safe-area-inset-right))] z-40 flex max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-[4px] border border-border bg-card p-3 text-card-foreground sm:flex-row sm:items-center sm:gap-2">
       <Link
         href="/immersive"
         onClick={() => {
@@ -40,14 +42,14 @@ export default function ModeReturnCard() {
         }}
         className="inline-flex h-11 items-center justify-center rounded-[4px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-primary/90"
       >
-        Continue in 3D mode
+        {t("mode.continue3d")}
       </Link>
       <button
         type="button"
         onClick={dismiss}
         className="inline-flex h-11 items-center justify-center rounded-[4px] px-3 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent hover:text-foreground cursor-pointer"
       >
-        Not now
+        {t("mode.notNow")}
       </button>
     </div>
   );

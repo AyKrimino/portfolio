@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
+import { useI18n } from "@/i18n/I18nProvider";
 
 // Shared with immersive mode (outline + ContactPanel). Kept unchanged.
 export const CONTACT_INTRO =
@@ -41,39 +44,32 @@ export const LINK_ITEMS = [
   },
 ];
 
-const CONTACT_LEAD =
-  "Interested in working together or discussing a software engineering opportunity? Feel free to reach out. I'm always open to meaningful technical conversations and new challenges.";
-
 const EMAIL = {
-  label: "Email",
   detail: "ayoub.krimi14@gmail.com",
   href: "mailto:ayoub.krimi14@gmail.com",
 };
 
 type ContactChannel = {
   id: string;
-  label: string;
   detail: string;
   href: string;
   external: boolean;
   IconComponent: LucideIcon;
-  /** When set, the card shows a copy button for the detail text. */
-  copyLabel?: string;
+  /** When true, the card shows a copy button for the detail text. */
+  copyable?: boolean;
 };
 
 const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: "phone",
-    label: "Phone",
     detail: "+216 55 409 969",
     href: "tel:+21655409969",
     external: false,
     IconComponent: Phone,
-    copyLabel: "phone number",
+    copyable: true,
   },
   {
     id: "telegram",
-    label: "Telegram",
     detail: "@krimino",
     href: "https://t.me/krimino",
     external: true,
@@ -81,7 +77,6 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   },
   {
     id: "github",
-    label: "GitHub",
     detail: "@AyKrimino",
     href: "https://github.com/AyKrimino",
     external: true,
@@ -89,7 +84,6 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   },
   {
     id: "linkedin",
-    label: "LinkedIn",
     detail: "in/ayoub-krimi",
     href: "https://linkedin.com/in/ayoub-krimi",
     external: true,
@@ -98,6 +92,8 @@ const CONTACT_CHANNELS: ContactChannel[] = [
 ];
 
 const ContactSection = () => {
+  const { t } = useI18n();
+
   return (
     <section
       id="contact-section"
@@ -105,11 +101,11 @@ const ContactSection = () => {
     >
       <div className="flex items-center gap-3 mb-4">
         <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
-        <h2 className="text-display-lg text-foreground">Contact</h2>
+        <h2 className="text-display-lg text-foreground">{t("contact.heading")}</h2>
       </div>
 
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        {CONTACT_LEAD}
+        {t("contact.lead")}
       </p>
 
       {/* Primary action — email */}
@@ -125,16 +121,19 @@ const ContactSection = () => {
           </span>
           <div className="min-w-0">
             <p className="text-micro uppercase tracking-[0.18em] text-muted-foreground">
-              {EMAIL.label}
+              {t("contact.emailLabel")}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <a
                 href={EMAIL.href}
                 className="break-all rounded-[4px] text-base font-semibold text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-signal-ink sm:text-heading"
               >
-                {EMAIL.detail}
+                <bdi dir="ltr">{EMAIL.detail}</bdi>
               </a>
-              <CopyButton value={EMAIL.detail} label="email address" />
+              <CopyButton
+                value={EMAIL.detail}
+                label={t("contact.copyEmailLabel")}
+              />
             </div>
           </div>
         </div>
@@ -143,9 +142,9 @@ const ContactSection = () => {
           href={EMAIL.href}
           className="group/cta inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[4px] bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-signal hover:text-signal-foreground sm:self-center"
         >
-          Send an email
+          {t("contact.sendEmail")}
           <ArrowRight
-            className="h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard group-hover/cta:translate-x-0.5"
+            className="h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard group-hover/cta:translate-x-0.5 rtl:rotate-180 rtl:group-hover/cta:-translate-x-0.5"
             aria-hidden="true"
           />
         </a>
@@ -158,13 +157,14 @@ const ContactSection = () => {
           className="h-4 w-1 rounded-full bg-signal/60"
         />
         <h3 className="text-micro uppercase tracking-[0.18em] text-muted-foreground">
-          Other channels
+          {t("contact.otherChannels")}
         </h3>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {CONTACT_CHANNELS.map((item) => {
           const Icon = item.IconComponent;
+          const label = t(`contact.channels.${item.id}.label`);
 
           return (
             <div
@@ -182,26 +182,29 @@ const ContactSection = () => {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-foreground">
-                    {item.label}
+                    {label}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {item.detail}
+                    <bdi dir="ltr">{item.detail}</bdi>
                   </span>
                 </span>
                 {item.external && (
                   <>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:text-signal-ink"
+                      className="h-4 w-4 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:text-signal-ink rtl:-scale-x-100"
                       aria-hidden="true"
                     />
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only">
+                      {" "}
+                      {t("contact.opensInNewTab")}
+                    </span>
                   </>
                 )}
               </a>
-              {item.copyLabel && (
+              {item.copyable && (
                 <CopyButton
                   value={item.detail}
-                  label={item.copyLabel}
+                  label={t(`contact.channels.${item.id}.copyLabel`)}
                   className="relative z-10"
                 />
               )}

@@ -5,21 +5,24 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from "./ui/sheet";
 import { Menu } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import ModeToggle from "./ModeToggle";
+import { LanguageSwitcher, LanguageSwitcherGroup } from "./LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const NAV_ITEMS = [
-  { id: "hero-section", label: "Home" },
-  { id: "about-section", label: "About" },
-  { id: "experience-section", label: "Experience" },
-  { id: "projects-section", label: "Projects" },
-  { id: "skills-section", label: "Skills" },
-  { id: "education-section", label: "Education" },
-  { id: "resume-section", label: "Resume" },
-  { id: "contact-section", label: "Contact" },
-];
+  { id: "hero-section", key: "home" },
+  { id: "about-section", key: "about" },
+  { id: "experience-section", key: "experience" },
+  { id: "projects-section", key: "projects" },
+  { id: "skills-section", key: "skills" },
+  { id: "education-section", key: "education" },
+  { id: "resume-section", key: "resume" },
+  { id: "contact-section", key: "contact" },
+] as const;
 
 export default function StickyNav() {
   const [active, setActive] = useState<string>("hero-section");
   const [scrolled, setScrolled] = useState(false);
+  const { t, dir } = useI18n();
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -66,14 +69,14 @@ export default function StickyNav() {
               <li key={item.id} className="h-14">
                 <a
                   href={`#${item.id}`}
-                  className={`relative flex h-full items-center px-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard lg:px-3 ${
+                  className={`relative flex h-full items-center whitespace-nowrap px-1 text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-standard lg:px-3 ${
                     active === item.id
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                   aria-current={active === item.id ? "true" : undefined}
                 >
-                  {item.label}
+                  {t(`nav.${item.key}`)}
                   {active === item.id && (
                     <span
                       aria-hidden="true"
@@ -86,6 +89,7 @@ export default function StickyNav() {
           </ul>
 
           <div className="hidden md:flex flex-1 items-center justify-end gap-1">
+            <LanguageSwitcher />
             <span className="lg:hidden">
               <ModeToggle mode="normal" compact />
             </span>
@@ -100,15 +104,20 @@ export default function StickyNav() {
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  aria-label="Open navigation"
+                  aria-label={t("nav.openNavigation")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent cursor-pointer"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
               </SheetTrigger>
               <SheetContent
-                side="left"
-                className="w-64 border-r border-border bg-background"
+                side={dir === "rtl" ? "right" : "left"}
+                closeLabel={t("nav.close")}
+                className={`w-64 bg-background ${
+                  dir === "rtl"
+                    ? "border-s border-border"
+                    : "border-e border-border"
+                }`}
               >
                 <div className="mt-12 flex flex-col gap-1">
                   {NAV_ITEMS.map((item) => (
@@ -125,13 +134,16 @@ export default function StickyNav() {
                         {active === item.id && (
                           <span
                             aria-hidden="true"
-                            className="absolute inset-y-2 left-0 w-0.5 bg-signal"
+                            className="absolute inset-y-2 start-0 w-0.5 bg-signal"
                           />
                         )}
-                        {item.label}
+                        {t(`nav.${item.key}`)}
                       </a>
                     </SheetClose>
                   ))}
+                  <div className="mt-4 border-t border-border pt-4">
+                    <LanguageSwitcherGroup />
+                  </div>
                   <div className="mt-4 border-t border-border pt-4">
                     <ModeToggle mode="normal" />
                   </div>
@@ -139,6 +151,7 @@ export default function StickyNav() {
               </SheetContent>
             </Sheet>
             <div className="flex items-center gap-1">
+              <LanguageSwitcher />
               <ModeToggle mode="normal" compact />
               <ThemeToggle />
             </div>

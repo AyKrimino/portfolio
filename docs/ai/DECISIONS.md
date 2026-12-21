@@ -1102,3 +1102,50 @@ Short log: decision, alternatives, why.
 - The `<figure>` and its `withBasePath` import are removed from
   `ContactSection.tsx`; the sign-off terminal node stays. `public/demo.gif`
   and the immersive ContactPanel that still uses it are untouched.
+
+## D56 — Internationalization (en / ar / fr) on branch feat/i18n (2026-12-21)
+
+- New branch `feat/i18n` from `portfolio/normal-mode-redesign`. Keeps the
+  static export and all existing routes (`/`, `/projects/[slug]`, `/immersive`).
+- Approach: lightweight client-side i18n, no new dependency. The site is a
+  static export with no server runtime, and visitors pick their language in
+  the browser, so the locale lives in localStorage (`portfolio:locale`) and in
+  the `<html lang dir>` attributes instead of in URL prefixes. English is the
+  default; the selected locale persists across visits.
+- Files: `src/i18n/config.ts` (locales, direction, labels), `locales/en.json`,
+  `locales/ar.json`, `locales/fr.json` (same key structure), `translate.ts`
+  (dot-path lookup, `{param}` interpolation, English fallback), `I18nProvider.tsx`
+  (`useI18n`: `t`, `tr`, `locale`, `dir`, `setLocale`), `content.ts` (localized
+  views over the data showcase files, falling back to the English data value).
+  `src/app/layout.tsx` wraps the app in `I18nProvider` and adds an inline
+  pre-hydration script for the stored locale, plus `IBM Plex Sans Arabic`
+  (`--font-arabic`, preload off) for Arabic.
+- All normal-mode copy comes from the JSON files: nav, hero, about, experience,
+  projects (UI + all 9 showcase entries), skills (categories + items),
+  education, resume, PDF viewer, contact, copy button, mode toggle/return card,
+  and the POSIFY case study. Data files keep ids, slugs, links, logos, dates and
+  icons; their text is resolved by slug/id and falls back to English. Shared
+  exports used by immersive mode (`CONTACT_INTRO`, `LINK_ITEMS`,
+  `ABOUT_PARAGRAPHS`, `ABOUT_INTERESTS`) stay unchanged in English.
+- Language switcher: `LanguageSwitcher` dropdown (globe + code; code shown from
+  `lg`) in the desktop nav and a three-button group in the mobile sheet.
+  Nav links use `px-1` at md so all three locales fit at 768 px without
+  overflow.
+- RTL: `dir="rtl"` for Arabic; logical utilities (`start-*`, `ps-*`, `border-s`,
+  `me-*`) for timeline, sheet and tabs; mirrored arrows (`rtl:rotate-180`,
+  `rtl:-scale-x-100`); mobile sheet opens from the right with the close button
+  on the left; email, phone and handles are wrapped in `<bdi dir="ltr">`.
+  Arabic unlayered CSS uses `IBM Plex Sans Arabic`, zeroes letter-spacing and
+  relaxes display line-height / size.
+- Resume: each locale file has `resume.file` and `resume.downloadFileName`;
+  ar and fr currently point to the same English `resume.pdf` /
+  `Ayoub_Krimi_Resume.pdf`. To add a translated resume, add the PDF to
+  `public/` and change those two keys in that locale JSON.
+- Not translated yet: `/immersive` 3D scene chrome and panels (still English);
+  the page follows the selected `lang`/`dir` and theme. Metadata stays English.
+- Checks: lint (0 errors), typecheck, build pass; `/` 35.8 kB / 186 kB,
+  `/projects/[slug]` 5.84 kB / 156 kB, `/immersive` 967 B / 108 kB (all three
+  dictionaries are in the client bundle). Browser checks at 375/768/1440 in
+  all three locales: no horizontal overflow, switcher works and persists,
+  AR renders RTL with Arabic font, case study page localized, copy button
+  labels/status localized.

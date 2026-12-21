@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Box, Terminal } from "lucide-react";
 import { setStoredMode } from "@/lib/immersive-storage";
 import HeroTopology from "./three/HeroTopology";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const TECH_LOGOS = [
   { path: "golang-logo.svg", alt: "Go" },
@@ -21,6 +22,8 @@ const TECH_LOGOS = [
 ];
 
 const HeroSection = () => {
+  const { t } = useI18n();
+
   return (
     <section
       id="hero-section"
@@ -48,7 +51,7 @@ const HeroSection = () => {
               <span className="absolute inline-flex h-full w-full rounded-full bg-signal/40 animate-pulse-signal" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
             </span>
-            Open to backend engineering opportunities
+            {t("hero.status")}
           </span>
 
           <div className="flex flex-col gap-2">
@@ -56,21 +59,20 @@ const HeroSection = () => {
               Ayoub Krimi
             </p>
             <h1 className="text-display-xl text-foreground">
-              Software Engineer
+              {t("hero.roleLine1")}
               <br />
-              <span className="text-muted-foreground">— Backend &amp; Systems</span>
+              <span className="text-muted-foreground">{t("hero.roleLine2")}</span>
             </h1>
           </div>
 
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:max-w-2xl sm:text-lg lg:text-xl">
-            I build backend systems, explore distributed architectures, and enjoy
-            understanding how software works under the hood.
+            {t("hero.intro")}
           </p>
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 py-1 font-mono text-micro uppercase tracking-[0.14em] text-foreground">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
-              Production backend engineering
+              {t("hero.focusBadge")}
             </span>
           </div>
 
@@ -79,14 +81,14 @@ const HeroSection = () => {
               href="#projects-section"
               className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-primary/90"
             >
-              View Projects
-              <ArrowRight className="h-4 w-4 transition-transform duration-[var(--duration-fast)] ease-standard group-hover:translate-x-0.5" />
+              {t("hero.viewProjects")}
+              <ArrowRight className="h-4 w-4 transition-transform duration-[var(--duration-fast)] ease-standard group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
             </a>
             <a
               href="#contact-section"
               className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-border px-5 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent"
             >
-              Contact Me
+              {t("hero.contactMe")}
             </a>
             <Link
               href="/immersive"
@@ -94,7 +96,7 @@ const HeroSection = () => {
               className="group inline-flex h-11 items-center gap-2 rounded-[4px] px-2 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
             >
               <Box className="h-4 w-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
-              Explore in 3D
+              {t("hero.explore3d")}
             </Link>
           </div>
         </div>
@@ -105,35 +107,37 @@ const HeroSection = () => {
             <div className="flex items-center justify-between border-b border-border pb-3">
               <span className="flex items-center gap-2 text-muted-foreground">
                 <Terminal className="h-4 w-4 text-signal" aria-hidden="true" />
-                system.status
+                {t("hero.panelTitle")}
               </span>
               <span className="flex items-center gap-1.5 text-micro uppercase tracking-[0.14em] text-muted-foreground">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-signal" />
-                online
+                {t("hero.online")}
               </span>
             </div>
             <dl className="mt-4 space-y-3">
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                 <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
-                  role
+                  {t("hero.roleLabel")}
                 </dt>
-                <dd className="text-foreground">Software Engineer — Backend &amp; Systems</dd>
+                <dd className="text-foreground">{t("hero.roleFull")}</dd>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                 <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
-                  focus
+                  {t("hero.focusLabel")}
                 </dt>
-                <dd className="text-foreground">Production backend engineering</dd>
+                <dd className="text-foreground">{t("hero.focusBadge")}</dd>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                 <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
-                  availability
+                  {t("hero.availabilityLabel")}
                 </dt>
-                <dd className="text-foreground">Open to backend engineering opportunities</dd>
+                <dd className="text-foreground">{t("hero.status")}</dd>
               </div>
             </dl>
             <div className="mt-5 border-t border-border pt-3 text-micro text-muted-foreground">
-              <span aria-hidden="true" className="text-signal">$</span> ./build --production
+              <bdi dir="ltr">
+                <span aria-hidden="true" className="text-signal">$</span> {t("hero.command")}
+              </bdi>
             </div>
           </div>
         </div>
@@ -160,7 +164,7 @@ const HeroSection = () => {
 
       <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 sm:bottom-8">
         <span className="text-micro uppercase tracking-[0.2em] text-muted-foreground">
-          Scroll
+          {t("hero.scroll")}
         </span>
         <ArrowDown className="h-3.5 w-3.5 animate-pulse-signal text-muted-foreground sm:h-4 sm:w-4" />
       </div>

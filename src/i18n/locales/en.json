@@ -1,0 +1,339 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "education": "Education",
+    "resume": "Resume",
+    "contact": "Contact",
+    "openNavigation": "Open navigation",
+    "close": "Close",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Toggle dark mode",
+    "normalMode": "Normal",
+    "mode3d": "3D"
+  },
+  "mode": {
+    "continue3d": "Continue in 3D mode",
+    "notNow": "Not now"
+  },
+  "hero": {
+    "status": "Open to backend engineering opportunities",
+    "roleLine1": "Software Engineer",
+    "roleLine2": "— Backend & Systems",
+    "roleFull": "Software Engineer — Backend & Systems",
+    "command": "./build --production",
+    "intro": "I build backend systems, explore distributed architectures, and enjoy understanding how software works under the hood.",
+    "focusBadge": "Production backend engineering",
+    "viewProjects": "View Projects",
+    "contactMe": "Contact Me",
+    "explore3d": "Explore in 3D",
+    "panelTitle": "system.status",
+    "online": "online",
+    "roleLabel": "role",
+    "focusLabel": "focus",
+    "availabilityLabel": "availability",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "heading": "About",
+    "intro": "I'm a curious software engineer passionate about backend development, networking, and systems programming.",
+    "mindsetTitle": "Engineering mindset",
+    "mindset": "I enjoy understanding how things work internally, exploring technical challenges, and building software that solves real problems.",
+    "perspectiveTitle": "Professional perspective",
+    "perspective": "My experience at Asteroidea, combined with personal projects, has helped me develop a practical, hands-on engineering mindset.",
+    "interestsLabel": "Interests",
+    "interests": {
+      "backend": "Backend Engineering",
+      "distributed": "Distributed Systems",
+      "networking": "Networking",
+      "gamedev": "2D Game Development",
+      "linux": "Linux & Systems Programming"
+    }
+  },
+  "experience": {
+    "heading": "Experience",
+    "current": "Current",
+    "role": "Software Engineer",
+    "period": "January 2026 – Present",
+    "location": "Mégrine, Ben Arous, Tunisia · On-site",
+    "description": "Building and maintaining a production parking management platform combining POS terminals, backend services and a management backoffice.",
+    "achievementLabel": "Production achievement",
+    "achievementTitle": "80+ POS terminals in production",
+    "inProduction": "In production",
+    "planned": "Planned: Cairo International Airport",
+    "plannedNote": "The Cairo International Airport deployment is planned, not yet live.",
+    "contributionsLabel": "Contributions",
+    "contributions": [
+      "Developed Go backend services and REST APIs.",
+      "Designed PostgreSQL schemas and database operations.",
+      "Built microservices and event-driven communication using NATS.",
+      "Implemented real-time communication using Server-Sent Events (SSE)."
+    ],
+    "moreContributions": [
+      "Developed POS and Backoffice interfaces using React and Tailwind CSS.",
+      "Built a microservice integrating Epson receipt printers through low-level hexadecimal command communication.",
+      "Worked on authentication, authorization, concurrency and performance.",
+      "Managed Docker-based services and deployment workflows."
+    ],
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "technologiesLabel": "Technologies"
+  },
+  "projects": {
+    "heading": "Projects",
+    "intro": "A selection of my strongest engineering work — backend and systems projects first, plus experiments across different stacks and environments.",
+    "beyondHeading": "Beyond my core stack",
+    "beyondIntro": "Compact experiments exploring different technologies and development environments.",
+    "inDevelopment": "In Development",
+    "inDevShort": "In dev",
+    "solvesRealProblem": "Solves a real problem",
+    "source": "Source",
+    "liveDemo": "Live Demo",
+    "viewCaseStudy": "View Case Study",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "items": {
+      "gotron": {
+        "title": "GoTron — Multiplayer Game",
+        "description": "A multiplayer game project combining Go server engineering with 2D game development using Love2D and Lua. Features concurrent multiplayer matches and server-side game state management, with 2D rendering and game development. HTTP requests are currently used for networking tests; UDP networking is planned but not implemented yet.",
+        "date": "In development"
+      },
+      "kriminodb": {
+        "title": "kriminoDB — Distributed Key-Value Store",
+        "description": "An in-memory distributed key-value store written in Go, featuring TCP client operations and gossip-based communication between nodes. Implements multi-node clustering with automatic peer discovery, gossip-based replication, failure detection with automatic peer removal, versioned values for conflict resolution, and TTL-based memory management for message deduplication."
+      },
+      "sysact": {
+        "title": "SysAct — Linux System Utility",
+        "description": "A Linux TUI application that simplifies common system actions such as logout, suspend, reboot, and poweroff. Offers configurable keyboard shortcuts, confirmation dialogs with countdowns, English, French, Spanish, and Arabic localization, configurable themes, and structured rotating logs, distributed as a Debian package. A practical tool built to solve a real problem with my i3wm setup — not just another tutorial project.",
+        "date": "May 2025",
+        "starsLabel": "15+ GitHub stars (16 at peak)"
+      },
+      "educational-platform-managment": {
+        "title": "Educational Platform Management",
+        "description": "A full-stack learning management system inspired by Google Classroom, enabling interaction between teachers and students."
+      },
+      "resume-generator": {
+        "title": "Resume Generator",
+        "description": "A resume builder that lets users create, preview, and download resumes in HTML, Markdown, or PDF formats."
+      },
+      "wallpaper-api": {
+        "title": "Wallpaper API",
+        "description": "A REST API for managing wallpapers and themes for automated desktop background rotation, with HTTP/JSON communication and persistent storage."
+      },
+      "classic-php-store": {
+        "title": "Classic PHP Store",
+        "description": "A classic e-commerce website built with procedural PHP and MySQL, including authentication, product management, shopping carts, orders, payments, and shipping."
+      },
+      "donation-system": {
+        "title": "Donation System",
+        "description": "A donation management system with a structured architecture using models, DAO, services, and a desktop GUI."
+      },
+      "notemd": {
+        "title": "NoteMD",
+        "description": "An educational Android Markdown notes application with authentication, local SQLite storage, and Markdown writing and previewing."
+      }
+    }
+  },
+  "skills": {
+    "heading": "Skills & Technologies",
+    "intro": "Technologies and areas I have worked with or explored, grouped by field.",
+    "categories": {
+      "backend": "Backend",
+      "databases": "Databases",
+      "systems-networking": "Systems & Networking",
+      "tools-infrastructure": "Tools & Infrastructure",
+      "frontend": "Frontend",
+      "game-low-level": "Game Development & Low-Level Programming"
+    },
+    "items": {
+      "go": "Go",
+      "django": "Django",
+      "drf": "Django REST Framework",
+      "nestjs": "NestJS",
+      "spring-boot": "Spring Boot",
+      "php": "PHP",
+      "postgresql": "PostgreSQL",
+      "mysql": "MySQL",
+      "sqlite": "SQLite",
+      "linux": "Linux",
+      "tcp": "TCP",
+      "http": "HTTP",
+      "distributed-systems": "Distributed Systems",
+      "concurrency": "Concurrency",
+      "networking": "Networking",
+      "docker": "Docker",
+      "docker-compose": "Docker Compose",
+      "nginx": "Nginx",
+      "git": "Git",
+      "nats": "NATS",
+      "redis": "Redis",
+      "react": "React",
+      "nextjs": "Next.js",
+      "typescript": "TypeScript",
+      "tailwind-css": "Tailwind CSS",
+      "c": "C",
+      "lua": "Lua",
+      "love2d": "Love2D",
+      "sdl2": "SDL2",
+      "sdl3": "SDL3"
+    }
+  },
+  "education": {
+    "heading": "Education",
+    "inProgress": "In Progress",
+    "topicsLabel": "Topics",
+    "items": {
+      "isi-masters-ssii": {
+        "degree": "Professional Master's Degree",
+        "fieldOfStudy": "Information Systems and Infrastructure Security",
+        "institution": "Higher Institute of Computer Science (ISI), Ariana",
+        "location": "Ariana, Tunisia",
+        "period": "Sep 2026 – Jun 2028",
+        "description": "A professional Master's program focused on securing information systems, networks, and infrastructure. It develops a deeper understanding of cybersecurity, secure system design, network and infrastructure security, and risk management for real-world IT environments.",
+        "topics": {
+          "Cybersecurity": "Cybersecurity",
+          "Network Security": "Network Security",
+          "Information Security": "Information Security",
+          "Systems Security": "Systems Security",
+          "Risk Management": "Risk Management",
+          "Security Architecture": "Security Architecture"
+        }
+      },
+      "isi-bachelors": {
+        "degree": "Bachelor's Degree",
+        "fieldOfStudy": "Computer Science",
+        "institution": "Higher Institute of Computer Science (ISI), Ariana",
+        "location": "Ariana, Tunisia",
+        "period": "Sep 2023 – Jun 2026",
+        "description": "A broad, hands-on foundation in computer science, covering computer architecture, operating systems, algorithms and data structures, databases, computer networks, full-stack development, and introductory artificial intelligence and machine learning. This academic background developed my understanding of software from low-level systems concepts to modern application development.",
+        "topics": {
+          "Computer Science": "Computer Science",
+          "Go": "Go",
+          "Linux": "Linux",
+          "Distributed Systems": "Distributed Systems",
+          "Microservices": "Microservices",
+          "REST APIs": "REST APIs",
+          "PostgreSQL": "PostgreSQL"
+        }
+      }
+    }
+  },
+  "resume": {
+    "heading": "Resume",
+    "description": "My CV in PDF form. Preview inline, zoom to read, or download and open it in a new tab.",
+    "file": "resume.pdf",
+    "downloadFileName": "Ayoub_Krimi_Resume.pdf"
+  },
+  "pdfViewer": {
+    "regionLabel": "PDF viewer",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fitToWidth": "Fit to width",
+    "downloadPdf": "Download PDF",
+    "openInNewTab": "Open in new tab",
+    "loadFailed": "Failed to load PDF preview.",
+    "downloadInstead": "Download instead"
+  },
+  "contact": {
+    "heading": "Contact",
+    "lead": "Interested in working together or discussing a software engineering opportunity? Feel free to reach out. I'm always open to meaningful technical conversations and new challenges.",
+    "emailLabel": "Email",
+    "sendEmail": "Send an email",
+    "copyEmailLabel": "email address",
+    "otherChannels": "Other channels",
+    "opensInNewTab": "(opens in a new tab)",
+    "channels": {
+      "phone": {
+        "label": "Phone",
+        "copyLabel": "phone number"
+      },
+      "telegram": {
+        "label": "Telegram"
+      },
+      "github": {
+        "label": "GitHub"
+      },
+      "linkedin": {
+        "label": "LinkedIn"
+      }
+    }
+  },
+  "copy": {
+    "copy": "Copy {label}",
+    "copied": "{label} copied",
+    "error": "{label} could not be copied",
+    "statusCopied": "Copied to clipboard",
+    "statusError": "Could not copy to clipboard"
+  },
+  "caseStudy": {
+    "backToProjects": "Back to Projects",
+    "closedSource": "Closed Source",
+    "overview": "Overview",
+    "whatIDid": "What I Did",
+    "architecture": "Architecture",
+    "challenges": "Challenges & How I Solved Them",
+    "activeDevelopmentTitle": "Consistent, Active Development",
+    "activeDevelopmentBody": "Asteroidea uses GitLab internally rather than GitHub, so this activity graph is the real day-to-day record of the internship and freelance work — commits, merge requests, and reviews on POSIFY, not a GitHub profile that happens to look quiet during that period.",
+    "activityAlt": "GitLab contribution activity during the POSIFY internship and freelance engagement",
+    "demo": "Demo",
+    "videoUnsupported": "Your browser doesn't support embedded video.",
+    "screenshots": "Screenshots",
+    "reportPresentations": "Report & Presentations",
+    "downloadDoc": "Download {label}",
+    "getInTouch": "Get in Touch",
+    "posify": {
+      "title": "POSIFY – Parking Management Platform",
+      "confidentialNote": "POSIFY is a closed-source, production system built for Asteroidea under an active NDA. The source code isn't public, but this case study covers the architecture, my contributions, and UI screenshots.",
+      "tagline": "An integrated parking management platform — Point of Sale, Backoffice, and real hardware, wired together with event-driven microservices.",
+      "role": "Full-Stack Developer Intern → Freelance Software Developer",
+      "period": "Jan 2026 – Present",
+      "overview": [
+        "POSIFY is Asteroidea's parking management solution: a Point of Sale (POS) application running at parking terminals, paired with a Backoffice platform for administration, monitoring, and configuration.",
+        "I joined as a final-year (PFE) intern to build core backend services and frontend workflows, then continued on a freelance basis after graduating, helping move the platform from internal testing toward real customer demos and deployment."
+      ],
+      "highlights": [
+        "Designed and implemented REST APIs and backend services in Go (Gin), covering business logic and PostgreSQL data modeling for both POS and Backoffice.",
+        "Built React/TypeScript interfaces delivering day-to-day operational workflows and admin/configuration screens.",
+        "Built event-driven microservices with NATS to keep POS, Backoffice, and external systems in sync in real time.",
+        "Developed a dedicated microservice to integrate EPSON receipt printers, plus hardware integrations for the PMS, tariff engine, barrier, and camera systems via HTTP, Server-Sent Events, and NATS.",
+        "Implemented authentication, role-based access control (RBAC), and admin dashboards.",
+        "Containerized every service with Docker/Docker Compose and shipped images to a private Nexus registry as part of the deployment pipeline.",
+        "As a freelancer, kept shipping features, refactors, and performance improvements, and helped prepare the platform for real customer demos and deployment."
+      ],
+      "architecture": [
+        "The backend is split into Go (Gin) microservices, each owning a slice of the domain — printing, tariffing, access control — communicating asynchronously over NATS instead of tight point-to-point calls, so new hardware or services can be added without reworking what already exists.",
+        "PostgreSQL is the system of record for POS/Backoffice data, while real-time events (a barrier opening, a ticket printing) flow over NATS and Server-Sent Events to keep the POS UI and Backoffice dashboards live-updating.",
+        "Everything runs containerized with Docker Compose locally and in staging, with images published to a private Nexus registry before being validated in a company testing environment ahead of deployment."
+      ],
+      "challenges": [
+        {
+          "title": "Talking to real hardware",
+          "description": "Parking terminals aren't just software — the POS had to reliably drive an EPSON receipt printer plus a PMS, tariff engine, physical barrier, and camera system, each with its own protocol quirks. I built a dedicated printer microservice and integrated the rest through a mix of HTTP, SSE, and NATS depending on what each device needed."
+        },
+        {
+          "title": "Keeping two apps and hardware in sync",
+          "description": "POS terminals, the Backoffice, and physical hardware all need a consistent view of state in real time. The event-driven NATS architecture meant designing clear event contracts up front so services could evolve independently without silently drifting out of sync."
+        },
+        {
+          "title": "From intern project to production",
+          "description": "The hardest part of the freelance phase hasn't been writing new features — it's been the less visible work: refactoring, performance tuning, and extensive validation in production-like environments so the platform holds up for real customer demos and deployments."
+        }
+      ],
+      "screenshotAlts": [
+        "POSIFY Backoffice dashboard",
+        "POSIFY POS terminal interface",
+        "POSIFY configuration screen"
+      ],
+      "documentLabels": {
+        "report": "PFE Report",
+        "presentation0": "ISI Ariana — Defense Presentation",
+        "presentation1": "Asteroidea — Internal Presentation"
+      }
+    }
+  }
+}

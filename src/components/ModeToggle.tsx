@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { setStoredMode } from "@/lib/immersive-storage";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type Props = {
   mode: "normal" | "3d";
@@ -23,7 +24,10 @@ const ITEM_IDLE =
  * is a link to its route. Compact form renders only the link to the other mode.
  */
 export default function ModeToggle({ mode, compact, className }: Props) {
+  const { t } = useI18n();
   const isNormal = mode === "normal";
+  const normalLabel = t("nav.normalMode");
+  const threeDLabel = t("nav.mode3d");
 
   if (compact) {
     return (
@@ -36,7 +40,7 @@ export default function ModeToggle({ mode, compact, className }: Props) {
           className,
         )}
       >
-        {isNormal ? "3D" : "Normal"}
+        {isNormal ? threeDLabel : normalLabel}
       </Link>
     );
   }
@@ -50,7 +54,7 @@ export default function ModeToggle({ mode, compact, className }: Props) {
     >
       {isNormal ? (
         <span aria-current="page" className={cn(ITEM_BASE, ITEM_ACTIVE)}>
-          Normal
+          {normalLabel}
         </span>
       ) : (
         <Link
@@ -58,7 +62,7 @@ export default function ModeToggle({ mode, compact, className }: Props) {
           onClick={() => setStoredMode("normal")}
           className={cn(ITEM_BASE, ITEM_IDLE)}
         >
-          Normal
+          {normalLabel}
         </Link>
       )}
       {isNormal ? (
@@ -67,11 +71,11 @@ export default function ModeToggle({ mode, compact, className }: Props) {
           onClick={() => setStoredMode("3d")}
           className={cn(ITEM_BASE, ITEM_IDLE)}
         >
-          3D
+          {threeDLabel}
         </Link>
       ) : (
         <span aria-current="page" className={cn(ITEM_BASE, ITEM_ACTIVE)}>
-          3D
+          {threeDLabel}
         </span>
       )}
     </div>

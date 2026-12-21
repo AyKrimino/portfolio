@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy as CopyIcon } from "lucide-react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type CopyStatus = "idle" | "copied" | "error";
 
@@ -38,6 +39,7 @@ const copyText = async (text: string): Promise<boolean> => {
 };
 
 const CopyButton = ({ value, label, className = "" }: CopyButtonProps) => {
+  const { t } = useI18n();
   const [status, setStatus] = useState<CopyStatus>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -56,10 +58,10 @@ const CopyButton = ({ value, label, className = "" }: CopyButtonProps) => {
 
   const accessibleName =
     status === "copied"
-      ? `${label} copied`
+      ? t("copy.copied", { label })
       : status === "error"
-        ? `${label} could not be copied`
-        : `Copy ${label}`;
+        ? t("copy.error", { label })
+        : t("copy.copy", { label });
 
   return (
     <>
@@ -79,9 +81,9 @@ const CopyButton = ({ value, label, className = "" }: CopyButtonProps) => {
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {status === "copied"
-          ? "Copied to clipboard"
+          ? t("copy.statusCopied")
           : status === "error"
-            ? "Could not copy to clipboard"
+            ? t("copy.statusError")
             : ""}
       </span>
     </>

@@ -13,11 +13,9 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-import {
-  FLAGSHIP_PROJECTS,
-  BEYOND_PROJECTS,
-  type ShowcaseProject,
-} from "@/data/projects-showcase";
+import type { ShowcaseProject } from "@/data/projects-showcase";
+import { useShowcaseProjects } from "@/i18n/content";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const FLAGSHIP_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   gotron: Gamepad2,
@@ -26,6 +24,7 @@ const FLAGSHIP_ICONS: Record<string, ComponentType<{ className?: string }>> = {
 };
 
 const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
+  const { t } = useI18n();
   const Icon = FLAGSHIP_ICONS[project.slug] ?? Code2;
 
   return (
@@ -56,7 +55,7 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-signal"
               />
-              In Development
+              {t("projects.inDevelopment")}
             </span>
           )}
           {project.date && !project.inDevelopment && (
@@ -74,7 +73,7 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
           {project.practical && (
             <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground/80">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Solves a real problem
+              {t("projects.solvesRealProblem")}
             </span>
           )}
           {project.starsLabel && (
@@ -105,8 +104,8 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
         >
           <Github className="h-4 w-4" aria-hidden="true" />
-          Source
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("projects.source")}
+          <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
         </a>
         {project.liveDemo && (
           <a
@@ -115,7 +114,7 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
           >
-            Live Demo
+            {t("projects.liveDemo")}
           </a>
         )}
       </div>
@@ -125,6 +124,7 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
 
 const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useI18n();
 
   return (
     <article className="group relative overflow-hidden rounded-[6px] border border-border bg-card/60 p-4 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/30">
@@ -141,7 +141,7 @@ const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
         </div>
         {project.inDevelopment && (
           <span className="inline-flex items-center gap-1 rounded-full bg-signal/10 px-2 py-0.5 text-[10px] font-medium text-signal-ink">
-            In dev
+            {t("projects.inDevShort")}
           </span>
         )}
       </div>
@@ -184,7 +184,7 @@ const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
           aria-controls={`beyond-${project.slug}`}
           className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
         >
-          {expanded ? "Show less" : "Show more"}
+          {expanded ? t("projects.showLess") : t("projects.showMore")}
           <ChevronDown
             className={`h-3 w-3 transition-transform duration-[var(--duration-base)] ease-standard ${
               expanded ? "rotate-180" : ""
@@ -200,7 +200,7 @@ const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
           className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
         >
           <Github className="h-3.5 w-3.5" aria-hidden="true" />
-          Source
+          {t("projects.source")}
         </a>
       </div>
     </article>
@@ -208,6 +208,9 @@ const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
 };
 
 const ProjectsSection = () => {
+  const { t } = useI18n();
+  const { flagship, beyond } = useShowcaseProjects();
+
   return (
     <section
       id="projects-section"
@@ -215,21 +218,19 @@ const ProjectsSection = () => {
     >
       <div className="flex items-center gap-3 mb-10">
         <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
-        <h2 className="text-display-lg text-foreground">Projects</h2>
+        <h2 className="text-display-lg text-foreground">{t("projects.heading")}</h2>
       </div>
 
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        A selection of my strongest engineering work — backend and systems
-        projects first, plus experiments across different stacks and
-        environments.
+        {t("projects.intro")}
       </p>
 
       {/* Flagship projects */}
       <div className="space-y-6">
-        <FlagshipCard project={FLAGSHIP_PROJECTS[0]} />
+        <FlagshipCard project={flagship[0]} />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <FlagshipCard project={FLAGSHIP_PROJECTS[1]} />
-          <FlagshipCard project={FLAGSHIP_PROJECTS[2]} />
+          <FlagshipCard project={flagship[1]} />
+          <FlagshipCard project={flagship[2]} />
         </div>
       </div>
 
@@ -241,16 +242,15 @@ const ProjectsSection = () => {
             className="h-4 w-1 rounded-full bg-signal/60"
           />
           <h3 className="text-heading text-foreground">
-            Beyond my core stack
+            {t("projects.beyondHeading")}
           </h3>
         </div>
         <p className="mb-5 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          Compact experiments exploring different technologies and development
-          environments.
+          {t("projects.beyondIntro")}
         </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {BEYOND_PROJECTS.map((project) => (
+          {beyond.map((project) => (
             <BeyondCard key={project.slug} project={project} />
           ))}
         </div>
