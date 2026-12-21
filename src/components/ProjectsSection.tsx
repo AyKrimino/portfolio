@@ -59,6 +59,18 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
               In Development
             </span>
           )}
+          {project.date && !project.inDevelopment && (
+            <span className="text-xs text-muted-foreground">{project.date}</span>
+          )}
+        </div>
+      </div>
+
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+
+      {(project.practical || project.starsLabel) && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {project.practical && (
             <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground/80">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -71,15 +83,8 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
               {project.starsLabel}
             </span>
           )}
-          {project.date && !project.inDevelopment && (
-            <span className="text-xs text-muted-foreground">{project.date}</span>
-          )}
         </div>
-      </div>
-
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-        {project.description}
-      </p>
+      )}
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {project.techStack.map((tech) => (
