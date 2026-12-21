@@ -980,3 +980,15 @@ Short log: decision, alternatives, why.
   editorial layout without generic cards; approved content only.
 - **Alternatives**: single column wall of text (rejected: dense); always-expanded
   (rejected: long default); removing the GIF (rejected: D9 keeps assets).
+
+## D48 — Normal-mode Phase 3: Experience (2026-12-21)
+
+- Experience shows one professional Asteroidea entry (Software Engineer,
+  Jan 2026 – Present); no freelance/internship breakdown or full-time
+  framing. Contribution list splits primary/secondary with Show more/Show
+  less (grid-rows transition, aria-expanded/aria-controls).
+- Production achievement `80+ POS terminals in production` is visually
+  highlighted; Cairo International Airport is labeled as planned, not live.
+- POSIFY case-study link/badge and internship wording are removed from
+  normal-mode Projects and Education; normal-mode POSIFY description is
+  neutralized. Data and immersive mode are untouched.

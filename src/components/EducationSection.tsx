@@ -1,7 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { EDUCATION } from "@/data/education";
-import { GraduationCap, MapPin, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { GraduationCap, MapPin } from "lucide-react";
 
 const EducationSection = () => {
   return (
@@ -90,15 +89,6 @@ const EducationSection = () => {
                       </div>
                     )}
 
-                    {edu.relatedProjectSlug && (
-                      <Link
-                        href={`/projects/${edu.relatedProjectSlug}`}
-                        className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline mt-4"
-                      >
-                        View POSIFY Case Study
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                      </Link>
-                    )}
                   </CardContent>
                 </Card>
               </div>

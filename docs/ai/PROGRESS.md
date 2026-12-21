@@ -1297,3 +1297,15 @@ feat/immersive-v4`). Never push `main`.
 - Removed `Show more`/`Show less` toggle; mindset and perspective paragraphs
   now render by default. Removed the framed `theprimeagen.gif` from normal
   mode (immersive panel keeps its own copy). Bundle `/` now 13.7 kB / 144 kB.
+
+## Done — normal-mode Phase 3 (Experience)
+
+- Redesigned `ExperienceSection` with one professional Asteroidea entry
+  (Software Engineer, Jan 2026 – Present), production achievement emphasis
+  (`80+ POS terminals in production`, airport deployment marked planned), and
+  Show more/Show less contributions. Updated Projects (neutral POSIFY
+  description, no case-study link/badge) and Education (removed case-study
+  link) in normal mode only. Immersive/data untouched.
+- Checks: lint 0 errors (8 warnings), typecheck pass, build pass.
+  `/` 15.5 kB / 146 kB; `/immersive` 963 B / 108 kB;
+  `/projects/[slug]` 8.74 kB / 139 kB.

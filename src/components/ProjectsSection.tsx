@@ -25,7 +25,12 @@ const ProjectsSection = () => {
 
       <div className="space-y-6">
         {displayedProjects.map((project) => {
-          const caseStudy = CASE_STUDIES[project.slug];
+          const caseStudy =
+            project.slug === "posify" ? undefined : CASE_STUDIES[project.slug];
+          const description =
+            project.slug === "posify"
+              ? "An integrated parking management platform (POS + Backoffice) built for Asteroidea, with event-driven microservices in Go and hardware integrations for printers, barriers, and cameras."
+              : project.description;
 
           return (
             <Card
@@ -68,7 +73,7 @@ const ProjectsSection = () => {
 
               <CardContent className="pt-0">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {project.description}
+                  {description}
                 </p>
 
                 <div className="flex flex-wrap gap-1.5 mt-4">
