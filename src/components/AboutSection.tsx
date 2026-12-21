@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   User,
   Lightbulb,
@@ -11,7 +10,6 @@ import {
   Wifi,
   Gamepad2,
   Terminal,
-  ChevronDown,
 } from "lucide-react";
 
 export const ABOUT_INTRO =
@@ -59,8 +57,6 @@ const Block = ({ icon: Icon, title, content }: BlockProps) => (
 );
 
 const AboutSection = () => {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <section
       id="about-section"
@@ -80,62 +76,22 @@ const AboutSection = () => {
           <p className="border-l-2 border-signal/40 pl-5 text-lg leading-relaxed text-foreground/90 sm:text-xl">
             {ABOUT_INTRO}
           </p>
-
-          <div className="relative mt-2 max-w-xs">
-            <div className="overflow-hidden rounded-[6px] border border-border bg-card p-1.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="theprimeagen.gif"
-                alt="The Primeagen"
-                loading="lazy"
-                className="h-auto w-full rounded-[4px] object-contain opacity-90"
-              />
-            </div>
-            <p className="mt-2 text-micro text-muted-foreground">
-              The Primeagen energy I try to channel into my work.
-            </p>
-          </div>
         </div>
 
         {/* Right rail: details */}
         <div className="flex flex-col gap-8">
-          <div
-            id="about-more"
-            className={`grid transition-[grid-template-rows] duration-[var(--duration-slow)] ease-out ${
-              expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-            }`}
-          >
-            <div className="overflow-hidden">
-              <div className="space-y-6">
-                <Block
-                  icon={Lightbulb}
-                  title="Engineering mindset"
-                  content={ABOUT_MINDSET}
-                />
-                <Block
-                  icon={Building2}
-                  title="Professional perspective"
-                  content={ABOUT_PERSPECTIVE}
-                />
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-            aria-controls="about-more"
-            className="group inline-flex w-fit items-center gap-2 rounded-[4px] border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent focus-visible:outline-none"
-          >
-            <span>{expanded ? "Show less" : "Show more"}</span>
-            <ChevronDown
-              className={`h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard ${
-                expanded ? "rotate-180" : ""
-              }`}
-              aria-hidden="true"
+          <div className="space-y-6">
+            <Block
+              icon={Lightbulb}
+              title="Engineering mindset"
+              content={ABOUT_MINDSET}
             />
-          </button>
+            <Block
+              icon={Building2}
+              title="Professional perspective"
+              content={ABOUT_PERSPECTIVE}
+            />
+          </div>
 
           <div>
             <div className="flex items-center gap-2">

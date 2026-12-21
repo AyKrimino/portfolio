@@ -1291,3 +1291,9 @@ feat/immersive-v4`). Never push `main`.
   `/` 14.1 kB / 144 kB; `/immersive` 962 B / 108 kB (unchanged).
 - Visual check via curl: approved copy renders; `Show more` present; no
   console errors in dev log.
+
+## Update — About section (no collapse, no GIF)
+
+- Removed `Show more`/`Show less` toggle; mindset and perspective paragraphs
+  now render by default. Removed the framed `theprimeagen.gif` from normal
+  mode (immersive panel keeps its own copy). Bundle `/` now 13.7 kB / 144 kB.
