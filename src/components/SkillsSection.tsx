@@ -1,89 +1,65 @@
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
-import { SKILLS } from "@/data/skills";
-import type { SkillItem } from "@/types/skills";
-
-const LEVEL_DOTS: Record<SkillItem["level"], number> = {
-  advanced: 3,
-  intermediate: 2,
-  beginner: 1,
-};
-
-const DOT_COLORS: Record<SkillItem["level"], string> = {
-  advanced: "bg-green-500",
-  intermediate: "bg-yellow-400",
-  beginner: "bg-gray-400",
-};
-
-const LevelDots = ({ level }: { level: SkillItem["level"] }) => {
-  const filled = LEVEL_DOTS[level];
-
-  return (
-    <span className="flex items-center gap-0.5 shrink-0" aria-label={`${level}`}>
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 ${
-            i < filled ? DOT_COLORS[level] : "bg-muted-foreground/20"
-          }`}
-        />
-      ))}
-    </span>
-  );
-};
+import { SKILL_CATEGORIES } from "@/data/skills-showcase";
 
 const SkillsSection = () => {
   return (
     <section
       id="skills-section"
-      className="min-h-screen w-full mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
+      className="min-h-screen w-full py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
-      <h2 className="text-3xl font-bold text-center mb-12 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
-        Skills
-      </h2>
+      <div className="flex items-center gap-3 mb-6">
+        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
+        <h2 className="text-display-lg text-foreground">Skills & Technologies</h2>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {SKILLS.map((skill) => (
-          <Card
-            key={skill.id}
-            className="group relative overflow-hidden border-border/60 hover:border-border hover:shadow-lg transition-all duration-300"
-          >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/60 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Technologies and areas I have worked with or explored, grouped by field.
+      </p>
 
-            <CardHeader>
-              <CardTitle className="text-base sm:text-lg">
-                {skill.label}
-              </CardTitle>
-            </CardHeader>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILL_CATEGORIES.map((category) => {
+          const CategoryIcon = category.icon;
 
-            <CardContent className="pt-0">
-              <div className="flex flex-col gap-1.5">
-                {skill.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-muted/30 transition-colors hover:bg-muted/50"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="flex items-center gap-0.5 shrink-0">
-                        {item.logos.map((logo, i) => (
+          return (
+            <article
+              key={category.id}
+              className="group relative overflow-hidden rounded-[6px] border border-border bg-card/60 p-4 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/30"
+            >
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink">
+                  <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h3 className="text-heading text-foreground">{category.label}</h3>
+              </div>
+
+              <ul className="flex flex-wrap gap-1.5">
+                {category.items.map((item) => {
+                  const ItemIcon = item.icon;
+
+                  return (
+                    <li key={item.id}>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-foreground/90 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40">
+                        {item.logo ? (
                           <img
-                            key={i}
-                            src={logo}
+                            src={item.logo}
                             alt=""
-                            className="w-5 h-5"
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0"
                           />
-                        ))}
-                      </span>
-                      <span className="text-sm font-medium truncate">
+                        ) : (
+                          <ItemIcon
+                            className="h-3.5 w-3.5 shrink-0 text-signal-ink"
+                            aria-hidden="true"
+                          />
+                        )}
                         {item.name}
                       </span>
-                    </div>
-                    <LevelDots level={item.level} />
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

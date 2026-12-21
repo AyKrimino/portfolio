@@ -1007,4 +1007,22 @@ Short log: decision, alternatives, why.
 - Shared `src/data/projects.ts` and immersive mode left untouched: normal
   mode uses a new `src/data/projects-showcase.ts` data file. No new
   dependencies. Lint 0 errors, typecheck and build pass; `/` 13.4 kB /
-  144 kB; `/immersive` 958 B / 108 kB.
+  144 kB; `/immersive` 958 B /   108 kB.
+
+## D50 — Normal-mode Skills & Technologies section (2026-12-21)
+
+- Redesigned normal-mode Skills section as a categorized panel grid: six
+  category panels (Backend, Databases, Systems & Networking, Tools &
+  Infrastructure, Frontend, Game Development & Low-Level Programming),
+  each with a category icon and skill chips that carry an icon and label.
+- Added normal-mode-only data file `src/data/skills-showcase.ts`; shared
+  `src/data/skills.ts` and immersive mode left untouched. No levels,
+  years, or ratings are claimed.
+- All 30 requested skills are represented, including conceptual items
+  (TCP, HTTP, Distributed Systems, Concurrency, Networking) and items
+  without official logos (Spring Boot, Lua, Love2D, SDL2, SDL3), which use
+  recognizable Lucide icons. Official logos are used where available.
+- No new dependencies. Lint 0 errors (7 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
+  108 kB.
+
