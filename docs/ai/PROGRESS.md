@@ -1325,3 +1325,14 @@ Files: `src/components/ProjectsSection.tsx` (full redesign), new
 - Checks: lint 0 errors (7 warnings), typecheck pass, build pass.
   `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB.
 - All 9 repository links verified (HTTP 200).
+
+## Done — normal-mode Education section and section order (2026-12-21)
+
+- Redesigned `src/components/EducationSection.tsx` with vertical timeline, In
+  Progress badge, topic chips with icons/logos. Added
+  `src/data/education-showcase.ts` (normal-mode-only) with corrected
+  descriptions and requested topics. Reordered sections and nav to Hero,
+  About, Experience, Projects, Skills, Education, Resume, Contact.
+- Checks: lint 0 errors (8 img warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB. No horizontal
+  overflow at 500 px viewport.

@@ -10,9 +10,9 @@ const NAV_ITEMS = [
   { id: "hero-section", label: "Home" },
   { id: "about-section", label: "About" },
   { id: "experience-section", label: "Experience" },
-  { id: "education-section", label: "Education" },
   { id: "projects-section", label: "Projects" },
   { id: "skills-section", label: "Skills" },
+  { id: "education-section", label: "Education" },
   { id: "resume-section", label: "Resume" },
   { id: "contact-section", label: "Contact" },
 ];

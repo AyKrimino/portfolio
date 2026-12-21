@@ -1026,3 +1026,19 @@ Short log: decision, alternatives, why.
   typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
   108 kB.
 
+
+## D51 — Normal-mode Education section and section order (2026-12-21)
+
+- Redesigned normal-mode Education section with a vertical timeline, clear
+  In Progress status for the Professional Master's, and topic chips with
+  icons/logos instead of inline strings. Added normal-mode-only data file
+  `src/data/education-showcase.ts` with corrected descriptions (POSIFY/
+  Asteroidea reference removed from the Bachelor's description) and the
+  requested topic lists. Shared `src/data/education.ts` and immersive mode
+  left untouched.
+- Reordered normal-mode sections to Hero, About, Experience, Projects,
+  Skills & Technologies, Education, Resume, Contact; updated StickyNav to
+  match. Section ids and anchors unchanged.
+- No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
+  108 kB.
