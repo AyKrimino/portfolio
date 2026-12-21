@@ -1078,3 +1078,19 @@ Short log: decision, alternatives, why.
   normal mode uses its own lead copy and channel list.
 - No new dependencies. Lint, typecheck and build pass; no horizontal
   overflow at 375/768/1440 px.
+
+## D54 — Copy buttons for email and phone in Contact (2026-12-21)
+
+- Added `src/components/CopyButton.tsx` (small client component) and wired
+  it into the normal-mode Contact section: an icon button next to the email
+  address and one at the end of the phone card. Each copies the exact text
+  (`ayoub.krimi14@gmail.com`, `+216 55 409 969`) with the Clipboard API and a
+  legacy `execCommand` fallback; the icon swaps to a check mark for 2 s.
+- Accessible: 44 px button, `aria-label` (`Copy email address` /
+  `Copy phone number`), and a polite live region (`Copied to clipboard` /
+  `Could not copy to clipboard`).
+- The email card and channel cards are no longer whole-card anchors where a
+  nested button would be invalid: the email address and the pill are separate
+  links, and the channel link uses a stretched overlay under the copy button.
+- Shared `CONTACT_INTRO` / `LINK_ITEMS` exports untouched; immersive mode
+  unchanged. No new dependencies.

@@ -8,6 +8,7 @@ import {
   Send,
   type LucideIcon,
 } from "lucide-react";
+import CopyButton from "@/components/CopyButton";
 import { withBasePath } from "@/lib/base-path";
 
 // Shared with immersive mode (outline + ContactPanel). Kept unchanged.
@@ -57,6 +58,8 @@ type ContactChannel = {
   href: string;
   external: boolean;
   IconComponent: LucideIcon;
+  /** When set, the card shows a copy button for the detail text. */
+  copyLabel?: string;
 };
 
 const CONTACT_CHANNELS: ContactChannel[] = [
@@ -67,6 +70,7 @@ const CONTACT_CHANNELS: ContactChannel[] = [
     href: "tel:+21655409969",
     external: false,
     IconComponent: Phone,
+    copyLabel: "phone number",
   },
   {
     id: "telegram",
@@ -110,16 +114,13 @@ const ContactSection = () => {
       </p>
 
       {/* Primary action — email */}
-      <a
-        href={EMAIL.href}
-        className="group relative flex flex-col gap-5 overflow-hidden rounded-[6px] border border-border bg-card p-5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
+      <div className="group relative flex flex-col gap-5 overflow-hidden rounded-[6px] border border-border bg-card p-5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-signal/60 to-signal/10 opacity-0 transition-opacity duration-[var(--duration-base)] ease-standard group-hover:opacity-100"
         />
 
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink transition-colors duration-[var(--duration-fast)] ease-standard group-hover:border-signal/40">
             <Mail className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -127,20 +128,29 @@ const ContactSection = () => {
             <p className="text-micro uppercase tracking-[0.18em] text-muted-foreground">
               {EMAIL.label}
             </p>
-            <p className="mt-1 break-all text-base font-semibold text-foreground sm:text-heading">
-              {EMAIL.detail}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a
+                href={EMAIL.href}
+                className="break-all rounded-[4px] text-base font-semibold text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-signal-ink sm:text-heading"
+              >
+                {EMAIL.detail}
+              </a>
+              <CopyButton value={EMAIL.detail} label="email address" />
+            </div>
           </div>
         </div>
 
-        <span className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[4px] bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:bg-signal group-hover:text-signal-foreground sm:self-center">
+        <a
+          href={EMAIL.href}
+          className="group/cta inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[4px] bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-signal hover:text-signal-foreground sm:self-center"
+        >
           Send an email
           <ArrowRight
-            className="h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard group-hover:translate-x-0.5"
+            className="h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard group-hover/cta:translate-x-0.5"
             aria-hidden="true"
           />
-        </span>
-      </a>
+        </a>
+      </div>
 
       {/* Other channels */}
       <div className="mt-6 mb-3 flex items-center gap-2.5">
@@ -158,34 +168,45 @@ const ContactSection = () => {
           const Icon = item.IconComponent;
 
           return (
-            <a
+            <div
               key={item.id}
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
-              className="group flex min-h-16 items-center gap-3 rounded-[6px] border border-border bg-card/60 p-3.5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 hover:bg-accent sm:p-4"
+              className="group relative flex min-h-16 items-center gap-3 rounded-[6px] border border-border bg-card/60 p-3.5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 hover:bg-accent sm:p-4"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink transition-colors duration-[var(--duration-fast)] ease-standard group-hover:border-signal/40">
-                <Icon className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-foreground">
-                  {item.label}
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-[4px] after:absolute after:inset-0"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink transition-colors duration-[var(--duration-fast)] ease-standard group-hover:border-signal/40">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {item.detail}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium text-foreground">
+                    {item.label}
+                  </span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {item.detail}
+                  </span>
                 </span>
-              </span>
-              {item.external && (
-                <>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:text-signal-ink"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </>
+                {item.external && (
+                  <>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:text-signal-ink"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </>
+                )}
+              </a>
+              {item.copyLabel && (
+                <CopyButton
+                  value={item.detail}
+                  label={item.copyLabel}
+                  className="relative z-10"
+                />
               )}
-            </a>
+            </div>
           );
         })}
       </div>
