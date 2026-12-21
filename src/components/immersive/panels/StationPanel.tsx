@@ -37,7 +37,7 @@ export default function StationPanel({
       id={id}
       role="complementary"
       aria-labelledby={`${id}-title`}
-      className="fixed left-3 right-3 bottom-[calc(7.75rem+env(safe-area-inset-bottom))] z-30 flex max-h-[min(58svh,calc(100svh-13rem))] flex-col rounded-[4px] border border-border bg-card/95 text-card-foreground shadow-lg backdrop-blur-md motion-safe:animate-[immersive-sheet-in_240ms_var(--ease-out)] sm:left-auto sm:right-6 sm:top-24 sm:bottom-44 sm:max-h-none sm:w-[21rem] sm:motion-safe:animate-[immersive-panel-in_240ms_var(--ease-out)] lg:bottom-28 xl:w-[23rem]"
+      className="fixed left-3 right-3 bottom-[calc(7.75rem+env(safe-area-inset-bottom))] z-30 flex max-h-[min(58svh,calc(100svh-13rem))] flex-col rounded-[4px] border border-border bg-card/95 text-card-foreground shadow-lg backdrop-blur-md motion-safe:animate-[immersive-sheet-in_280ms_var(--ease-spring)] sm:left-auto sm:right-6 sm:top-24 sm:bottom-44 sm:max-h-none sm:w-[21rem] sm:motion-safe:animate-[immersive-panel-in_280ms_var(--ease-spring)] lg:bottom-28 xl:w-[23rem]"
     >
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <h2 id={`${id}-title`} className="text-heading text-foreground">

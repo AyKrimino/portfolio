@@ -273,3 +273,40 @@ Same as v1/v2: lint, typecheck, build pass; screenshots at 375/768/1440;
 coverage check passes; content strings reachable; `/` bundle unchanged;
 report draw calls and triangles; update docs; commit and push; ≤ 5-line
 summary; wait for "continue".
+
+## Immersive v4 (`feat/immersive-v4`, Phase 0 — awaiting approval)
+
+Full plan: `IMMERSIVE_V4_PLAN.md`.
+
+### Phase 0 — Audit and plan (done, awaiting approval)
+- [x] Audit of current immersive mode (scroll nav feel, skills balls, animation
+      quality, flat/empty edges).
+- [x] `IMMERSIVE_V4_PLAN.md` (navigation model, world layout, skills redesign
+      options + recommendation, motion system, curved world and space look,
+      raycasting strategy, performance budgets, slices S–X).
+- [x] Updated `AGENTS.md`, `PROGRESS.md`, `DECISIONS.md`, `PLAN.md`, `README.md`.
+- [ ] User approval of the v4 plan.
+
+### Slice S — Navigation core
+- [ ] Pan, zoom, momentum, fly-to camera controller; remove scroll logic.
+- [ ] Gesture arbitration; keyboard; minimap and fit-all; archipelago re-layout.
+
+### Slice T — Motion system
+- [ ] Tokens, springs, damping, entrance/idle animations, camera polish, dock
+      transitions.
+
+### Slice U — Skills solar system
+- [ ] Planets, instanced logo tokens, semantic zoom, dock integration, a11y
+      outline.
+
+### Slice V — Curved world and sky
+- [ ] Bend shader + raycast strategy, atmosphere, world edge, sky gradient,
+      clouds with parallax.
+
+### Slice W — Space dressing
+- [ ] Stars, planets, moons, comets, satellites, space-themed characters and
+      discoveries, optional intro fly-in.
+
+### Slice X — Performance, a11y, mobile, QA, docs
+- [ ] Dynamic resolution, tiers, culling; accessibility; mobile pass; QA
+      checklist; README and docs cleanup.

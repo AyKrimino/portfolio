@@ -137,7 +137,7 @@ export default function EducationStation({
   });
 
   return (
-    <group position={[7, 0.5, -48]}>
+    <group position={[14, 0.5, -40]}>
       <StationIsland palette={palette} tier={tier} shadow={shadow} />
 
       <InstancedParts

@@ -76,7 +76,7 @@ export default function ContactStation({
   });
 
   return (
-    <group position={[0, 0, -118]}>
+    <group position={[12, 0, -92]}>
       <StationIsland palette={palette} tier={tier} shadow={shadow} />
 
       <InstancedParts parts={BODY_PARTS} palette={palette} castShadow={shadow} receiveShadow={shadow}>

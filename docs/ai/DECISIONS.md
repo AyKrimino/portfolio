@@ -809,3 +809,288 @@ Short log: decision, alternatives, why.
   keeps the user-specified CC BY 3.0 text. Flagged for user decision.
 - **Credits panel**: short friendly one line per entry with a Source link.
 - **Why**: user requested the mascot replacement and verified credit entries.
+
+## D39 — Immersive v4 branch and Phase 0
+
+- **Decision**: create `feat/immersive-v4` from `main` (which contains the merged
+  immersive mode v3, credits and mascot update). All v4 work happens on this
+  branch. Push every commit to `origin/feat/immersive-v4`. Never touch `main`.
+- **Phase 0**: audit + plan only, no feature code. Findings and plan in
+  `docs/ai/IMMERSIVE_V4_PLAN.md`. Audit screenshot in
+  `docs/ai/screenshots/v4-audit/`.
+- **New allowed dependency**: none at Phase 0. Any new dependency needs approval
+  first (no physics engine, no CDN, no GSAP). `zustand` already approved if
+  needed.
+- **Microcopy**: only the short UI strings listed in `IMMERSIVE_V4_PLAN.md` §8
+  (Skip intro, Fit all/Home, Guided tour). No new speech lines; reuse the shared
+  30-line pool. No invented facts, including no invented skill levels or ratings.
+- **QA**: untestable items go into `docs/ai/QA_CHECKLIST.md` as concrete manual
+  steps.
+- **Status**: awaiting user approval before slice S.
+
+## D40 — v4 navigation model (open world, drag to move)
+
+- **Decision**: replace the scroll-driven camera rail with open-world drag
+  navigation. Canvas fills viewport (`100dvh`, safe-area, `overflow: hidden`,
+  `overscroll-behavior: none`, `touch-action: none` on canvas). Drag empty space
+  pans with momentum + frame-rate-independent damping. Zoom via wheel, pinch, +/-
+  keys (min/max, eased). Optional constrained rotation (polar angle 30..80 deg)
+  on desktop only. Soft elastic bounds; world edge handled visually.
+- **Semantic zoom**: zoomed out = whole archipelago with big landmarks; zoom in =
+  labels/details/props; closer = object interaction. LOD per zoom level.
+- **Tap object/station**: smooth fly-to (ease with slight arc: pull out then in)
+  + open description in dock. Double-tap/double-click zooms to object.
+- **Orientation aids**: minimap (tap to fly), fit-all/home button, compass-style
+  hint toward off-screen stations, cursor states (grab, grabbing, pointer).
+- **Guided tour**: optional button auto-flies through stations in order
+  (replaces scroll tour).
+- **Keyboard**: arrows/WASD pan, +/- zoom, Home fit all, Tab walks interactables
+  in station order. Reduced motion: no inertia, no swoops, short crossfades or
+  instant moves.
+- **Gesture arbitration**: drag empty = pan; drag draggable object = move it;
+  active tool owns drag; tap = short and nearly still. Page never zooms or
+  pull-to-refresh on mobile.
+- **Why**: user asked for an infinite-canvas feel in 3D, like Excalidraw.
+
+## D41 — v4 skills redesign (solar system, recommended)
+
+- **Decision**: replace the sphere constellation with a solar system. 4 planets
+  (one per category) at overview; zoom/tap a planet reveals its skills as
+  orbiting tokens carrying the existing logo from `public/` (same SVG/PNG, no
+  redraw). Name labels only on hover/focus/close zoom. Rasterize logos into a
+  texture atlas; render all tokens of a category (or all skills) with an
+  `InstancedMesh` (one or few draw calls). Billboard/camera-facing where it helps.
+- **Neutral**: no proficiency, no size-by-level, no ordering that implies
+  ranking. Equal token size; alphabetical or data order.
+- **Tap token**: highlight + small animation + name in dock. Tap planet: category
+  description from existing content; if no description, name + category only.
+- **Alternatives considered**: graph/constellation (cluttered on mobile, implies
+  hierarchy) and tech tree panel (accessible but less immersive). Recommendation:
+  solar system for 3D, tech tree panel as the a11y/keyboard mirror (DOM outline
+  already lists every skill by name).
+- **Why**: user sees empty-looking balls today; solar system gives clear
+  hierarchy, neutrality, and performance via instancing.
+
+## D42 — v4 motion system
+
+- **Decision**: define motion tokens in `DESIGN_SYSTEM.md`: easing curves, durations
+  (fast ~120 ms, base ~240 ms, slow ~480 ms), spring parameters. All camera, UI
+  and object motion uses frame-rate-independent damping or springs (no per-frame
+  increments). Camera: critically damped pan/zoom, momentum, eased fly-to with
+  slight arc, subtle parallax on desktop. Objects: staggered entrance pop-ins
+  (scale with overshoot), hover/press micro-interactions (squash/stretch,
+  anticipation, follow-through), idle loops with phase offsets (bob, rotating
+  rings, antennas, flags), wind sway for trees/clouds. Characters: secondary
+  motion, look-at, blinking, reactions. UI: spring transitions for dock/sheet.
+  Technical: no per-frame allocations, reuse vectors/quaternions, useFrame
+  budgets, pause when hidden/offscreen, respect prefers-reduced-motion.
+- **Why**: user asked for higher animation quality and a documented motion system.
+
+## D43 — v4 curved world and space look
+
+- **Decision**: curved horizon via a shared "curved world" bend applied through
+  `onBeforeCompile` (or custom shader) to ground, islands, clouds and props,
+  driven by one uniform, with atmospheric haze, fresnel rim glow at the limb, and
+  a gradient sky deepening to space with altitude/distance.
+- **Raycast strategy**: keep the interactive play area flat. Curvature starts
+  beyond an interaction radius (e.g. 60 units), so all stations, hit proxies and
+  interaction live on flat geometry; raycasts use unbent geometry with no
+  compensation. Only far geometry (ground beyond radius, clouds, sky) is bent.
+  Document and test taps near the curve.
+- **World edge**: ground rolls off the horizon and dissolves into cloud + space
+  instead of a hard edge.
+- **Clouds**: many more, layered depths with parallax (low puffy around islands,
+  high streaky, sea-of-clouds floor). Instanced billboards or low-poly puffs,
+  slow drift, soft fake shadows, limited overdraw (depthWrite false, capped
+  layers). Scale count by tier.
+- **Space**: twinkling starfield (instanced points/shader, tiered counts),
+  nebula gradient, distant planets (ringed, banded, cratered, glowing) and moons
+  with slow orbits, asteroid belts, occasional comet/shooting star, satellites
+  and a space station relaying amber "signal" pulses to ground stations, aurora at
+  horizon. Far layers move less than near ones when panning (parallax).
+- **Theme**: day/night tied to theme toggle (night = more stars/glow, day = more
+  clouds/warm light). Original designs only; strong contrast between interactive
+  content and decoration; decoration tappable only for light reaction.
+- **Characters**: astronaut gopher on floating pad, gopher with rocket, Tux in
+  space suit, duck/robot/beetle as space explorers, little UFO. Add a few new
+  secret discoveries.
+- **Why**: user asked for curved earth, clouds, planets, stars and a space look.
+
+## D44 — v4 performance budgets
+
+- **Decision**: `/` unchanged; `/immersive` first-load JS +~10 kB max; lazy 3D
+  chunks under ~400 kB gzip total (report actuals, justify overage). Per tier,
+  report draw calls and triangles at three camera positions (overview, station,
+  closeup): ~200 draw calls or less high, ~120 or less medium, ~60 or less low.
+  Star, cloud and character counts scale by tier. Dynamic resolution scaling
+  (lower DPR when frame time high, recover when low). Frustum culling, LOD by
+  zoom, instancing, shared geometries/materials, dispose on unmount, pause when
+  hidden. Keep WebGL-unavailable, reduced-motion and low-end fallbacks. Mobile
+  target 60 fps on mid-range phone; clear notice if it cannot keep up + easy
+  switch to normal mode. Credits stay accurate; skills logos are existing assets
+  used as-is.
+- **Why**: user specified these budgets and fallbacks.
+
+## D45 — Skills solar system: runtime texture atlas + InstancedMesh + semantic zoom
+
+- **Decision**: upgrade the D41 solar system with (1) per-planet drei `Html`
+  labels, (2) semantic zoom hiding tokens at overview, (3) a runtime-built
+  texture atlas (8 columns, 96 px cells, CanvasTexture) sampled by a single
+  shared ShaderMaterial on one InstancedMesh per planet. Per-instance `aAtlas`
+  (vec4 UV offset/scale) selects the logo cell; `instanceMatrix` is provided by
+  the renderer (do not redeclare it in the shader, or the program fails to
+  link). View-space billboarding is done in the vertex shader. Interaction is
+  retained via InstancedMesh `onClick` with `instanceId`.
+- **Why**: fewer draw calls (4 meshes vs 34 planes), readable categories at
+  overview, clean zoom-in reveal; no new dependencies or CDN fetches.
+- **Alternatives**: per-logo InstancedMesh groups (still ~32 draw calls) or
+  standard Material with per-instance UV (not supported without custom shader).
+
+## D46 — Portfolio redesign Phase 1: normal-mode Hero section
+
+- **Decision**: shift portfolio development to normal mode only; 3D mode
+  preserved untouched. Redesign `src/components/HeroSection.tsx` with approved
+  content: professional title "Software Engineer — Backend & Systems", headline,
+  primary positioning "Production backend engineering.", availability
+  "Open to backend engineering opportunities", CTAs "View Projects" (#projects-section)
+  and "Contact Me" (#contact-section). Layout is a two-column grid (identity +
+  system.status panel) with a lightweight terminal-style status card for
+  backend/systems identity; keep the existing HeroTopology backdrop (masked,
+  lowered opacity) and the tech-logos marquee. Drop the gopher marquee to reduce
+  decoration. Keep the "Explore in 3D" tertiary link to preserve mode switching.
+- **Why**: first impression should read as a serious backend engineer, not a
+  generic developer landing page; approved content only, no invented claims.
+- **Alternatives**: keep centered single-column hero (rejected: less distinctive);
+  keep gopher marquee (rejected: playful decoration conflicts with professional tone).
+
+## D47 — Portfolio redesign Phase 2: normal-mode About section
+
+- **Decision**: redesign `src/components/AboutSection.tsx` with approved content:
+  introduction, engineering mindset, professional perspective, and interests
+  (Backend Engineering, Distributed Systems, Networking, 2D Game Development,
+  Linux & Systems Programming). Layout is a two-column editorial rail: a signal
+  tick + `About` heading, a pull-quote introduction, the framed `theprimeagen.gif`
+  (kept, lazy, compact), and a details column with a collapsible block for the
+  engineering-mindset and professional-perspective paragraphs behind a
+  `Show more` / `Show less` toggle (smooth grid-rows transition, `aria-expanded`/
+  `aria-controls`), plus an interests chip list with lucide icons. `ABOUT_PARAGRAPHS`
+  export kept (same shape) so immersive outline/panel stay consistent; interests
+  also exposed as a string for immersive. No new dependencies.
+- **Why**: short, scannable default view with on-demand depth; distinctive
+  editorial layout without generic cards; approved content only.
+- **Alternatives**: single column wall of text (rejected: dense); always-expanded
+  (rejected: long default); removing the GIF (rejected: D9 keeps assets).
+
+## D48 — Normal-mode Phase 3: Experience (2026-12-21)
+
+- Experience shows one professional Asteroidea entry (Software Engineer,
+  Jan 2026 – Present); no freelance/internship breakdown or full-time
+  framing. Contribution list splits primary/secondary with Show more/Show
+  less (grid-rows transition, aria-expanded/aria-controls).
+- Production achievement `80+ POS terminals in production` is visually
+  highlighted; Cairo International Airport is labeled as planned, not live.
+- POSIFY case-study link/badge and internship wording are removed from
+  normal-mode Projects and Education; normal-mode POSIFY description is
+  neutralized. Data and immersive mode are untouched.
+
+## D49 — Normal-mode Phase 4: Projects section (2026-12-21)
+
+- Redesigned normal-mode Projects section with a distinctive bento layout:
+  three flagship projects (GoTron marked In Development, kriminoDB,
+  SysAct with 15+ GitHub stars highlighted) get prominent cards; six
+  beyond-stack projects (Django/DRF, NestJS, Spring Boot, PHP, Java Swing,
+  Android) get a compact grid with per-card expandable descriptions
+  (Show more / Show less, grid-rows transition, aria-expanded/aria-controls).
+- GoTron clearly marked In Development; UDP networking stated as planned,
+  not implemented. SysAct highlighted as a practical tool solving a real
+  i3wm problem. All nine repository links verified (HTTP 200).
+- Shared `src/data/projects.ts` and immersive mode left untouched: normal
+  mode uses a new `src/data/projects-showcase.ts` data file. No new
+  dependencies. Lint 0 errors, typecheck and build pass; `/` 13.4 kB /
+  144 kB; `/immersive` 958 B /   108 kB.
+
+## D50 — Normal-mode Skills & Technologies section (2026-12-21)
+
+- Redesigned normal-mode Skills section as a categorized panel grid: six
+  category panels (Backend, Databases, Systems & Networking, Tools &
+  Infrastructure, Frontend, Game Development & Low-Level Programming),
+  each with a category icon and skill chips that carry an icon and label.
+- Added normal-mode-only data file `src/data/skills-showcase.ts`; shared
+  `src/data/skills.ts` and immersive mode left untouched. No levels,
+  years, or ratings are claimed.
+- All 30 requested skills are represented, including conceptual items
+  (TCP, HTTP, Distributed Systems, Concurrency, Networking) and items
+  without official logos (Spring Boot, Lua, Love2D, SDL2, SDL3), which use
+  recognizable Lucide icons. Official logos are used where available.
+- No new dependencies. Lint 0 errors (7 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
+  108 kB.
+
+
+## D51 — Normal-mode Education section and section order (2026-12-21)
+
+- Redesigned normal-mode Education section with a vertical timeline, clear
+  In Progress status for the Professional Master's, and topic chips with
+  icons/logos instead of inline strings. Added normal-mode-only data file
+  `src/data/education-showcase.ts` with corrected descriptions (POSIFY/
+  Asteroidea reference removed from the Bachelor's description) and the
+  requested topic lists. Shared `src/data/education.ts` and immersive mode
+  left untouched.
+- Reordered normal-mode sections to Hero, About, Experience, Projects,
+  Skills & Technologies, Education, Resume, Contact; updated StickyNav to
+  match. Section ids and anchors unchanged.
+- No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 13.4 kB / 144 kB; `/immersive` 958 B /
+  108 kB.
+
+## D52 — Normal-mode Resume section redesign (2026-12-21)
+
+- Redesigned normal-mode Resume section with the same visual language as the
+  other redesigned sections (signal-bar heading, intro text, framed viewer).
+  Replaced the separate "Download PDF" button with an integrated toolbar
+  inside the PDF viewer.
+- PDF viewer (react-pdf, already a dependency) toolbar now includes:
+  previous/next page, current page / total pages, zoom out, zoom level,
+  zoom in, fit-to-width, download (existing PDF), and open in new tab.
+  Added accessible labels, keyboard shortcuts (arrows, +/-, 0), loading and
+  error fallbacks, and responsive sizing. No nested scrolling at default zoom.
+- Immersive mode and unrelated sections left untouched; only
+  `src/components/PDFViewer.tsx` and `src/components/ResumeSection.tsx`
+  changed. The existing PDF (`public/resume.pdf`) and its download name
+  (`Ayoub_Krimi_Resume.pdf`) are unchanged.
+- No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
+  typecheck and build pass; `/` 12.9 kB / 143 kB; `/immersive` 959 B /
+  108 kB. No horizontal overflow at 375/768/1440 px.
+
+## D53 — Normal-mode Contact section redesign (2026-12-21)
+
+- Redesigned the normal-mode Contact section as a closing "open channel"
+  panel: signal-bar heading, intro text welcoming software engineering
+  opportunities and collaborations, a prominent email CTA card
+  (`mailto:ayoub.krimi14@gmail.com`), four channel cards (phone `tel:`,
+  Telegram, GitHub, LinkedIn), the existing demo GIF in a framed preview,
+  and a subtle terminal-node sign-off (vertical trace + signal dot).
+- All external links open in a new tab with `noopener noreferrer` and an
+  sr-only "(opens in a new tab)" hint; phone and email use `tel:` and
+  `mailto:`. Icons are decorative (`aria-hidden`).
+- Immersive mode untouched: the shared `CONTACT_INTRO` and `LINK_ITEMS`
+  exports keep their original values for the immersive outline and panel;
+  normal mode uses its own lead copy and channel list.
+- No new dependencies. Lint, typecheck and build pass; no horizontal
+  overflow at 375/768/1440 px.
+
+## D54 — Copy buttons for email and phone in Contact (2026-12-21)
+
+- Added `src/components/CopyButton.tsx` (small client component) and wired
+  it into the normal-mode Contact section: an icon button next to the email
+  address and one at the end of the phone card. Each copies the exact text
+  (`ayoub.krimi14@gmail.com`, `+216 55 409 969`) with the Clipboard API and a
+  legacy `execCommand` fallback; the icon swaps to a check mark for 2 s.
+- Accessible: 44 px button, `aria-label` (`Copy email address` /
+  `Copy phone number`), and a polite live region (`Copied to clipboard` /
+  `Could not copy to clipboard`).
+- The email card and channel cards are no longer whole-card anchors where a
+  nested button would be invalid: the email address and the pill are separate
+  links, and the channel link uses a stretched overlay under the copy button.
+- Shared `CONTACT_INTRO` / `LINK_ITEMS` exports untouched; immersive mode
+  unchanged. No new dependencies.

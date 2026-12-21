@@ -1,22 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Box, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Box, Terminal } from "lucide-react";
 import { setStoredMode } from "@/lib/immersive-storage";
 import HeroTopology from "./three/HeroTopology";
-
-const GOPHERS = [
-  { path: "gamer.svg", alt: "gopher gamer" },
-  { path: "gotham.svg", alt: "gotham gopher" },
-  { path: "lifting-1TB.svg", alt: "lifting 1TB gopher" },
-  { path: "power-to-the-linux.svg", alt: "power to the linux gopher" },
-  { path: "standing.svg", alt: "standing gopher" },
-  { path: "surfing-js.svg", alt: "surfing JavaScript gopher" },
-  { path: "vim-go.svg", alt: "vim-go gopher" },
-  { path: "witch-learning.svg", alt: "witch learning gopher" },
-  { path: "with-C-book.svg", alt: "gopher with C book" },
-  { path: "zorro.svg", alt: "zorro gopher" },
-];
 
 const TECH_LOGOS = [
   { path: "golang-logo.svg", alt: "Go" },
@@ -37,84 +24,123 @@ const HeroSection = () => {
   return (
     <section
       id="hero-section"
-      className="relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden py-[clamp(5rem,10vh,7.5rem)] text-center sm:gap-8"
+      className="relative flex min-h-screen flex-col justify-center gap-10 overflow-hidden py-[clamp(4rem,9vh,7rem)]"
     >
+      {/* Topology backdrop: subtle, masked so copy stays clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 select-none opacity-70 dark:opacity-80"
+        className="pointer-events-none absolute inset-0 select-none opacity-50 dark:opacity-60"
         style={{
           maskImage:
-            "radial-gradient(closest-side at 50% 44%, transparent 0%, transparent 30%, #000 78%)",
+            "radial-gradient(closest-side at 60% 42%, transparent 0%, transparent 26%, #000 74%)",
           WebkitMaskImage:
-            "radial-gradient(closest-side at 50% 44%, transparent 0%, transparent 30%, #000 78%)",
+            "radial-gradient(closest-side at 60% 42%, transparent 0%, transparent 26%, #000 74%)",
         }}
       >
         <HeroTopology />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center gap-5 sm:gap-6">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-label text-muted-foreground">
-          <span aria-hidden="true" className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-signal/40 animate-pulse-signal" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+      <div className="relative z-10 grid w-full gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-12">
+        {/* Identity column */}
+        <div className="flex flex-col gap-6 sm:gap-7">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-label text-muted-foreground backdrop-blur-sm">
+            <span aria-hidden="true" className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-signal/40 animate-pulse-signal" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+            </span>
+            Open to backend engineering opportunities
           </span>
-          Available for opportunities
-        </span>
 
-        <h1 className="text-display-xl text-foreground">Ayoub Krimi</h1>
+          <div className="flex flex-col gap-2">
+            <p className="font-mono text-label uppercase tracking-[0.18em] text-muted-foreground">
+              Ayoub Krimi
+            </p>
+            <h1 className="text-display-xl text-foreground">
+              Software Engineer
+              <br />
+              <span className="text-muted-foreground">— Backend &amp; Systems</span>
+            </h1>
+          </div>
 
-        <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:max-w-2xl sm:text-lg lg:text-xl">
-          Software Developer building high-concurrency distributed systems with{" "}
-          <span className="font-semibold text-foreground">Go</span>,{" "}
-          <span className="font-semibold text-foreground">React</span>, and{" "}
-          <span className="font-semibold text-foreground">Next.js</span>
-        </p>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:max-w-2xl sm:text-lg lg:text-xl">
+            I build backend systems, explore distributed architectures, and enjoy
+            understanding how software works under the hood.
+          </p>
 
-        <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:gap-4">
-          <a
-            href="#projects-section"
-            className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-primary/90"
-          >
-            View Projects
-            <ArrowRight className="h-4 w-4 transition-transform duration-[var(--duration-fast)] ease-standard group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href="#contact-section"
-            className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-border px-5 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent"
-          >
-            <Sparkles className="h-4 w-4 text-muted-foreground transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
-            Contact Me
-          </a>
-          <Link
-            href="/immersive"
-            onClick={() => setStoredMode("3d")}
-            className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-border px-5 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent"
-          >
-            <Box className="h-4 w-4 text-muted-foreground transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
-            Explore in 3D
-          </Link>
-        </div>
-      </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 py-1 font-mono text-micro uppercase tracking-[0.14em] text-foreground">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
+              Production backend engineering
+            </span>
+          </div>
 
-      <div className="relative z-10 w-full sm:mt-2">
-        <div className="flex w-max animate-marquee gap-2 hover:[animation-play-state:paused] sm:gap-3 md:gap-4">
-          {[...GOPHERS, ...GOPHERS].map((gopher, index) => (
-            <div
-              key={`${gopher.path}-${index}`}
-              className="flex shrink-0 items-center justify-center p-1"
+          <div className="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
+            <a
+              href="#projects-section"
+              className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-primary/90"
             >
-              <img
-                src={gopher.path}
-                alt={gopher.alt}
-                loading="lazy"
-                className="aspect-square h-10 w-10 object-contain opacity-80 transition duration-[var(--duration-base)] ease-out hover:-translate-y-0.5 hover:opacity-100 sm:h-12 sm:w-12 md:h-16 md:w-16"
-              />
+              View Projects
+              <ArrowRight className="h-4 w-4 transition-transform duration-[var(--duration-fast)] ease-standard group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#contact-section"
+              className="group inline-flex h-11 items-center gap-2 rounded-[4px] border border-border px-5 text-sm font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:bg-accent"
+            >
+              Contact Me
+            </a>
+            <Link
+              href="/immersive"
+              onClick={() => setStoredMode("3d")}
+              className="group inline-flex h-11 items-center gap-2 rounded-[4px] px-2 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+            >
+              <Box className="h-4 w-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
+              Explore in 3D
+            </Link>
+          </div>
+        </div>
+
+        {/* System status panel */}
+        <div className="relative">
+          <div className="rounded-[6px] border border-border bg-card/80 p-5 font-mono text-sm backdrop-blur-sm sm:p-6">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <span className="flex items-center gap-2 text-muted-foreground">
+                <Terminal className="h-4 w-4 text-signal" aria-hidden="true" />
+                system.status
+              </span>
+              <span className="flex items-center gap-1.5 text-micro uppercase tracking-[0.14em] text-muted-foreground">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-signal" />
+                online
+              </span>
             </div>
-          ))}
+            <dl className="mt-4 space-y-3">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
+                  role
+                </dt>
+                <dd className="text-foreground">Software Engineer — Backend &amp; Systems</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
+                  focus
+                </dt>
+                <dd className="text-foreground">Production backend engineering</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <dt className="w-24 shrink-0 text-micro uppercase tracking-[0.14em] text-muted-foreground">
+                  availability
+                </dt>
+                <dd className="text-foreground">Open to backend engineering opportunities</dd>
+              </div>
+            </dl>
+            <div className="mt-5 border-t border-border pt-3 text-micro text-muted-foreground">
+              <span aria-hidden="true" className="text-signal">$</span> ./build --production
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-3xl">
+      {/* Tech logos marquee */}
+      <div className="relative z-10 mt-2 w-full">
         <div className="flex w-max animate-marquee-reverse gap-2 hover:[animation-play-state:paused] sm:gap-3 md:gap-4">
           {[...TECH_LOGOS, ...TECH_LOGOS].map((logo, index) => (
             <div
@@ -125,14 +151,14 @@ const HeroSection = () => {
                 src={logo.path}
                 alt={logo.alt}
                 loading="lazy"
-                className="aspect-square h-8 w-8 object-contain opacity-50 grayscale transition duration-[var(--duration-base)] ease-out hover:-translate-y-0.5 hover:opacity-100 hover:grayscale-0 sm:h-10 sm:w-10 md:h-12 md:w-12"
+                className="aspect-square h-8 w-8 object-contain opacity-40 grayscale transition duration-[var(--duration-base)] ease-out hover:opacity-90 hover:grayscale-0 sm:h-10 sm:w-10 md:h-12 md:w-12"
               />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 sm:bottom-10">
+      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 sm:bottom-8">
         <span className="text-micro uppercase tracking-[0.2em] text-muted-foreground">
           Scroll
         </span>

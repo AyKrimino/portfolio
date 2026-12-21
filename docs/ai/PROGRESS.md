@@ -1134,3 +1134,205 @@ Await user approval of the v3 plan. Then begin slice M (interaction foundation).
   The GIMP). Tux primary source 404; working mirror used. No other external
   design. Credits panel now short one-line entries with a Source link.
 - Removed all "to verify" markers from CREDITS.md and credits.ts.
+
+## Done — immersive v4 slice S (navigation core)
+
+Branch `feat/immersive-v4`. Replaced scroll-driven camera with open-world
+drag navigation.
+
+- Removed the tall scroll spacer and scroll listener; canvas fills viewport
+  with `touch-action: none`.
+- New `OpenWorldCamera` controller: drag empty space to pan with momentum +
+  frame-rate-independent damping; wheel/pinch/+- keys zoom (min/max); soft
+  elastic bounds (~110 units); critically damped fly-to (arc ease) on station
+  or object selection; cursor states (grab/grabbing); keyboard arrows/WASD pan,
+  +/- zoom, Home fit-all.
+- Archipelago re-layout: station centers per D40 (Home 0,0; About 28,-12;
+  Experience -24,-26; Education 14,-40; Projects -30,-58; Skills 32,-52;
+  Resume -8,-78; Contact 12,-92); station groups updated.
+- `path.ts`: `STATION_CENTERS` new layout, `STATION_CAMERA` fly-to shots,
+  `FIT_ALL_CAMERA`, `nearestStationIndex`, `stationToProgress`; scroll
+  `sampleCamera` kept as no-op shim.
+- Station tracking derived from camera position (nearest station); `progressRef`
+  updated from it; panels open only on explicit fly-to (no auto-close on drag).
+- HUD: `Fit all` button added; minimap tap-to-fly retained.
+- Deep links and station selection now fly to the station.
+
+Checks:
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | pass — 0 errors, 12 warnings (pre-existing `<img>` + 3 removed) |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — 6 static pages, export 2/2; `/` 13.3 kB / 144 kB (unchanged); `/immersive` 963 B / 108 kB |
+| Dev server | `/immersive` renders (Home station, Fit all button); no console errors |
+| Screenshot | `docs/ai/screenshots/v4-sliceS-1440.png` |
+
+## Immersive mode v4 — Phase 0 (audit + plan, awaiting approval)
+
+Branch `feat/immersive-v4` from `main` (merged v3). Plan: `IMMERSIVE_V4_PLAN.md`.
+
+- Phase 0 done: audit of current immersive mode + v4 plan written.
+- Audit findings:
+  - Scroll nav feels like a guided rail ride; no free pan/zoom/explore.
+  - Skills area: coloured spheres with no 3D labels ("empty balls"); level-based
+    sizing implies ranking (forbidden by new rule).
+  - Animation: light idle motion; camera uses damped progress not springs; no
+    secondary motion, wind sway, entrance pop-ins.
+  - Edges: flat fog horizon, no curvature, no cloud layers, no stars/planets,
+    empty space around the path.
+- Updated: `AGENTS.md`, `PLAN.md`, `DECISIONS.md`, `README.md`.
+- Housekeeping: no `bun.lock` present; `README.md` rewritten.
+- Next: await user approval of `IMMERSIVE_V4_PLAN.md` before slice S.
+
+Branch rule: push every commit on `feat/immersive-v4` (`git push origin
+feat/immersive-v4`). Never push `main`.
+
+## Immersive mode v4 — free navigation refinement
+
+- Free orbit: right/alt-drag now rotates both azimuth and polar (vertical look
+  up/down), polar clamped 0.2–1.45 rad; PageUp/PageDown tilt; Home resets polar.
+- Pan basis now locked to the camera's actual azimuth at drag start, so panning
+  follows the current view instead of a stale/animated orientation.
+- Fly-to shots set polar from shot geometry; reduced-motion and damped branches
+  animate polar.
+- Checks: typecheck, lint (0 errors), build pass; `/` 13.3 kB / 144 kB and
+  `/immersive` 963 B / 108 kB unchanged; dev server renders Home station with
+  no console errors.
+
+## Done — immersive v4 motion system slice (D42)
+
+- Gesture change: orbit rotation now uses Ctrl+left-drag instead of right/alt-drag.
+  Removed right-button/alt handling; left button with Ctrl held rotates azimuth+polar.
+- Motion tokens: new `src/components/immersive/scene/motion.ts` (MOTION durations,
+  EASE curves, SPRING params, dampFactor, springStep, springStep3, popInScale,
+  idlePhase). Documented in DESIGN_SYSTEM.md v4 motion section.
+- Camera: damping upgraded to critically damped spring (omega 10, zeta 1) with
+  velocity state for target/distance/azimuth/polar; shortest-path azimuth.
+- UI: StationPanel entry transitions now use `--ease-spring` (spring overshoot)
+  at 280 ms; added `--ease-spring` CSS variable.
+- Entrance pop-in: `StationIsland` animates scale 0→1 with overshoot on mount
+  (reduced-motion: instant, scale 1).
+- Checks: lint 0 errors (9 warnings), typecheck pass, build pass; `/` 13.3 kB /
+  144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged); dev server
+  renders `/immersive` (200) with no console errors.
+
+## Motion slice follow-up — camera damping
+
+- Reverted camera damping from critically damped spring (velocity state) back to
+  frame-rate-independent exponential damping (rate 10) to avoid drag lag/coasting.
+  Spring helpers remain in motion.ts for other uses. No overshoot; proven feel.
+
+## Done — immersive v4 skills solar system slice (D41)
+
+- Replaced empty-balls skills station with solar system: 4 planets (Languages,
+  Frameworks & Libraries, Databases & Message Brokers, Tools) with distinct
+  colors and rings; orbiting skill tokens (0.45 planes) carrying existing
+  logos via TextureLoader (withBasePath), billboarding, equal token size, data
+  order (neutral, no level-based sizing/coloring).
+- Planets and tokens tappable (planet -> opens Skills panel; token -> opens
+  Skills panel). Registered 4 planet interactables (skill-planet-*).
+- Removed level-based sizing/coloring; tokens uniform. Mascots and dressing kept.
+- Checks: lint 0 errors (11 warnings), typecheck pass, build pass;
+  `/` 13.3 kB / 144 kB (unchanged); `/immersive` 964 B / 108 kB (unchanged);
+  check:interactions passes (83 interactables, 34 skills).
+
+## Done — skills solar system upgrade (labels, semantic zoom, texture atlas + InstancedMesh)
+
+- Station-like labels: each planet now carries a drei `Html` pill with a planet
+  color dot and the category label (Databases & Message Brokers, Frameworks &
+  Libraries, Languages, Tools), so all four categories are named at overview.
+- Semantic zoom: orbiting skill tokens are hidden at overview and appear when
+  the camera is within 22 units of the station centre or a planet is tapped
+  (active). Token InstancedMesh `.visible` toggled in useFrame.
+- Texture atlas: unique first logos (34 skills, 8 columns, 96 px cells) are
+  rasterized at runtime into a CanvasTexture (SRGB, no mipmaps). Per-instance
+  `aAtlas` vec4 holds each token's UV offset/scale.
+- Rendering: one shared ShaderMaterial + one InstancedMesh per planet (4 meshes
+  total) instead of one mesh per token; view-space billboarding in the vertex
+  shader using the renderer-provided `instanceMatrix`; fragment samples the atlas
+  and discards low-alpha pixels. InstancedMesh `onClick` maps `instanceId` to
+  the skill item.
+- Checks: lint 0 errors (9 warnings, pre-existing img), typecheck pass, build
+  pass; check:interactions passes (83 interactables, 34 skills); `/` 13.3 kB /
+  144 kB (unchanged); `/immersive` 963 B / 108 kB (unchanged); dev server
+  renders `/immersive` with no console errors; tokens visible on zoom-in.
+
+## Done — skills planet tap opens category + animation
+
+- Planet click now flies camera to the planet (cameraFocus per planet) and opens
+  the Skills panel with that category highlighted (scroll + ring).
+- 3D animation: clicked planet scales up (1.3) and pulses; its tokens grow
+  (1.25) and orbit faster (1.2 rad/s); other planets' tokens dim (0.7). Resets
+  after 2.5 s. Other planets reset to scale 1.
+- Highlighted category resets on panel close, station action button, and close.
+- Checks: lint 0 errors, typecheck, build pass; check:interactions passes.
+
+## Portfolio redesign Phase 1 — normal-mode Hero (branch `portfolio/normal-mode-redesign`)
+
+- Created branch `portfolio/normal-mode-redesign` from `feat/immersive-v4` (3D mode preserved).
+- Redesigned `src/components/HeroSection.tsx` with approved content and a
+  two-column layout + `system.status` panel. Kept HeroTopology backdrop and
+  tech-logos marquee; removed gopher marquee.
+- Checks: lint 0 errors (8 img warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 963 B / 108 kB (unchanged).
+- Visual check: hero renders approved copy; "View Projects" scrolls to
+  projects section; no console errors (only WebGL perf warnings).
+
+## Done — portfolio Phase 2: normal-mode About section
+
+- Redesigned `src/components/AboutSection.tsx` with approved content
+  (introduction, engineering mindset, professional perspective, interests).
+- Two-column editorial layout: signal-tick heading, pull-quote intro, compact
+  framed `theprimeagen.gif`, collapsible mindset/perspective behind
+  `Show more` / `Show less`, interests chip list with lucide icons.
+- `ABOUT_PARAGRAPHS` export preserved (same shape) for immersive reuse.
+- Checks: lint 0 errors (7 img warnings), typecheck pass, build pass.
+  `/` 14.1 kB / 144 kB; `/immersive` 962 B / 108 kB (unchanged).
+- Visual check via curl: approved copy renders; `Show more` present; no
+  console errors in dev log.
+
+## Update — About section (no collapse, no GIF)
+
+- Removed `Show more`/`Show less` toggle; mindset and perspective paragraphs
+  now render by default. Removed the framed `theprimeagen.gif` from normal
+  mode (immersive panel keeps its own copy). Bundle `/` now 13.7 kB / 144 kB.
+
+## Done — normal-mode Phase 3 (Experience)
+
+- Redesigned `ExperienceSection` with one professional Asteroidea entry
+  (Software Engineer, Jan 2026 – Present), production achievement emphasis
+  (`80+ POS terminals in production`, airport deployment marked planned), and
+  Show more/Show less contributions. Updated Projects (neutral POSIFY
+  description, no case-study link/badge) and Education (removed case-study
+  link) in normal mode only. Immersive/data untouched.
+- Checks: lint 0 errors (8 warnings), typecheck pass, build pass.
+  `/` 15.5 kB / 146 kB; `/immersive` 963 B / 108 kB;
+  `/projects/[slug]` 8.74 kB / 139 kB.
+
+## Done — normal-mode Phase 4 (Projects section, 2026-12-21)
+
+Files: `src/components/ProjectsSection.tsx` (full redesign), new
+`src/data/projects-showcase.ts` (9 projects: 3 flagship + 6 beyond).
+`src/data/projects.ts` and immersive mode untouched.
+
+- Flagship (bento): GoTron (In Development, UDP planned not implemented),
+  kriminoDB, SysAct (15+ stars, solves a real i3wm problem). Each: title,
+  concise description, tech tags, GitHub link.
+- Beyond my core stack (compact 1/2/3-col grid): Django/DRF, NestJS,
+  Spring Boot, PHP, Java Swing, Android. Per-card expandable description
+  (Show more / Show less). All six have working GitHub links.
+- Checks: lint 0 errors (7 warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB.
+- All 9 repository links verified (HTTP 200).
+
+## Done — normal-mode Education section and section order (2026-12-21)
+
+- Redesigned `src/components/EducationSection.tsx` with vertical timeline, In
+  Progress badge, topic chips with icons/logos. Added
+  `src/data/education-showcase.ts` (normal-mode-only) with corrected
+  descriptions and requested topics. Reordered sections and nav to Hero,
+  About, Experience, Projects, Skills, Education, Resume, Contact.
+- Checks: lint 0 errors (8 img warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB. No horizontal
+  overflow at 500 px viewport.

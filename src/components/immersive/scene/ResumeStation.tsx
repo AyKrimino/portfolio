@@ -85,7 +85,7 @@ export default function ResumeStation({
   });
 
   return (
-    <group position={[-6, 0.3, -100]}>
+    <group position={[-8, 0.3, -78]}>
       <StationIsland palette={palette} tier={tier} shadow={shadow} />
 
       <InstancedParts parts={BODY_PARTS} palette={palette} castShadow={shadow} receiveShadow={shadow}>

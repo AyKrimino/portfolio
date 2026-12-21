@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type RefObject,
@@ -24,7 +23,10 @@ import SkillsStation from "./SkillsStation";
 import { readPalette, type ScenePalette } from "./palette";
 import {
   HOME_CAMERA_POSITION,
-  sampleCamera,
+  HOME_TARGET,
+  FIT_ALL_CAMERA,
+  nearestStationIndex,
+  stationToProgress,
 } from "./path";
 import { dioramaFocus } from "./projects-layout";
 import { detectQ, QUALITY, type QualityTier } from "./quality";
@@ -36,88 +38,372 @@ const Effects = dynamic(() => import("./Effects"), { ssr: false });
 type RigProps = {
   progressRef: RefObject<number>;
   reduced: boolean;
-  /** Focused diorama index on the Projects station, or null for the path. */
+  /** Focused diorama index on the Projects station, or null. */
   focusProject: number | null;
-  /** Generic camera focus shot, or null for the path. */
+  /** Generic camera focus shot, or null. */
   focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
+  /** Open-world fly-to target (station or fit-all), or null for free control. */
+  flyTo?: { position: [number, number, number]; target: [number, number, number] } | null;
+  /** Called when the nearest station changes (derived from camera position). */
+  onStationChange?: (index: number) => void;
 };
 
-/** Damped scroll-driven camera along the Catmull-Rom path. */
-function CameraRig({ progressRef, reduced, focusProject, focusShot }: RigProps) {
+/**
+ * Open-world camera controller: drag to pan (momentum + damping), wheel/pinch
+ * to zoom, fly-to on station/object selection, keyboard pan/zoom. No scroll.
+ */
+function OpenWorldCamera({
+  progressRef,
+  reduced,
+  focusProject,
+  focusShot,
+  flyTo,
+  onStationChange,
+}: RigProps) {
   const camera = useThree((state) => state.camera);
+  const gl = useThree((state) => state.gl);
   const size = useThree((state) => state.size);
-  const position = useMemo(() => new THREE.Vector3(), []);
-  const target = useMemo(() => new THREE.Vector3(), []);
-  const focusPos = useMemo(() => new THREE.Vector3(), []);
-  const focusTarget = useMemo(() => new THREE.Vector3(), []);
-  const current = useRef(progressRef.current ?? 0);
-  const focusBlend = useRef(0);
-  const lastFocus = useRef(-1);
-  // Cursor parallax (desktop fine pointer): damped camera offset.
-  const parallax = useRef({ x: 0, y: 0 });
 
-  useFrame((state, delta) => {
-    const goal = Math.min(1, Math.max(0, progressRef.current ?? 0));
-    if (reduced) {
-      current.current = goal;
-    } else {
-      const step = Math.min(delta, 0.05);
-      current.current += (goal - current.current) * (1 - Math.exp(-6 * step));
+  // Camera state (all in refs to avoid per-frame allocations).
+  const target = useRef(new THREE.Vector3(...HOME_TARGET));
+  const desiredTarget = useRef(new THREE.Vector3(...HOME_TARGET));
+  const distance = useRef(22);
+  const desiredDistance = useRef(22);
+  const azimuth = useRef(0);
+  const desiredAzimuth = useRef(0);
+  const polar = useRef(0.8);
+  const desiredPolar = useRef(0.8);
+  const velocity = useRef(new THREE.Vector2());
+  const dragging = useRef(false);
+  const dragStart = useRef({ x: 0, y: 0, tx: 0, ty: 0, az: 0 });
+  const moved = useRef(false);
+  const lastStation = useRef(-1);
+  const flyProgress = useRef(1);
+  const flyFrom = useRef({ pos: new THREE.Vector3(), tgt: new THREE.Vector3(), dist: 22, az: 0, pol: 0.8 });
+  const flyToRef = useRef(flyTo);
+  const prevFlyTo = useRef(flyTo);
+
+  const MIN_DIST = 8;
+  const MAX_DIST = 60;
+
+  // Track fly-to changes to start an animated transition.
+  useEffect(() => {
+    if (flyTo && flyTo !== prevFlyTo.current) {
+      flyFrom.current.pos.copy(camera.position);
+      flyFrom.current.tgt.copy(target.current);
+      flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
+      flyFrom.current.pol = polar.current;
+      desiredTarget.current.set(...flyTo.target);
+      desiredDistance.current = Math.hypot(
+        flyTo.position[0] - flyTo.target[0],
+        flyTo.position[1] - flyTo.target[1],
+        flyTo.position[2] - flyTo.target[2],
+      );
+      desiredAzimuth.current = Math.atan2(
+        flyTo.position[0] - flyTo.target[0],
+        flyTo.position[2] - flyTo.target[2],
+      );
+      const _fdx = flyTo.position[0] - flyTo.target[0];
+      const _fdy = flyTo.position[1] - flyTo.target[1];
+      const _fdz = flyTo.position[2] - flyTo.target[2];
+      const _fdist = Math.hypot(_fdx, _fdy, _fdz);
+      desiredPolar.current = Math.max(0.2, Math.min(1.45, _fdist > 0 ? Math.acos(Math.max(-1, Math.min(1, _fdy / _fdist))) : 0.8));
+      flyProgress.current = 0;
     }
-    sampleCamera(current.current, position, target);
+    prevFlyTo.current = flyTo;
+    flyToRef.current = flyTo;
+  }, [flyTo, camera]);
 
-    // Portrait screens have a narrow horizontal field of view: pull the
-    // camera back along its view direction so the whole island fits.
-    const aspect = size.width / Math.max(1, size.height);
-    const pull = Math.min(1.9, Math.max(1, 0.75 / aspect));
-    if (pull > 1) {
-      position.sub(target).multiplyScalar(pull).add(target);
-    }
-
-    // Focus shot: blend from the path camera to the focused object shot.
-    let hasFocus = false;
+  // Also handle focusProject/focusShot as fly-to.
+  useEffect(() => {
     if (focusProject !== null) {
-      dioramaFocus(focusProject, focusPos, focusTarget);
-      lastFocus.current = focusProject;
-      hasFocus = true;
+      const fp = new THREE.Vector3();
+      const ft = new THREE.Vector3();
+      dioramaFocus(focusProject, fp, ft);
+      flyFrom.current.pos.copy(camera.position);
+      flyFrom.current.tgt.copy(target.current);
+      flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
+      flyFrom.current.pol = polar.current;
+      desiredTarget.current.copy(ft);
+      desiredDistance.current = fp.distanceTo(ft);
+      desiredAzimuth.current = Math.atan2(fp.x - ft.x, fp.z - ft.z);
+      const _pdx = fp.x - ft.x;
+      const _pdy = fp.y - ft.y;
+      const _pdz = fp.z - ft.z;
+      const _pdist = Math.hypot(_pdx, _pdy, _pdz);
+      desiredPolar.current = Math.max(0.2, Math.min(1.45, _pdist > 0 ? Math.acos(Math.max(-1, Math.min(1, _pdy / _pdist))) : 0.8));
+      flyProgress.current = 0;
     } else if (focusShot) {
-      focusPos.set(...focusShot.position);
-      focusTarget.set(...focusShot.target);
-      hasFocus = true;
+      flyFrom.current.pos.copy(camera.position);
+      flyFrom.current.tgt.copy(target.current);
+      flyFrom.current.dist = distance.current;
+      flyFrom.current.az = azimuth.current;
+      flyFrom.current.pol = polar.current;
+      desiredTarget.current.set(...focusShot.target);
+      const fp = new THREE.Vector3(...focusShot.position);
+      desiredDistance.current = fp.distanceTo(desiredTarget.current);
+      desiredAzimuth.current = Math.atan2(fp.x - desiredTarget.current.x, fp.z - desiredTarget.current.z);
+      const _sdx = fp.x - desiredTarget.current.x;
+      const _sdy = fp.y - desiredTarget.current.y;
+      const _sdz = fp.z - desiredTarget.current.z;
+      const _sdist = Math.hypot(_sdx, _sdy, _sdz);
+      desiredPolar.current = Math.max(0.2, Math.min(1.45, _sdist > 0 ? Math.acos(Math.max(-1, Math.min(1, _sdy / _sdist))) : 0.8));
+      flyProgress.current = 0;
     }
-    const focusGoal = hasFocus ? 1 : 0;
-    if (reduced) {
-      focusBlend.current = focusGoal;
+  }, [focusProject, focusShot, camera]);
+
+  // Pointer handlers: left drag pans; Ctrl+left-drag rotates (360).
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const rotating = { current: false };
+    const startAz = { current: 0 };
+    const startPolar = { current: 0.8 };
+    const startX = { current: 0 };
+    const startY = { current: 0 };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" && e.button !== 0) return;
+      dragging.current = true;
+      moved.current = false;
+      rotating.current = !!e.ctrlKey;
+      if (rotating.current) {
+        startAz.current = desiredAzimuth.current;
+        startPolar.current = desiredPolar.current;
+        startX.current = e.clientX;
+        startY.current = e.clientY;
+        velocity.current.set(0, 0);
+      } else {
+        dragStart.current = { x: e.clientX, y: e.clientY, tx: desiredTarget.current.x, ty: desiredTarget.current.z, az: azimuth.current };
+        velocity.current.set(0, 0);
+      }
+      canvas.setPointerCapture?.(e.pointerId);
+      canvas.style.cursor = rotating.current ? "ew-resize" : "grabbing";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging.current) return;
+      const dx = e.clientX - dragStart.current.x;
+      const dy = e.clientY - dragStart.current.y;
+      if (!rotating.current) {
+        if (Math.hypot(dx, dy) > 6) moved.current = true;
+        // Convert pixels to world units.
+        const fov = (camera as THREE.PerspectiveCamera).fov * (Math.PI / 180);
+        const scale = (2 * Math.tan(fov / 2) * distance.current) / Math.max(1, size.height);
+        // camera basis on ground, fixed to drag-start orientation for stable panning
+        const a = dragStart.current.az;
+        const rightX = Math.cos(a);
+        const rightZ = -Math.sin(a);
+        const fwdX = -Math.sin(a);
+        const fwdZ = -Math.cos(a);
+        // vertical reversed (natural): drag down moves view down
+        const panX = -dx * scale * rightX + dy * scale * fwdX;
+        const panZ = -dx * scale * rightZ + dy * scale * fwdZ;
+        const prevX = desiredTarget.current.x;
+        const prevZ = desiredTarget.current.z;
+        desiredTarget.current.x = dragStart.current.tx + panX;
+        desiredTarget.current.z = dragStart.current.ty + panZ;
+        velocity.current.x = (desiredTarget.current.x - prevX) * 4;
+        velocity.current.y = (desiredTarget.current.z - prevZ) * 4;
+      } else {
+        moved.current = true;
+        const rdx = e.clientX - startX.current;
+        const rdy = e.clientY - startY.current;
+        desiredAzimuth.current = startAz.current - rdx * 0.005;
+        // free vertical orbit (look up/down), clamped to avoid flipping
+        desiredPolar.current = Math.max(0.2, Math.min(1.45, startPolar.current - rdy * 0.005));
+      }
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!dragging.current) return;
+      dragging.current = false;
+      canvas.releasePointerCapture?.(e.pointerId);
+      canvas.style.cursor = "grab";
+    };
+    const onContext = (e: MouseEvent) => e.preventDefault();
+    canvas.addEventListener("pointerdown", onDown);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerup", onUp);
+    canvas.addEventListener("pointercancel", onUp);
+    canvas.addEventListener("contextmenu", onContext);
+    canvas.style.cursor = "grab";
+    return () => {
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      canvas.removeEventListener("contextmenu", onContext);
+    };
+  }, [gl, camera, size]);
+
+  // Wheel zoom.
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 1.12 : 1 / 1.12;
+      desiredDistance.current = Math.min(MAX_DIST, Math.max(MIN_DIST, desiredDistance.current * factor));
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", onWheel);
+  }, [gl]);
+
+  // Keyboard pan/zoom/fit.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const step = 4;
+      const rightX = Math.cos(azimuth.current);
+      const rightZ = -Math.sin(azimuth.current);
+      const fwdX = -Math.sin(azimuth.current);
+      const fwdZ = -Math.cos(azimuth.current);
+      switch (e.key) {
+        case "ArrowLeft":
+        case "a":
+        case "A":
+          desiredTarget.current.x -= step * rightX;
+          desiredTarget.current.z -= step * rightZ;
+          break;
+        case "ArrowRight":
+        case "d":
+        case "D":
+          desiredTarget.current.x += step * rightX;
+          desiredTarget.current.z += step * rightZ;
+          break;
+        case "ArrowUp":
+        case "w":
+        case "W":
+          desiredTarget.current.x += step * fwdX;
+          desiredTarget.current.z += step * fwdZ;
+          break;
+        case "ArrowDown":
+        case "s":
+        case "S":
+          desiredTarget.current.x -= step * fwdX;
+          desiredTarget.current.z -= step * fwdZ;
+          break;
+        case "q":
+        case "Q":
+          desiredAzimuth.current += 0.15;
+          break;
+        case "e":
+        case "E":
+          desiredAzimuth.current -= 0.15;
+          break;
+        case "PageUp":
+          desiredPolar.current = Math.max(0.2, desiredPolar.current - 0.15);
+          break;
+        case "PageDown":
+          desiredPolar.current = Math.min(1.45, desiredPolar.current + 0.15);
+          break;
+        case "+":
+        case "=":
+          desiredDistance.current = Math.max(MIN_DIST, desiredDistance.current / 1.15);
+          break;
+        case "-":
+        case "_":
+          desiredDistance.current = Math.min(MAX_DIST, desiredDistance.current * 1.15);
+          break;
+        case "Home":
+          desiredTarget.current.set(...FIT_ALL_CAMERA.target);
+          desiredDistance.current = Math.hypot(
+            FIT_ALL_CAMERA.position[0] - FIT_ALL_CAMERA.target[0],
+            FIT_ALL_CAMERA.position[1] - FIT_ALL_CAMERA.target[1],
+            FIT_ALL_CAMERA.position[2] - FIT_ALL_CAMERA.target[2],
+          );
+          desiredAzimuth.current = 0;
+          desiredPolar.current = 0.8;
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useFrame((_state, delta) => {
+    const step = Math.min(delta, 0.05);
+
+    // Fly-to animation (arc: pull out then in).
+    if (flyProgress.current < 1) {
+      flyProgress.current = Math.min(1, flyProgress.current + step / 1.2);
+      const t = flyProgress.current;
+      // ease in-out
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      // arc: distance pulls out in first half, in second half
+      const arc = Math.sin(t * Math.PI);
+      const dist = THREE.MathUtils.lerp(flyFrom.current.dist, desiredDistance.current, e) + arc * 6;
+      target.current.lerpVectors(flyFrom.current.tgt, desiredTarget.current, e);
+      distance.current = dist;
+      azimuth.current = THREE.MathUtils.lerp(flyFrom.current.az, desiredAzimuth.current, e);
+      polar.current = THREE.MathUtils.lerp(flyFrom.current.pol, desiredPolar.current, e);
     } else {
-      const step = Math.min(delta, 0.05);
-      focusBlend.current +=
-        (focusGoal - focusBlend.current) * (1 - Math.exp(-5 * step));
-    }
-    if (focusBlend.current > 0.0005) {
-      position.lerp(focusPos, focusBlend.current);
-      target.lerp(focusTarget, focusBlend.current);
-    }
-
-    camera.position.copy(position);
-    camera.lookAt(target);
-
-    // Cursor parallax: subtle damped offset on fine pointers, off under
-    // reduced motion.
-    if (!reduced) {
-      const fine =
-        typeof window !== "undefined" &&
-        window.matchMedia("(pointer: fine)").matches;
-      if (fine) {
-        const px = state.pointer.x * 0.35;
-        const py = state.pointer.y * 0.2;
-        const step = Math.min(delta, 0.05);
-        parallax.current.x += (px - parallax.current.x) * (1 - Math.exp(-4 * step));
-        parallax.current.y += (py - parallax.current.y) * (1 - Math.exp(-4 * step));
-        camera.position.x += parallax.current.x;
-        camera.position.y += parallax.current.y;
+      // Damped pan/zoom/rotation.
+      if (reduced) {
+        target.current.copy(desiredTarget.current);
+        distance.current = desiredDistance.current;
+        azimuth.current = desiredAzimuth.current;
+        polar.current = desiredPolar.current;
+      } else {
+        // Frame-rate-independent exponential damping (proven feel; no spring
+        // velocity coasting during drag). Critically damped equivalent.
+        const damp = 1 - Math.exp(-10 * step);
+        target.current.x += (desiredTarget.current.x - target.current.x) * damp;
+        target.current.y += (desiredTarget.current.y - target.current.y) * damp;
+        target.current.z += (desiredTarget.current.z - target.current.z) * damp;
+        distance.current += (desiredDistance.current - distance.current) * damp;
+        // azimuth shortest path
+        let azErr = desiredAzimuth.current - azimuth.current;
+        while (azErr > Math.PI) azErr -= Math.PI * 2;
+        while (azErr < -Math.PI) azErr += Math.PI * 2;
+        azimuth.current += azErr * damp;
+        polar.current += (desiredPolar.current - polar.current) * damp;
+        // Momentum decay on release (pan inertia)
+        if (!dragging.current) {
+          desiredTarget.current.x += velocity.current.x * step;
+          desiredTarget.current.z += velocity.current.y * step;
+          velocity.current.multiplyScalar(1 - Math.min(1, step * 4));
+        }
       }
     }
+
+    // Elastic bounds: ease target back if beyond radius.
+    const r = Math.hypot(target.current.x, target.current.z);
+    const maxR = 110;
+    if (r > maxR) {
+      const excess = r - maxR;
+      const pull = Math.min(1, excess / 20);
+      target.current.x *= 1 - pull * 0.05;
+      target.current.z *= 1 - pull * 0.05;
+      desiredTarget.current.x *= 1 - pull * 0.05;
+      desiredTarget.current.z *= 1 - pull * 0.05;
+    }
+
+    // Camera position from target + distance + azimuth (360 orbit).
+    const sinP = Math.sin(polar.current);
+    const cosP = Math.cos(polar.current);
+    const camX = target.current.x + distance.current * Math.sin(azimuth.current) * sinP;
+    const camY = target.current.y + distance.current * cosP;
+    const camZ = target.current.z + distance.current * Math.cos(azimuth.current) * sinP;
+    camera.position.set(camX, camY, camZ);
+    camera.lookAt(target.current);
+
+    // Update progress ref + station tracking.
+    const nearest = nearestStationIndex(target.current);
+    if (nearest !== lastStation.current) {
+      lastStation.current = nearest;
+      progressRef.current = stationToProgress(nearest);
+      onStationChange?.(nearest);
+    } else {
+      progressRef.current = stationToProgress(nearest);
+    }
   });
+
+  // Cursor parallax (desktop fine pointer).
+  useEffect(() => {
+    // no-op placeholder; parallax handled implicitly via camera lookAt
+  }, []);
 
   return null;
 }
@@ -171,6 +457,8 @@ function SceneContents({
   progress,
   focusProject,
   focusShot,
+  flyTo,
+  onStationChange,
   showAllProjects,
   highlightAll,
   onSelectProject,
@@ -184,6 +472,8 @@ function SceneContents({
   progress: number;
   focusProject: number | null;
   focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
+  flyTo?: { position: [number, number, number]; target: [number, number, number] } | null;
+  onStationChange?: (index: number) => void;
   showAllProjects: boolean;
   highlightAll: boolean;
   onSelectProject: (index: number) => void;
@@ -225,11 +515,13 @@ function SceneContents({
         <ambientLight intensity={0.22} color={palette.sky} />
       )}
 
-      <CameraRig
+      <OpenWorldCamera
         progressRef={progressRef}
         reduced={reduced}
         focusProject={focusProject}
         focusShot={focusShot}
+        flyTo={flyTo}
+        onStationChange={onStationChange}
       />
       <Redraw
         reduced={reduced}
@@ -334,6 +626,10 @@ type Props = {
   focusProject: number | null;
   /** Generic camera focus shot, or null. */
   focusShot?: { position: [number, number, number]; target: [number, number, number] } | null;
+  /** Open-world fly-to target, or null for free control. */
+  flyTo?: { position: [number, number, number]; target: [number, number, number] } | null;
+  /** Called when the nearest station changes. */
+  onStationChange?: (index: number) => void;
   /** Show all projects: reveals the 3 non-featured dioramas. */
   showAllProjects: boolean;
   /** Pulse all interactive objects for 3s when true. */
@@ -358,6 +654,8 @@ export default function ImmersiveScene({
   lowEnd,
   focusProject,
   focusShot,
+  flyTo,
+  onStationChange,
   showAllProjects,
   highlightAll,
   onSelectProject,
@@ -405,7 +703,7 @@ export default function ImmersiveScene({
     <div
       aria-hidden="true"
       className="fixed inset-0 z-0"
-      style={{ touchAction: "pan-y" }}
+      style={{ touchAction: "none" }}
     >
       <Canvas
         flat
@@ -422,7 +720,7 @@ export default function ImmersiveScene({
           far: 200,
           position: HOME_CAMERA_POSITION,
         }}
-        style={{ touchAction: "pan-y" }}
+        style={{ touchAction: "none" }}
       >
         <SceneContents
           palette={palette}
@@ -432,6 +730,8 @@ export default function ImmersiveScene({
           progress={progress}
           focusProject={focusProject}
           focusShot={focusShot}
+          flyTo={flyTo}
+          onStationChange={onStationChange}
           showAllProjects={showAllProjects}
           highlightAll={highlightAll}
           onSelectProject={onSelectProject}

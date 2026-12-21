@@ -159,7 +159,7 @@ export default function AboutStation({
   });
 
   return (
-    <group position={[8, 0.4, -16]}>
+    <group position={[28, 0.4, -12]}>
       <StationIsland palette={palette} tier={tier} shadow={shadow} />
 
       <InstancedParts

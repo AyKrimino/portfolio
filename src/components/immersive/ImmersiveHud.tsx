@@ -13,6 +13,7 @@ type Props = {
   menuOpen: boolean;
   onToggleMenu: () => void;
   onSelectStation: (index: number) => void;
+  onFitAll: () => void;
   onOpenCredits: () => void;
 };
 
@@ -25,6 +26,7 @@ export default function ImmersiveHud({
   menuOpen,
   onToggleMenu,
   onSelectStation,
+  onFitAll,
   onOpenCredits,
 }: Props) {
   const percent = Math.round(Math.min(1, Math.max(0, progress)) * 100);
@@ -119,6 +121,13 @@ export default function ImmersiveHud({
               </ul>
             </nav>
 
+            <button
+              type="button"
+              onClick={onFitAll}
+              className={HUD_BUTTON}
+            >
+              Fit all
+            </button>
             <button
               type="button"
               onClick={onToggleMenu}
