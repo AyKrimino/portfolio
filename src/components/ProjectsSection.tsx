@@ -42,7 +42,7 @@ const FlagshipCard = ({ project }: { project: ShowcaseProject }) => {
               {project.shortTitle}
             </h3>
             {project.title !== project.shortTitle && (
-              <p className="text-micro text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {project.title}
               </p>
             )}
@@ -124,9 +124,16 @@ const BeyondCard = ({ project }: { project: ShowcaseProject }) => {
   return (
     <article className="group relative overflow-hidden rounded-[6px] border border-border bg-card/60 p-4 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/30">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-sm font-semibold text-foreground">
-          {project.shortTitle}
-        </h3>
+        <div className="min-w-0">
+          <h3 className="text-base font-semibold text-foreground">
+            {project.shortTitle}
+          </h3>
+          {project.title !== project.shortTitle && (
+            <p className="text-micro text-muted-foreground">
+              {project.title}
+            </p>
+          )}
+        </div>
         {project.inDevelopment && (
           <span className="inline-flex items-center gap-1 rounded-full bg-signal/10 px-2 py-0.5 text-[10px] font-medium text-signal-ink">
             In dev
