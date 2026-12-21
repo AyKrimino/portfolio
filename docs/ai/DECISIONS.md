@@ -1061,3 +1061,20 @@ Short log: decision, alternatives, why.
 - No new dependencies. Lint 0 errors (8 pre-existing `<img>` warnings),
   typecheck and build pass; `/` 12.9 kB / 143 kB; `/immersive` 959 B /
   108 kB. No horizontal overflow at 375/768/1440 px.
+
+## D53 — Normal-mode Contact section redesign (2026-12-21)
+
+- Redesigned the normal-mode Contact section as a closing "open channel"
+  panel: signal-bar heading, intro text welcoming software engineering
+  opportunities and collaborations, a prominent email CTA card
+  (`mailto:ayoub.krimi14@gmail.com`), four channel cards (phone `tel:`,
+  Telegram, GitHub, LinkedIn), the existing demo GIF in a framed preview,
+  and a subtle terminal-node sign-off (vertical trace + signal dot).
+- All external links open in a new tab with `noopener noreferrer` and an
+  sr-only "(opens in a new tab)" hint; phone and email use `tel:` and
+  `mailto:`. Icons are decorative (`aria-hidden`).
+- Immersive mode untouched: the shared `CONTACT_INTRO` and `LINK_ITEMS`
+  exports keep their original values for the immersive outline and panel;
+  normal mode uses its own lead copy and channel list.
+- No new dependencies. Lint, typecheck and build pass; no horizontal
+  overflow at 375/768/1440 px.

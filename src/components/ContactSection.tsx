@@ -1,5 +1,16 @@
-import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+  Send,
+  type LucideIcon,
+} from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 
+// Shared with immersive mode (outline + ContactPanel). Kept unchanged.
 export const CONTACT_INTRO =
   "Let's connect. Whether you have a question, a project idea, or just want to say hi — my inbox is always open.";
 
@@ -30,53 +41,177 @@ export const LINK_ITEMS = [
   },
 ];
 
+const CONTACT_LEAD =
+  "Interested in working together or discussing a software engineering opportunity? Feel free to reach out. I'm always open to meaningful technical conversations and new challenges.";
+
+const EMAIL = {
+  label: "Email",
+  detail: "ayoub.krimi14@gmail.com",
+  href: "mailto:ayoub.krimi14@gmail.com",
+};
+
+type ContactChannel = {
+  id: string;
+  label: string;
+  detail: string;
+  href: string;
+  external: boolean;
+  IconComponent: LucideIcon;
+};
+
+const CONTACT_CHANNELS: ContactChannel[] = [
+  {
+    id: "phone",
+    label: "Phone",
+    detail: "+216 55 409 969",
+    href: "tel:+21655409969",
+    external: false,
+    IconComponent: Phone,
+  },
+  {
+    id: "telegram",
+    label: "Telegram",
+    detail: "@krimino",
+    href: "https://t.me/krimino",
+    external: true,
+    IconComponent: Send,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    detail: "@AyKrimino",
+    href: "https://github.com/AyKrimino",
+    external: true,
+    IconComponent: Github,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    detail: "in/ayoub-krimi",
+    href: "https://linkedin.com/in/ayoub-krimi",
+    external: true,
+    IconComponent: Linkedin,
+  },
+];
+
 const ContactSection = () => {
   return (
     <section
       id="contact-section"
       className="min-h-screen w-full max-w-3xl mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
-      <h2 className="text-3xl font-bold text-center mb-4 bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
-        Contact
-      </h2>
-
-      <p className="text-center text-muted-foreground mb-10 max-w-md mx-auto">
-        {CONTACT_INTRO}
-      </p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto w-full">
-        {LINK_ITEMS.map((item) => (
-          <a
-            key={item.id}
-            href={item.url}
-            target={item.external ? "_blank" : undefined}
-            rel={item.external ? "noopener noreferrer" : undefined}
-            className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-6 text-center transition-all duration-300 hover:border-border hover:shadow-lg hover:-translate-y-1"
-          >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/60 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-4 transition-transform duration-300 group-hover:scale-110">
-              <item.IconComponent className="h-6 w-6" />
-            </div>
-
-            <h3 className="text-base font-semibold mb-0.5">{item.label}</h3>
-            <p className="text-xs text-muted-foreground">{item.detail}</p>
-
-            {item.external && (
-              <ArrowUpRight className="absolute top-3 right-3 h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            )}
-          </a>
-        ))}
+      <div className="flex items-center gap-3 mb-4">
+        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
+        <h2 className="text-display-lg text-foreground">Contact</h2>
       </div>
 
-      <div className="mx-auto mt-12 max-w-sm">
-        <div className="relative p-2 rounded-2xl bg-gradient-to-br from-muted/20 to-muted/5 backdrop-blur-sm border border-white/10 dark:border-white/20 shadow-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:brightness-105">
+      <p className="mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {CONTACT_LEAD}
+      </p>
+
+      {/* Primary action — email */}
+      <a
+        href={EMAIL.href}
+        className="group relative flex flex-col gap-5 overflow-hidden rounded-[6px] border border-border bg-card p-5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-signal/60 to-signal/10 opacity-0 transition-opacity duration-[var(--duration-base)] ease-standard group-hover:opacity-100"
+        />
+
+        <div className="flex items-center gap-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink transition-colors duration-[var(--duration-fast)] ease-standard group-hover:border-signal/40">
+            <Mail className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-micro uppercase tracking-[0.18em] text-muted-foreground">
+              {EMAIL.label}
+            </p>
+            <p className="mt-1 break-all text-base font-semibold text-foreground sm:text-heading">
+              {EMAIL.detail}
+            </p>
+          </div>
+        </div>
+
+        <span className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[4px] bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:bg-signal group-hover:text-signal-foreground sm:self-center">
+          Send an email
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-[var(--duration-base)] ease-standard group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
+      </a>
+
+      {/* Other channels */}
+      <div className="mt-6 mb-3 flex items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          className="h-4 w-1 rounded-full bg-signal/60"
+        />
+        <h3 className="text-micro uppercase tracking-[0.18em] text-muted-foreground">
+          Other channels
+        </h3>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {CONTACT_CHANNELS.map((item) => {
+          const Icon = item.IconComponent;
+
+          return (
+            <a
+              key={item.id}
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              className="group flex min-h-16 items-center gap-3 rounded-[6px] border border-border bg-card/60 p-3.5 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40 hover:bg-accent sm:p-4"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-background text-signal-ink transition-colors duration-[var(--duration-fast)] ease-standard group-hover:border-signal/40">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-foreground">
+                  {item.label}
+                </span>
+                <span className="block truncate text-xs text-muted-foreground">
+                  {item.detail}
+                </span>
+              </span>
+              {item.external && (
+                <>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard group-hover:text-signal-ink"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </>
+              )}
+            </a>
+          );
+        })}
+      </div>
+
+      {/* Portfolio demo preview */}
+      <figure className="mx-auto mt-10 w-full max-w-sm">
+        <div className="overflow-hidden rounded-[6px] border border-border bg-card/60 p-1.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="demo.gif"
+            src={withBasePath("/demo.gif")}
             alt="Portfolio demo"
-            className="w-full h-auto rounded-xl object-contain transition-transform duration-200 ease-in-out hover:scale-105"
+            loading="lazy"
+            className="h-auto w-full rounded-[2px] object-contain"
           />
         </div>
+      </figure>
+
+      {/* Sign-off terminal node */}
+      <div
+        aria-hidden="true"
+        className="mt-10 flex flex-col items-center self-center"
+      >
+        <span className="h-10 w-px bg-border" />
+        <span className="flex h-3 w-3 items-center justify-center rounded-full border border-signal/60 bg-background">
+          <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-signal" />
+        </span>
       </div>
     </section>
   );
