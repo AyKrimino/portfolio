@@ -1267,3 +1267,14 @@ feat/immersive-v4`). Never push `main`.
   after 2.5 s. Other planets reset to scale 1.
 - Highlighted category resets on panel close, station action button, and close.
 - Checks: lint 0 errors, typecheck, build pass; check:interactions passes.
+
+## Portfolio redesign Phase 1 — normal-mode Hero (branch `portfolio/normal-mode-redesign`)
+
+- Created branch `portfolio/normal-mode-redesign` from `feat/immersive-v4` (3D mode preserved).
+- Redesigned `src/components/HeroSection.tsx` with approved content and a
+  two-column layout + `system.status` panel. Kept HeroTopology backdrop and
+  tech-logos marquee; removed gopher marquee.
+- Checks: lint 0 errors (8 img warnings), typecheck pass, build pass.
+  `/` 13.4 kB / 144 kB; `/immersive` 963 B / 108 kB (unchanged).
+- Visual check: hero renders approved copy; "View Projects" scrolls to
+  projects section; no console errors (only WebGL perf warnings).

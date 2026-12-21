@@ -945,3 +945,20 @@ Short log: decision, alternatives, why.
   overview, clean zoom-in reveal; no new dependencies or CDN fetches.
 - **Alternatives**: per-logo InstancedMesh groups (still ~32 draw calls) or
   standard Material with per-instance UV (not supported without custom shader).
+
+## D46 — Portfolio redesign Phase 1: normal-mode Hero section
+
+- **Decision**: shift portfolio development to normal mode only; 3D mode
+  preserved untouched. Redesign `src/components/HeroSection.tsx` with approved
+  content: professional title "Software Engineer — Backend & Systems", headline,
+  primary positioning "Production backend engineering.", availability
+  "Open to backend engineering opportunities", CTAs "View Projects" (#projects-section)
+  and "Contact Me" (#contact-section). Layout is a two-column grid (identity +
+  system.status panel) with a lightweight terminal-style status card for
+  backend/systems identity; keep the existing HeroTopology backdrop (masked,
+  lowered opacity) and the tech-logos marquee. Drop the gopher marquee to reduce
+  decoration. Keep the "Explore in 3D" tertiary link to preserve mode switching.
+- **Why**: first impression should read as a serious backend engineer, not a
+  generic developer landing page; approved content only, no invented claims.
+- **Alternatives**: keep centered single-column hero (rejected: less distinctive);
+  keep gopher marquee (rejected: playful decoration conflicts with professional tone).
