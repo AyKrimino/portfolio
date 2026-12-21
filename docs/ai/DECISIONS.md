@@ -962,3 +962,21 @@ Short log: decision, alternatives, why.
   generic developer landing page; approved content only, no invented claims.
 - **Alternatives**: keep centered single-column hero (rejected: less distinctive);
   keep gopher marquee (rejected: playful decoration conflicts with professional tone).
+
+## D47 — Portfolio redesign Phase 2: normal-mode About section
+
+- **Decision**: redesign `src/components/AboutSection.tsx` with approved content:
+  introduction, engineering mindset, professional perspective, and interests
+  (Backend Engineering, Distributed Systems, Networking, 2D Game Development,
+  Linux & Systems Programming). Layout is a two-column editorial rail: a signal
+  tick + `About` heading, a pull-quote introduction, the framed `theprimeagen.gif`
+  (kept, lazy, compact), and a details column with a collapsible block for the
+  engineering-mindset and professional-perspective paragraphs behind a
+  `Show more` / `Show less` toggle (smooth grid-rows transition, `aria-expanded`/
+  `aria-controls`), plus an interests chip list with lucide icons. `ABOUT_PARAGRAPHS`
+  export kept (same shape) so immersive outline/panel stay consistent; interests
+  also exposed as a string for immersive. No new dependencies.
+- **Why**: short, scannable default view with on-demand depth; distinctive
+  editorial layout without generic cards; approved content only.
+- **Alternatives**: single column wall of text (rejected: dense); always-expanded
+  (rejected: long default); removing the GIF (rejected: D9 keeps assets).

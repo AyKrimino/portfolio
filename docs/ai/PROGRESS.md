@@ -1278,3 +1278,16 @@ feat/immersive-v4`). Never push `main`.
   `/` 13.4 kB / 144 kB; `/immersive` 963 B / 108 kB (unchanged).
 - Visual check: hero renders approved copy; "View Projects" scrolls to
   projects section; no console errors (only WebGL perf warnings).
+
+## Done — portfolio Phase 2: normal-mode About section
+
+- Redesigned `src/components/AboutSection.tsx` with approved content
+  (introduction, engineering mindset, professional perspective, interests).
+- Two-column editorial layout: signal-tick heading, pull-quote intro, compact
+  framed `theprimeagen.gif`, collapsible mindset/perspective behind
+  `Show more` / `Show less`, interests chip list with lucide icons.
+- `ABOUT_PARAGRAPHS` export preserved (same shape) for immersive reuse.
+- Checks: lint 0 errors (7 img warnings), typecheck pass, build pass.
+  `/` 14.1 kB / 144 kB; `/immersive` 962 B / 108 kB (unchanged).
+- Visual check via curl: approved copy renders; `Show more` present; no
+  console errors in dev log.
