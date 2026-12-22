@@ -1336,3 +1336,15 @@ Files: `src/components/ProjectsSection.tsx` (full redesign), new
 - Checks: lint 0 errors (8 img warnings), typecheck pass, build pass.
   `/` 13.4 kB / 144 kB; `/immersive` 958 B / 108 kB. No horizontal
   overflow at 500 px viewport.
+
+## Done — i18n (en / ar / fr), branch `feat/i18n`
+
+Files: `src/i18n/{config,translate,dictionaries,content}.ts(x)`,
+`src/i18n/locales/{en,ar,fr}.json`, `src/i18n/I18nProvider.tsx`,
+`src/components/LanguageSwitcher.tsx`; modified normal-mode sections, shared
+components (nav, theme/mode toggles, return card, copy button, PDF viewer),
+`ui/sheet.tsx` (optional `closeLabel`), `layout.tsx`, `globals.css`.
+Decision: D56. Next: add a locale by adding its JSON file (must mirror
+`en.json` keys), then extend `LOCALES` / `LOCALE_META` in `src/i18n/config.ts`
+and the pre-hydration script in `layout.tsx`. Immersive chrome is not
+translated yet.

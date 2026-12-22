@@ -261,6 +261,31 @@
   }
 }
 
+/* Arabic: use the Arabic typeface and drop letter-spacing so the script keeps
+   its joined letterforms. Unlayered so these win over Tailwind utilities. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+}
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+/* Arabic glyphs need more vertical room than the tight Latin display sizes. */
+html[lang="ar"] .text-display-xl {
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  line-height: 1.2;
+}
+html[lang="ar"] .text-display-lg {
+  line-height: 1.25;
+}
+html[lang="ar"] .text-heading {
+  line-height: 1.45;
+}
+/* RTL: mirror the sheet close button (top-right in LTR). */
+[dir="rtl"] [data-slot="sheet-content"] > button {
+  right: auto;
+  left: 1rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,22 +1,28 @@
-import { SKILL_CATEGORIES } from "@/data/skills-showcase";
+"use client";
+
+import { useI18n } from "@/i18n/I18nProvider";
+import { useSkillCategories } from "@/i18n/content";
 
 const SkillsSection = () => {
+  const { t } = useI18n();
+  const skillCategories = useSkillCategories();
+
   return (
     <section
       id="skills-section"
-      className="min-h-screen w-full py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
+      className="min-h-screen w-full max-w-3xl mx-auto py-[clamp(5rem,10vh,7.5rem)] flex flex-col justify-center"
     >
       <div className="flex items-center gap-3 mb-6">
         <span aria-hidden="true" className="h-6 w-1 rounded-full bg-signal" />
-        <h2 className="text-display-lg text-foreground">Skills & Technologies</h2>
+        <h2 className="text-display-lg text-foreground">{t("skills.heading")}</h2>
       </div>
 
       <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Technologies and areas I have worked with or explored, grouped by field.
+        {t("skills.intro")}
       </p>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {SKILL_CATEGORIES.map((category) => {
+        {skillCategories.map((category) => {
           const CategoryIcon = category.icon;
 
           return (
@@ -39,6 +45,7 @@ const SkillsSection = () => {
                     <li key={item.id}>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-foreground/90 transition-colors duration-[var(--duration-fast)] ease-standard hover:border-signal/40">
                         {item.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={item.logo}
                             alt=""
