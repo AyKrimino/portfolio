@@ -1149,3 +1149,40 @@ Short log: decision, alternatives, why.
   all three locales: no horizontal overflow, switcher works and persists,
   AR renders RTL with Arabic font, case study page localized, copy button
   labels/status localized.
+
+## D57 — Immersive mode on/off flag NEXT_PUBLIC_HIDE_3D (branch feat/i18n)
+
+- **Decision**: add a build-time switch, `NEXT_PUBLIC_HIDE_3D`, committed in
+  `.env.production` (set to `true`), documented in `.env.example`, and
+  overridable per machine with a git-ignored `.env.local`. Single helper
+  `src/lib/features.ts` exporting `IMMERSIVE_ENABLED = process.env.NEXT_PUBLIC_HIDE_3D !== "true"`;
+  no other file reads the variable directly. `.gitignore` adds
+  `!.env.production` next to `!.env.example` so both stay tracked while other
+  `.env*` files stay ignored.
+- **Why build time**: the site is a static export on GitHub Pages, so
+  `NEXT_PUBLIC_*` values are inlined by `next build`. The GitHub Actions
+  workflow runs `npm run build` with `.env.production` loaded automatically.
+  To flip the mode: edit `.env.production`, commit, push to `main` so the
+  workflow redeploys.
+- **Hidden when true**: remove the `Normal | 3D` toggle from all nav layouts,
+  the `Explore in 3D` hero button and the first-visit `ModeReturnCard` (no
+  gaps left behind). `getStoredMode`/`setStoredMode` become no-ops so a saved
+  `portfolio:mode` is ignored. `/immersive` renders `ImmersiveDisabled`: a
+  meta refresh to the basePath home (`/portfolio/` in prod), a `Home` fallback
+  link, `robots: noindex` and no immersive metadata. No other route links to
+  `/immersive`, and there is no sitemap referencing it.
+- **Chunk elimination**: `next.config.ts` imports `IMMERSIVE_ENABLED` and, when
+  hidden, adds a `NormalModuleReplacementPlugin` that swaps
+  `components/immersive/ImmersiveEntry` for `ImmersiveEntryDisabled` (renders
+  null). Webpack still emits a dynamic-import chunk when the import sits in a
+  condition inside a module, so replacing the module at config time is what
+  actually removes the shell, three, R3F and postprocessing chunks. The
+  route's own `ImmersiveEntry` guard and page branch are a second layer.
+- **Unchanged**: the hero 3D scene on `/`, all immersive source files (nothing
+  deleted; the mode returns fully when the flag is `false` or missing), and
+  normal-mode content and design.
+- **Checks**: lint, typecheck and build pass for `true` and `false`. True: no
+  `/immersive` link in exported HTML, no immersive chunk emitted or requested,
+  and `/immersive` redirects to `/portfolio/`. False: toggle, `Explore in 3D`
+  and `/immersive` with the 3D canvas work in the browser. Visible text of `/`
+  differs only by the toggle and button labels. `.env.production` stays `true`.
