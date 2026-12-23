@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import ModeToggle from "./ModeToggle";
 import { LanguageSwitcher, LanguageSwitcherGroup } from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/I18nProvider";
+import { IMMERSIVE_ENABLED } from "@/lib/features";
 
 const NAV_ITEMS = [
   { id: "hero-section", key: "home" },
@@ -90,12 +91,16 @@ export default function StickyNav() {
 
           <div className="hidden md:flex flex-1 items-center justify-end gap-1">
             <LanguageSwitcher />
-            <span className="lg:hidden">
-              <ModeToggle mode="normal" compact />
-            </span>
-            <span className="hidden lg:inline-flex">
-              <ModeToggle mode="normal" />
-            </span>
+            {IMMERSIVE_ENABLED && (
+              <>
+                <span className="lg:hidden">
+                  <ModeToggle mode="normal" compact />
+                </span>
+                <span className="hidden lg:inline-flex">
+                  <ModeToggle mode="normal" />
+                </span>
+              </>
+            )}
             <ThemeToggle />
           </div>
 
@@ -144,15 +149,17 @@ export default function StickyNav() {
                   <div className="mt-4 border-t border-border pt-4">
                     <LanguageSwitcherGroup />
                   </div>
-                  <div className="mt-4 border-t border-border pt-4">
-                    <ModeToggle mode="normal" />
-                  </div>
+                  {IMMERSIVE_ENABLED && (
+                    <div className="mt-4 border-t border-border pt-4">
+                      <ModeToggle mode="normal" />
+                    </div>
+                  )}
                 </div>
               </SheetContent>
             </Sheet>
             <div className="flex items-center gap-1">
               <LanguageSwitcher />
-              <ModeToggle mode="normal" compact />
+              {IMMERSIVE_ENABLED && <ModeToggle mode="normal" compact />}
               <ThemeToggle />
             </div>
           </div>

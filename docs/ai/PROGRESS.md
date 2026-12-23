@@ -2,6 +2,45 @@
 
 **Read this file first.** It is the resume point for a fresh agent.
 
+## Done — immersive mode on/off flag `NEXT_PUBLIC_HIDE_3D` (branch `feat/i18n`)
+
+- Flag: `NEXT_PUBLIC_HIDE_3D`; `true` hides the immersive mode, `false` or
+  missing shows it. Committed in `.env.production` (currently `true`),
+  documented in `.env.example`; `.gitignore` tracks `.env.example` and
+  `.env.production` while ignoring other `.env*` files. A git-ignored
+  `.env.local` overrides the value for local dev/build.
+- Helper: `src/lib/features.ts` exports `IMMERSIVE_ENABLED` and is the only
+  file that reads the variable. Static export: the value is inlined at build
+  time; flip it by editing `.env.production`, committing and pushing to `main`
+  so the workflow redeploys (D57).
+- Hidden behavior: `StickyNav` drops the `Normal | 3D` toggle (desktop cluster,
+  mobile bar, mobile sheet), `HeroSection` drops `Explore in 3D`,
+  `(home)/page.tsx` does not mount `ModeReturnCard`, and
+  `immersive-storage.ts` ignores the saved `portfolio:mode` preference.
+  `/immersive` renders `ImmersiveDisabled` (meta refresh to the basePath `/`,
+  `Home` fallback link, `robots: noindex`, no immersive metadata).
+  `next.config.ts` uses `NormalModuleReplacementPlugin` when the flag is true
+  to swap `ImmersiveEntry` for `ImmersiveEntryDisabled`, so the shell, three,
+  R3F and postprocessing chunks are not emitted. The normal hero 3D scene on
+  `/` stays unchanged.
+- Checks: `npm run lint` (0 errors, 1 existing `<img>` warning), `npm run
+  typecheck`, `npm run build` pass with `NEXT_PUBLIC_HIDE_3D=true` and with
+  `false`.
+- True build (`out/`): `/immersive.html` is a 103 B redirect page (meta refresh
+  to `/portfolio/`), no exported HTML contains `/immersive`, no emitted chunk
+  contains immersive code (`ImmersiveShell`, `EffectComposer`,
+  `ModelOrFallback`), loadable manifest has no immersive entries. `/` is
+  34.2 kB / 184 kB; `/immersive` 123 B / 103 kB. In the browser (exported site,
+  served under `/portfolio/`), `/portfolio/immersive` redirects to `/portfolio/`
+  and the visit requests only shared/layout, hero-scene and PDF viewer chunks.
+- False build: `/` 35.9 kB / 186 kB with `Normal | 3D`, `Explore in 3D` and
+  `href="/portfolio/immersive"`; `/immersive` 994 B / 108 kB with its title,
+  canonical and loading markup; shell and Effects chunks are emitted. In the
+  browser (dev server, flag unset = shown) the toggle and `Explore in 3D` are
+  present and `/immersive` loads the 3D canvas. Visible text of `/` differs
+  between the two builds only by `Normal 3D` and `Explore in 3D`.
+- `.env.production` is left at `NEXT_PUBLIC_HIDE_3D=true`.
+
 ## Current status
 
 - Phase 0 (recon + baseline): **done**.

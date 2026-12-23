@@ -8,6 +8,7 @@ import ResumeSection from "@/components/ResumeSection";
 import SkillsSection from "@/components/SkillsSection";
 import StickyNav from "@/components/StickyNav";
 import ModeReturnCard from "@/components/ModeReturnCard";
+import { IMMERSIVE_ENABLED } from "@/lib/features";
 
 export default function Home() {
   return (
@@ -23,7 +24,7 @@ export default function Home() {
         <ResumeSection />
         <ContactSection />
       </main>
-      <ModeReturnCard />
+      {IMMERSIVE_ENABLED && <ModeReturnCard />}
     </>
   );
 }

@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, Box, Terminal } from "lucide-react";
 import { setStoredMode } from "@/lib/immersive-storage";
 import HeroTopology from "./three/HeroTopology";
 import { useI18n } from "@/i18n/I18nProvider";
+import { IMMERSIVE_ENABLED } from "@/lib/features";
 
 const TECH_LOGOS = [
   { path: "golang-logo.svg", alt: "Go" },
@@ -90,14 +91,16 @@ const HeroSection = () => {
             >
               {t("hero.contactMe")}
             </a>
-            <Link
-              href="/immersive"
-              onClick={() => setStoredMode("3d")}
-              className="group inline-flex h-11 items-center gap-2 rounded-[4px] px-2 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
-            >
-              <Box className="h-4 w-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
-              {t("hero.explore3d")}
-            </Link>
+            {IMMERSIVE_ENABLED && (
+              <Link
+                href="/immersive"
+                onClick={() => setStoredMode("3d")}
+                className="group inline-flex h-11 items-center gap-2 rounded-[4px] px-2 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-standard hover:text-foreground"
+              >
+                <Box className="h-4 w-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground" />
+                {t("hero.explore3d")}
+              </Link>
+            )}
           </div>
         </div>
 

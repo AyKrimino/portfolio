@@ -27,11 +27,12 @@ status, the exact next step and how to verify. Resume from that file alone.
   Accepted. Push: `git push origin feat/immersive-v2`. Never touch `main`.
 - `feat/immersive-v3` — v3 of the immersive mode (from `feat/immersive-v2`).
   Accepted (merged into `main`). Plan: `docs/ai/IMMERSIVE_V3_PLAN.md`.
-- `feat/immersive-v4` — **current branch**, v4 of the immersive mode (from
-  `main`). Open-world drag navigation, skills solar system, motion system,
-  curved earth and space look. Push every commit:
-  `git push origin feat/immersive-v4`. Never touch `main`.
-  Plan: `docs/ai/IMMERSIVE_V4_PLAN.md`.
+- `feat/i18n` — **current branch**, English / Arabic / French translations,
+  RTL and language switcher (D56). Push every commit:
+  `git push origin feat/i18n`. Never touch `main`.
+- `feat/immersive-v4` — v4 of the immersive mode (from `main`). Open-world
+  drag navigation, skills solar system, motion system, curved earth and space
+  look. Plan: `docs/ai/IMMERSIVE_V4_PLAN.md`.
 - `feat/immersive-mode` — v1 of the immersive mode (accepted, slices A–G).
 - Push after every commit (user rule, D17 / D24), on both working branches.
 - Never commit to, push to, force-push or merge into `main` or another branch.
@@ -63,6 +64,25 @@ status, the exact next step and how to verify. Resume from that file alone.
   `docs/ai/PROGRESS.md` and `docs/ai/DECISIONS.md`; small focused commits;
   report ≤ 5 lines; wait for "continue". Push the active working branch
   (`redesign/3d-ui` or `feat/immersive-mode`) to origin after every commit.
+
+## Immersive mode flag (NEXT_PUBLIC_HIDE_3D)
+
+- `src/lib/features.ts` exports `IMMERSIVE_ENABLED`. It is the only file that
+  reads `NEXT_PUBLIC_HIDE_3D` (`true` hides the immersive mode, `false` or
+  missing shows it). Do not read the env variable anywhere else.
+- The value lives in the committed `.env.production` (currently `true`), is
+  documented in `.env.example`, and can be overridden locally by a git-ignored
+  `.env.local`. This is a static export: the value is inlined at build time by
+  `next build` (the GitHub Actions workflow builds with `.env.production`).
+- Hidden means: no `Normal | 3D` toggle, no `Explore in 3D` button, no
+  first-visit card, saved 3D mode preferences ignored, `/immersive` redirects
+  to `/` (meta refresh, noindex, no immersive metadata), and `next.config.ts`
+  swaps `ImmersiveEntry` for `ImmersiveEntryDisabled` so no immersive chunks
+  (shell, three, postprocessing) are emitted. The hero 3D scene on `/` stays.
+  Enabled means the site works exactly as before (D57).
+- To flip it: edit `.env.production`, commit, and push to `main` so the
+  workflow redeploys. Never keep immersive code deleted; gate it only through
+  `IMMERSIVE_ENABLED`.
 
 ## Quick commands
 

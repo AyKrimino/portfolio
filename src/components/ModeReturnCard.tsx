@@ -9,6 +9,7 @@ import {
   setStoredMode,
 } from "@/lib/immersive-storage";
 import { useI18n } from "@/i18n/I18nProvider";
+import { IMMERSIVE_ENABLED } from "@/lib/features";
 
 /**
  * Dismissible, non-blocking first-visit card. Shown once on `/` until the
@@ -20,12 +21,13 @@ export default function ModeReturnCard() {
   const { t } = useI18n();
 
   useEffect(() => {
+    if (!IMMERSIVE_ENABLED) return;
     if (is3dCardDismissed()) return;
     const mode = getStoredMode();
     if (mode === "3d" || mode === null) setVisible(true);
   }, []);
 
-  if (!visible) return null;
+  if (!IMMERSIVE_ENABLED || !visible) return null;
 
   const dismiss = () => {
     dismiss3dCard();
